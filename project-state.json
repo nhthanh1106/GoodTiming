@@ -1,0 +1,36 @@
+{
+  "updatedOn": "2026-12-01",
+  "currentCheckpoint": "RELEASE-MAIN",
+  "application": {
+    "status": "PASSED",
+    "approval": "PENDING_USER_REVIEW",
+    "scope": "VISIBLE_COPY_CLEANUP",
+    "previewUrl": "http://127.0.0.1:48338/?v=clean",
+    "screensChecked": 15,
+    "screenshots": 45,
+    "visiblePrototypeLabels": 0,
+    "nodePassed": 13,
+    "playwrightPassed": 18,
+    "supplementaryPassed": 10,
+    "typecheckExitCode": 0,
+    "webBuildExitCode": 0,
+    "lastChangeVerification": "Home CTA rechecked at three widths after final copy edit",
+    "independentBrand": "Ví Mầm",
+    "syntheticDataUnchanged": true,
+    "backendUnchanged": true,
+    "copyRequirementOverride": "Latest explicit user request supersedes earlier visible DEMO label requirement.",
+    "testUpdate": "UI copy locators updated, 18 cases and 131 expect() source calls retained; presence assertions replaced by absence assertions."
+  },
+  "release": {
+    "status": "PASSED",
+    "repository": "nhthanh1106/GoodTiming",
+    "branch": "main",
+    "sourceCheckpoint": "UI-COPY-CLEANUP",
+    "publicationAuthorized": true,
+    "approvalScope": "User authorized packaging and publishing this version to main",
+    "visualSimilarityScore": null,
+    "verification": "reports/release/verification.json",
+    "package": "Vi-Mam-current-2026-12-01.zip",
+    "baseCommit": "d75dec81141c4cd11e11d562d8b1f80e4910f7bb"
+  }
+}

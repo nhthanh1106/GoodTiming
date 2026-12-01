@@ -1,0 +1,29 @@
+
+> test
+> npm run build -w @mam/backend && node --test tests/backend.test.mjs
+
+
+> build
+> tsc
+
+✔ LEDGER-UNIT rejects non-integer amount before changing balances (6.4881ms)
+✔ API-START startup and seed (641.0797ms)
+✔ API-VALID valid transfer, conservation, consistent history and detail (236.8608ms)
+✔ API-ZERO zero amount (94.8654ms)
+✔ API-NEG negative amount (111.0256ms)
+✔ API-TYPE string amount without coercion (105.8835ms)
+✔ API-DEST invalid recipient (111.0526ms)
+✔ API-SELF same sender and recipient (108.8054ms)
+✔ API-FUNDS insufficient balance (106.9734ms)
+✔ API-KEY duplicate request, key conflict and concurrent duplicate across connections (171.0922ms)
+✔ API-RACE concurrent transfers do not overspend (134.5116ms)
+✔ API-ROLLBACK a failed transfer insert reverses both balance writes (115.7285ms)
+✔ API-RESTART persistence across restart followed by reset (179.8122ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2737.0429

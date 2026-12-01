@@ -1,0 +1,24 @@
+{
+  "result": "PASS",
+  "sourceFilesCopied": 222,
+  "sourceHashVerification": "PASS",
+  "typecheckExitCode": 0,
+  "buildExitCode": 0,
+  "nodePassedInReleaseCheckout": 13,
+  "specValidation": "PASS: OpenAPI, SQLite schema and traceability",
+  "galleryVerification": "reports/release/gallery-verification.json",
+  "uiRegressionEvidence": "reports/ui-copy-cleanup/playwright.json",
+  "uiRegressionPassed": 18,
+  "probesEvidence": "reports/ui-copy-cleanup/probes.json",
+  "probesPassed": 10,
+  "uiEvidenceBasis": "Current frontend and tests copied byte-for-byte; UI and probe evidence retained from the verified source version. Release checkout build and Node tests were rerun.",
+  "excludedInputs": [
+    "APK and decompiled source",
+    "original UI kit inputs",
+    "external account reference screenshots",
+    "research PDFs",
+    "credentials, databases and dependencies"
+  ],
+  "targetRepository": "nhthanh1106/GoodTiming",
+  "targetBranch": "main"
+}

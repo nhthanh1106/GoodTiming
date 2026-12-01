@@ -1,0 +1,75 @@
+[
+  {
+    "id": "MAM-01",
+    "requirement": "Seed và đổi tài khoản, xem số dư",
+    "basis": "DEMO_DESIGN, PRD MVP",
+    "implementation": [
+      "apps/backend/src/ledger.ts",
+      "apps/mobile/app/index.tsx"
+    ],
+    "tests": [
+      "API-START",
+      "UI-E2E"
+    ]
+  },
+  {
+    "id": "MAM-02",
+    "requirement": "Nhập, kiểm tra và xác nhận giao dịch VND",
+    "basis": "DEMO_DESIGN, PRD quy tắc chấp nhận và luồng chức năng công khai trong CP04-F01",
+    "implementation": [
+      "apps/backend/src/server.ts",
+      "apps/mobile/app/index.tsx"
+    ],
+    "tests": [
+      "API-VALID",
+      "API-ZERO",
+      "API-NEG",
+      "API-DEST",
+      "API-FUNDS",
+      "UI-E2E"
+    ]
+  },
+  {
+    "id": "MAM-03",
+    "requirement": "Idempotency, concurrency, rollback",
+    "basis": "DEMO_DESIGN, ARCHITECTURE ledger",
+    "implementation": [
+      "apps/backend/src/ledger.ts",
+      "specs/database-schema.sql"
+    ],
+    "tests": [
+      "API-KEY",
+      "API-RACE",
+      "API-ROLLBACK"
+    ]
+  },
+  {
+    "id": "MAM-04",
+    "requirement": "Kết quả, lịch sử nhất quán và giữ dữ liệu sau restart",
+    "basis": "DEMO_DESIGN, PRD MVP và lịch sử/chi tiết trong CP04-F02, CP04-F03",
+    "implementation": [
+      "apps/backend/src/ledger.ts",
+      "apps/mobile/src/api.ts",
+      "apps/mobile/app/index.tsx"
+    ],
+    "tests": [
+      "API-VALID",
+      "API-RESTART",
+      "UI-E2E"
+    ]
+  },
+  {
+    "id": "MAM-05",
+    "requirement": "Đặt lại seed và nhãn DEMO",
+    "basis": "DEMO_DESIGN, UI_SPEC",
+    "implementation": [
+      "apps/mobile/src/ui.tsx",
+      "apps/mobile/app/index.tsx",
+      "apps/backend/src/server.ts"
+    ],
+    "tests": [
+      "API-RESTART",
+      "UI-E2E"
+    ]
+  }
+]

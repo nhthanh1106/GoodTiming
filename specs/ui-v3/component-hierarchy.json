@@ -1,0 +1,791 @@
+{
+  "checkpoint": "UI-CP02",
+  "convention": "All rendered nodes are DEMO_DESIGN. Related evidence supports a pattern or V2 behavior only.",
+  "screens": [
+    {
+      "screen": "home",
+      "root": {
+        "role": "Screen",
+        "regions": [
+          {
+            "role": "Header",
+            "nodes": [
+              {
+                "id": "home.header",
+                "name": "Thanh đầu màn hình và nhãn DEMO",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "V2"
+                ],
+                "variant": "brand",
+                "step": ""
+              }
+            ]
+          },
+          {
+            "role": "ScrollContent",
+            "nodes": [
+              {
+                "id": "home.entry",
+                "name": "Tìm tính năng",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "P01",
+                  "P05"
+                ],
+                "kind": "search",
+                "content": [
+                  "Tìm trong công cụ demo",
+                  "Thông báo"
+                ]
+              },
+              {
+                "id": "home.balance",
+                "name": "Số dư mô phỏng",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "P05"
+                ],
+                "kind": "hero",
+                "content": [
+                  "1.000.000 ₫",
+                  "An Nguyễn  ·  Đổi tài khoản"
+                ]
+              },
+              {
+                "id": "home.actions",
+                "name": "Hành động nhanh",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "P01",
+                  "P07"
+                ],
+                "kind": "pair",
+                "content": [
+                  "Chuyển tiền",
+                  "Xem lịch sử"
+                ]
+              },
+              {
+                "id": "home.promo",
+                "name": "Ưu đãi minh họa",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "P01"
+                ],
+                "kind": "promo",
+                "content": [
+                  "Thử gửi khoản đầu tiên",
+                  "Bắt đầu thử chuyển"
+                ]
+              },
+              {
+                "id": "home.services",
+                "name": "Công cụ demo",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "P01"
+                ],
+                "kind": "grid",
+                "content": [
+                  "Người nhận",
+                  "Lịch sử",
+                  "Tài khoản",
+                  "Quản lý dữ liệu"
+                ]
+              },
+              {
+                "id": "home.recommend",
+                "name": "Gợi ý cho bạn",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "P01"
+                ],
+                "kind": "card",
+                "content": [
+                  "Kiểm tra giao dịch gần nhất",
+                  "Mở lịch sử"
+                ]
+              }
+            ]
+          },
+          {
+            "role": "Footer",
+            "nodes": [
+              {
+                "id": "home.tabs",
+                "name": "Điều hướng",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "V2"
+                ],
+                "kind": "tabs",
+                "content": [
+                  "Tổng quan",
+                  "Lịch sử",
+                  "Hồ sơ"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "screen": "recipient",
+      "root": {
+        "role": "Screen",
+        "regions": [
+          {
+            "role": "Header",
+            "nodes": [
+              {
+                "id": "recipient.header",
+                "name": "Thanh đầu màn hình và nhãn DEMO",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "V2"
+                ],
+                "variant": "back",
+                "step": "Bước 1/3"
+              }
+            ]
+          },
+          {
+            "role": "ScrollContent",
+            "nodes": [
+              {
+                "id": "recipient.query",
+                "name": "Tìm người nhận",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "P02"
+                ],
+                "kind": "search",
+                "content": [
+                  "Tên hoặc mã demo"
+                ]
+              },
+              {
+                "id": "recipient.list",
+                "name": "Tài khoản demo khả dụng",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "P02"
+                ],
+                "kind": "rows",
+                "content": [
+                  "Bình Trần",
+                  "Mã demo B"
+                ]
+              },
+              {
+                "id": "recipient.sender",
+                "name": "Tài khoản gửi",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "V2"
+                ],
+                "kind": "hint",
+                "content": [
+                  "Đang dùng An Nguyễn"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "screen": "amount",
+      "root": {
+        "role": "Screen",
+        "regions": [
+          {
+            "role": "Header",
+            "nodes": [
+              {
+                "id": "amount.header",
+                "name": "Thanh đầu màn hình và nhãn DEMO",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "V2"
+                ],
+                "variant": "back",
+                "step": "Bước 2/3"
+              }
+            ]
+          },
+          {
+            "role": "ScrollContent",
+            "nodes": [
+              {
+                "id": "amount.recipient",
+                "name": "Người nhận",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "P03"
+                ],
+                "kind": "rows",
+                "content": [
+                  "Bình Trần",
+                  "Mã demo B"
+                ]
+              },
+              {
+                "id": "amount.amount",
+                "name": "Số tiền (VND)",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "P03"
+                ],
+                "kind": "hero",
+                "content": [
+                  "100.000 ₫",
+                  "Số nguyên lớn hơn 0"
+                ]
+              },
+              {
+                "id": "amount.note",
+                "name": "Lời nhắn (tùy chọn)",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "P03"
+                ],
+                "kind": "field",
+                "content": [
+                  "Cà phê sáng",
+                  "12/120 ký tự"
+                ]
+              }
+            ]
+          },
+          {
+            "role": "Footer",
+            "nodes": [
+              {
+                "id": "amount.next",
+                "name": "Tiếp tục",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "P03"
+                ],
+                "kind": "primary",
+                "content": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "screen": "confirm",
+      "root": {
+        "role": "Screen",
+        "regions": [
+          {
+            "role": "Header",
+            "nodes": [
+              {
+                "id": "confirm.header",
+                "name": "Thanh đầu màn hình và nhãn DEMO",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "V2"
+                ],
+                "variant": "back",
+                "step": "Bước 3/3"
+              }
+            ]
+          },
+          {
+            "role": "ScrollContent",
+            "nodes": [
+              {
+                "id": "confirm.amount",
+                "name": "Số tiền mô phỏng",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "P04"
+                ],
+                "kind": "hero",
+                "content": [
+                  "100.000 ₫"
+                ]
+              },
+              {
+                "id": "confirm.facts",
+                "name": "Thông tin giao dịch",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "P04",
+                  "P07"
+                ],
+                "kind": "facts",
+                "content": [
+                  "Từ: An Nguyễn",
+                  "Đến: Bình Trần",
+                  "Nguồn: Số dư demo",
+                  "Lời nhắn: Cà phê sáng"
+                ]
+              },
+              {
+                "id": "confirm.notice",
+                "name": "Giao dịch demo",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "V2"
+                ],
+                "kind": "hint",
+                "content": [
+                  "Sử dụng số dư mô phỏng"
+                ]
+              }
+            ]
+          },
+          {
+            "role": "Footer",
+            "nodes": [
+              {
+                "id": "confirm.actions",
+                "name": "Thao tác xác nhận",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "P07"
+                ],
+                "kind": "pair",
+                "content": [
+                  "Xác nhận mô phỏng",
+                  "Sửa thông tin"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "screen": "result",
+      "root": {
+        "role": "Screen",
+        "regions": [
+          {
+            "role": "Header",
+            "nodes": [
+              {
+                "id": "result.header",
+                "name": "Thanh đầu màn hình và nhãn DEMO",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "V2"
+                ],
+                "variant": "back",
+                "step": ""
+              }
+            ]
+          },
+          {
+            "role": "ScrollContent",
+            "nodes": [
+              {
+                "id": "result.status",
+                "name": "Đã ghi nhận giao dịch DEMO",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "V2"
+                ],
+                "kind": "hero",
+                "content": [
+                  "100.000 ₫",
+                  "Chuyển mô phỏng thành công"
+                ]
+              },
+              {
+                "id": "result.receipt",
+                "name": "Biên nhận demo",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "V2"
+                ],
+                "kind": "facts",
+                "content": [
+                  "Từ: An Nguyễn",
+                  "Đến: Bình Trần",
+                  "Lời nhắn: Cà phê sáng",
+                  "Thời gian: 16:13 30/11/26"
+                ]
+              }
+            ]
+          },
+          {
+            "role": "Footer",
+            "nodes": [
+              {
+                "id": "result.actions",
+                "name": "Điều hướng sau chuyển",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "P05",
+                  "V2"
+                ],
+                "kind": "pair",
+                "content": [
+                  "Xem lịch sử",
+                  "Về Tổng quan"
+                ]
+              },
+              {
+                "id": "result.tabs",
+                "name": "Điều hướng",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "V2"
+                ],
+                "kind": "tabs",
+                "content": [
+                  "Tổng quan",
+                  "Lịch sử",
+                  "Hồ sơ"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "screen": "history",
+      "root": {
+        "role": "Screen",
+        "regions": [
+          {
+            "role": "Header",
+            "nodes": [
+              {
+                "id": "history.header",
+                "name": "Thanh đầu màn hình và nhãn DEMO",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "V2"
+                ],
+                "variant": "brand",
+                "step": ""
+              }
+            ]
+          },
+          {
+            "role": "ScrollContent",
+            "nodes": [
+              {
+                "id": "history.account",
+                "name": "Đang xem tài khoản",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "V2"
+                ],
+                "kind": "hint",
+                "content": [
+                  "An Nguyễn"
+                ]
+              },
+              {
+                "id": "history.query",
+                "name": "Tìm trong lịch sử",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "V2"
+                ],
+                "kind": "search",
+                "content": [
+                  "Tên hoặc lời nhắn"
+                ]
+              },
+              {
+                "id": "history.directions",
+                "name": "Hướng giao dịch",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "V2"
+                ],
+                "kind": "chips",
+                "content": [
+                  "Tất cả",
+                  "Đã gửi",
+                  "Đã nhận"
+                ]
+              },
+              {
+                "id": "history.rows",
+                "name": "Giao dịch demo",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "P06"
+                ],
+                "kind": "rows",
+                "content": [
+                  "Đến Bình Trần",
+                  "−100.000 ₫  ·  16:13 30/11/26"
+                ]
+              }
+            ]
+          },
+          {
+            "role": "Footer",
+            "nodes": [
+              {
+                "id": "history.tabs",
+                "name": "Điều hướng",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "V2"
+                ],
+                "kind": "tabs",
+                "content": [
+                  "Tổng quan",
+                  "Lịch sử",
+                  "Hồ sơ"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "screen": "detail",
+      "root": {
+        "role": "Screen",
+        "regions": [
+          {
+            "role": "Header",
+            "nodes": [
+              {
+                "id": "detail.header",
+                "name": "Thanh đầu màn hình và nhãn DEMO",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "V2"
+                ],
+                "variant": "back",
+                "step": ""
+              }
+            ]
+          },
+          {
+            "role": "ScrollContent",
+            "nodes": [
+              {
+                "id": "detail.amount",
+                "name": "Giao dịch đã ghi nhận · DEMO",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "V2"
+                ],
+                "kind": "hero",
+                "content": [
+                  "100.000 ₫",
+                  "Đã gửi"
+                ]
+              },
+              {
+                "id": "detail.facts",
+                "name": "Thông tin bản ghi",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "V2"
+                ],
+                "kind": "facts",
+                "content": [
+                  "Từ: An Nguyễn",
+                  "Đến: Bình Trần",
+                  "Lời nhắn: Cà phê sáng",
+                  "Thời gian: 16:13 30/11/26"
+                ]
+              }
+            ]
+          },
+          {
+            "role": "Footer",
+            "nodes": [
+              {
+                "id": "detail.back",
+                "name": "Về lịch sử",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "P06"
+                ],
+                "kind": "primary",
+                "content": []
+              },
+              {
+                "id": "detail.tabs",
+                "name": "Điều hướng",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "V2"
+                ],
+                "kind": "tabs",
+                "content": [
+                  "Tổng quan",
+                  "Lịch sử",
+                  "Hồ sơ"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "screen": "profile",
+      "root": {
+        "role": "Screen",
+        "regions": [
+          {
+            "role": "Header",
+            "nodes": [
+              {
+                "id": "profile.header",
+                "name": "Thanh đầu màn hình và nhãn DEMO",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "V2"
+                ],
+                "variant": "brand",
+                "step": ""
+              }
+            ]
+          },
+          {
+            "role": "ScrollContent",
+            "nodes": [
+              {
+                "id": "profile.active",
+                "name": "Tài khoản đang dùng",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "V2"
+                ],
+                "kind": "hero",
+                "content": [
+                  "An Nguyễn",
+                  "Mã A  ·  Số dư demo 1.000.000 ₫"
+                ]
+              },
+              {
+                "id": "profile.accounts",
+                "name": "Đổi tài khoản demo",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "V2"
+                ],
+                "kind": "options",
+                "content": [
+                  "An Nguyễn  ·  Đang dùng",
+                  "Bình Trần  ·  Chọn tài khoản"
+                ]
+              },
+              {
+                "id": "profile.data",
+                "name": "Quản lý dữ liệu",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "V2"
+                ],
+                "kind": "card",
+                "content": [
+                  "Đặt lại dữ liệu demo"
+                ]
+              }
+            ]
+          },
+          {
+            "role": "Footer",
+            "nodes": [
+              {
+                "id": "profile.tabs",
+                "name": "Điều hướng",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "V2"
+                ],
+                "kind": "tabs",
+                "content": [
+                  "Tổng quan",
+                  "Lịch sử",
+                  "Hồ sơ"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "screen": "reset",
+      "root": {
+        "role": "Screen",
+        "regions": [
+          {
+            "role": "Header",
+            "nodes": [
+              {
+                "id": "reset.header",
+                "name": "Thanh đầu màn hình và nhãn DEMO",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "V2"
+                ],
+                "variant": "back",
+                "step": ""
+              }
+            ]
+          },
+          {
+            "role": "ScrollContent",
+            "nodes": [
+              {
+                "id": "reset.impact",
+                "name": "Dữ liệu sẽ thay đổi",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "V2"
+                ],
+                "kind": "facts",
+                "content": [
+                  "Xóa lịch sử giao dịch demo",
+                  "Khôi phục số dư ban đầu cho hai tài khoản"
+                ]
+              }
+            ]
+          },
+          {
+            "role": "Footer",
+            "nodes": [
+              {
+                "id": "reset.cancel",
+                "name": "Hủy",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "V2"
+                ],
+                "kind": "secondary",
+                "content": []
+              },
+              {
+                "id": "reset.reset",
+                "name": "Xác nhận đặt lại",
+                "basis": "DEMO_DESIGN",
+                "relatedEvidence": [
+                  "V2"
+                ],
+                "kind": "danger",
+                "content": []
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

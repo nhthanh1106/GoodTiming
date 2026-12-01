@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "Ví Mầm",
+    "slug": "vi-mam-demo",
+    "scheme": "vimamdemo",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "vn.vimam.demo"
+    },
+    "ios": {
+      "bundleIdentifier": "vn.vimam.demo"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      "./plugins/with-demo-loopback.cjs"
+    ]
+  }
+}

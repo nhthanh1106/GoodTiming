@@ -1,0 +1,19 @@
+flowchart TD
+    H[Tổng quan] --> P[Hồ sơ]
+    H --> L[Lịch sử]
+    P --> H
+    P --> L
+    L --> P
+    L --> H
+    H --> R[Người nhận]
+    R --> A[Số tiền]
+    A --> C[Xác nhận]
+    C --> S[Kết quả DEMO]
+    C --> A
+    S --> L
+    L --> D[Chi tiết]
+    D --> L
+    H --> X[Reset]
+    P --> X
+    X --> H
+    X --> P

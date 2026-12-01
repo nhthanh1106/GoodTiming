@@ -1,0 +1,11 @@
+{
+  "result": "PASS",
+  "screens": 15,
+  "imagesPerWidth": 30,
+  "widths": [
+    360,
+    390,
+    412
+  ],
+  "pageErrors": []
+}

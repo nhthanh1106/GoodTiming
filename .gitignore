@@ -1,0 +1,43 @@
+# Android artifacts and proprietary analysis outputs
+/targets/momo/original/
+/targets/momo/extracted/
+/targets/momo/decompiled/
+/reports/cp01/*.part
+*.apk
+*.apkm
+*.apks
+*.xapk
+*.aab
+
+# Local configuration and dependencies
+.env
+.env.*
+!.env.example
+node_modules/
+
+# Local builds, databases and unpublished decompilation evidence
+/apps/backend/dist/
+/apps/mobile/dist/
+/apps/mobile/dist-android/
+/apps/mobile/.expo/
+.data/
+test-results/
+playwright-report/
+/reports/cp02/local-evidence/
+/reports/cp02/sample-decompiled-method.txt
+__pycache__/
+
+# Local REA evidence containing method output
+/reports/cp08/rea-raw/
+/apps/mobile/android/
+/MoMo_UI_Kit (1).zip
+/MoMo_UI_Tong_hop.pdf
+/screenshots/ui-user-kit/reference/
+
+/output/
+/tmp/
+/release-artifacts/
+*.sqlite*
+*.db
+*.keystore
+*.jks

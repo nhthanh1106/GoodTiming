@@ -1,0 +1,116 @@
+[
+  {
+    "id": "home",
+    "title": "Tổng quan",
+    "priority": "P0",
+    "hierarchy": "header, BalanceCard, hành động nhanh, account rows, bottom tabs",
+    "states": "Loading số dư; không có tài khoản thì khóa thao tác; lỗi kết nối và Thử lại",
+    "links": [
+      "recipient",
+      "history",
+      "profile",
+      "reset"
+    ],
+    "basis": "DEMO_DESIGN"
+  },
+  {
+    "id": "recipient",
+    "title": "Chọn người nhận",
+    "priority": "P0",
+    "hierarchy": "header, SearchInput, ListRow, Quay lại",
+    "states": "Không có kết quả tìm kiếm",
+    "links": [
+      "amount",
+      "home"
+    ],
+    "basis": "DEMO_DESIGN"
+  },
+  {
+    "id": "amount",
+    "title": "Nhập số tiền",
+    "priority": "P0",
+    "hierarchy": "người nhận, hai input, tiếp tục, quay lại",
+    "states": "Lỗi giá trị số không hợp lệ",
+    "links": [
+      "confirm",
+      "recipient"
+    ],
+    "basis": "DEMO_DESIGN"
+  },
+  {
+    "id": "confirm",
+    "title": "Xác nhận",
+    "priority": "P0",
+    "hierarchy": "bốn dòng dữ liệu, thao tác xác nhận/sửa",
+    "states": "Đang gửi; lỗi API; retry giữ key nếu payload cũ",
+    "links": [
+      "result",
+      "amount"
+    ],
+    "basis": "DEMO_DESIGN"
+  },
+  {
+    "id": "result",
+    "title": "Kết quả",
+    "priority": "P0",
+    "hierarchy": "success, dữ liệu giao dịch và thời gian, nhãn DEMO",
+    "states": "Chỉ xuất hiện sau khi API thành công; lỗi refresh số dư hiển thị riêng",
+    "links": [
+      "history",
+      "home",
+      "profile"
+    ],
+    "basis": "DEMO_DESIGN"
+  },
+  {
+    "id": "history",
+    "title": "Lịch sử",
+    "priority": "P0",
+    "hierarchy": "SearchInput, FilterBar, ListRow, Tab",
+    "states": "Loading; không có lịch sử; lọc không khớp; lỗi và retry",
+    "links": [
+      "home",
+      "profile",
+      "detail"
+    ],
+    "basis": "DEMO_DESIGN"
+  },
+  {
+    "id": "detail",
+    "title": "Chi tiết",
+    "priority": "P0",
+    "hierarchy": "Chi tiết và thời gian, đường vào lịch sử",
+    "states": "Loading, lỗi và retry cùng ID",
+    "links": [
+      "history",
+      "home",
+      "profile"
+    ],
+    "basis": "DEMO_DESIGN"
+  },
+  {
+    "id": "profile",
+    "title": "Hồ sơ",
+    "priority": "P0",
+    "hierarchy": "tên, mã, số dư, account rows, reset",
+    "states": "Tab bị khóa khi chưa có tài khoản",
+    "links": [
+      "home",
+      "history",
+      "reset"
+    ],
+    "basis": "DEMO_DESIGN"
+  },
+  {
+    "id": "reset",
+    "title": "Đặt lại",
+    "priority": "P0",
+    "hierarchy": "mô tả xóa lịch sử, Hủy và Xác nhận",
+    "states": "Busy; lỗi hiển thị; có thể bấm lại",
+    "links": [
+      "profile",
+      "home"
+    ],
+    "basis": "DEMO_DESIGN"
+  }
+]

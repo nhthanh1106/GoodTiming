@@ -1,0 +1,25 @@
+
+Running 18 tests using 1 worker
+
+(node:15336) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\wallet-home-v3.spec.ts:8:3 › UI-CP03 layout, scroll and touch targets at 360 (3.0s)
+  ok  2 tests\wallet-home-v3.spec.ts:8:3 › UI-CP03 layout, scroll and touch targets at 390 (3.5s)
+  ok  3 tests\wallet-home-v3.spec.ts:8:3 › UI-CP03 layout, scroll and touch targets at 412 (2.3s)
+  ok  4 tests\wallet-home-v3.spec.ts:55:1 › UI-CP03 every Home shortcut reaches its demo destination (3.7s)
+  ok  5 tests\wallet-home-v3.spec.ts:82:1 › UI-CP03 local search, Back, and session notifications (3.5s)
+  ok  6 tests\wallet-reconstruction.spec.ts:9:3 › UI-V3 12-screen walkthrough and responsive audit at 360 (9.3s)
+  ok  7 tests\wallet-reconstruction.spec.ts:9:3 › UI-V3 12-screen walkthrough and responsive audit at 390 (8.1s)
+  ok  8 tests\wallet-reconstruction.spec.ts:9:3 › UI-V3 12-screen walkthrough and responsive audit at 412 (7.5s)
+  ok  9 tests\wallet-reconstruction.spec.ts:90:1 › UI-V3 detail and reset failures support safe retry (1.9s)
+  ok 10 tests\wallet-user-kit.spec.ts:7:3 › USER-KIT added panels and responsive layout at 360 (4.3s)
+  ok 11 tests\wallet-user-kit.spec.ts:7:3 › USER-KIT added panels and responsive layout at 390 (4.1s)
+  ok 12 tests\wallet-user-kit.spec.ts:7:3 › USER-KIT added panels and responsive layout at 412 (4.0s)
+  ok 13 tests\wallet-v2.spec.ts:9:1 › V2-P0 profile, recipient search, transfer, history query and filters (5.9s)
+  ok 14 tests\wallet-v2.spec.ts:88:3 › UI-VIEWPORT-360 all components fit and remain interactive (1.8s)
+  ok 15 tests\wallet-v2.spec.ts:88:3 › UI-VIEWPORT-390 all components fit and remain interactive (1.7s)
+  ok 16 tests\wallet-v2.spec.ts:88:3 › UI-VIEWPORT-412 all components fit and remain interactive (1.8s)
+  ok 17 tests\wallet.spec.ts:7:1 › UI-E2E demo transfer, both balances, history detail and reset (4.5s)
+  ok 18 tests\wallet.spec.ts:57:1 › UI-RETRY loading disables transfer and a failed initial read can be retried (1.5s)
+
+  18 passed (1.3m)

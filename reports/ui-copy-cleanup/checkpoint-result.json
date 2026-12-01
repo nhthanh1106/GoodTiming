@@ -1,0 +1,20 @@
+{
+  "status": "PASSED",
+  "approval": "PENDING_USER_REVIEW",
+  "scope": "VISIBLE_COPY_CLEANUP",
+  "previewUrl": "http://127.0.0.1:48338/?v=clean",
+  "screensChecked": 15,
+  "screenshots": 45,
+  "visiblePrototypeLabels": 0,
+  "nodePassed": 13,
+  "playwrightPassed": 18,
+  "supplementaryPassed": 10,
+  "typecheckExitCode": 0,
+  "webBuildExitCode": 0,
+  "lastChangeVerification": "Home CTA rechecked at three widths after final copy edit",
+  "independentBrand": "Ví Mầm",
+  "syntheticDataUnchanged": true,
+  "backendUnchanged": true,
+  "copyRequirementOverride": "Latest explicit user request supersedes earlier visible DEMO label requirement.",
+  "testUpdate": "UI copy locators updated, 18 cases and 131 expect() source calls retained; presence assertions replaced by absence assertions."
+}

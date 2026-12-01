@@ -1,0 +1,20 @@
+{
+  "result": "PASS",
+  "checked": [
+    {
+      "width": 360,
+      "visiblePrototypeLabels": 0,
+      "markedAccessibilityLabels": 0
+    },
+    {
+      "width": 390,
+      "visiblePrototypeLabels": 0,
+      "markedAccessibilityLabels": 0
+    },
+    {
+      "width": 412,
+      "visiblePrototypeLabels": 0,
+      "markedAccessibilityLabels": 0
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+
+> validate:spec
+> node scripts/verify/spec.mjs
+
+PASS OpenAPI, six paths
+PASS SQLite schema and non-negative balance constraint
+PASS traceability for 5 requirements

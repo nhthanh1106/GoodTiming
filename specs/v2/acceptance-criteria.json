@@ -1,0 +1,111 @@
+[
+  {
+    "requirement": "P0-01",
+    "criteria": "Hiện số dư, hành động chuyển tiền, mở hoạt động và tài khoản; thao tác bị khóa khi tải.",
+    "tests": [
+      "UI-E2E"
+    ],
+    "manualReview": "MANUAL_REVIEW_REQUIRED cho thiết kế và hành vi Android chưa quan sát"
+  },
+  {
+    "requirement": "P0-02",
+    "criteria": "Tab Tổng quan/Lịch sử/Hồ sơ và quay lại theo luồng; luồng nhập tiền dùng nút quay lại; native system back cần chạy thiết bị.",
+    "tests": [
+      "V2-P0",
+      "UI-E2E"
+    ],
+    "manualReview": "MANUAL_REVIEW_REQUIRED cho thiết kế và hành vi Android chưa quan sát"
+  },
+  {
+    "requirement": "P0-03",
+    "criteria": "Chuyển 100.000 từ A sang B, số dư 900.000 và 300.000, tổng 1.200.000.",
+    "tests": [
+      "API-VALID",
+      "UI-E2E"
+    ],
+    "manualReview": "MANUAL_REVIEW_REQUIRED cho thiết kế và hành vi Android chưa quan sát"
+  },
+  {
+    "requirement": "P0-04",
+    "criteria": "Loại tài khoản gửi; tìm không dấu theo tên hoặc mã; hiển thị trạng thái không tìm thấy.",
+    "tests": [
+      "V2-P0"
+    ],
+    "manualReview": "MANUAL_REVIEW_REQUIRED cho thiết kế và hành vi Android chưa quan sát"
+  },
+  {
+    "requirement": "P0-05",
+    "criteria": "Số VND nguyên dương, note tùy chọn tối đa 120; dữ liệu không hợp lệ báo lỗi, không gửi.",
+    "tests": [
+      "UI-E2E",
+      "V2-P0",
+      "API-ZERO",
+      "API-NEG"
+    ],
+    "manualReview": "MANUAL_REVIEW_REQUIRED cho thiết kế và hành vi Android chưa quan sát"
+  },
+  {
+    "requirement": "P0-06",
+    "criteria": "Hiện người gửi, người nhận, tiền, lời nhắn; thử lại cùng payload giữ idempotency key.",
+    "tests": [
+      "V2-P0",
+      "API-KEY",
+      "API-RACE",
+      "API-FUNDS"
+    ],
+    "manualReview": "MANUAL_REVIEW_REQUIRED cho thiết kế và hành vi Android chưa quan sát"
+  },
+  {
+    "requirement": "P0-07",
+    "criteria": "Hiện kết quả từ API và nhãn DEMO, có đường vào lịch sử.",
+    "tests": [
+      "V2-P0",
+      "UI-E2E"
+    ],
+    "manualReview": "MANUAL_REVIEW_REQUIRED cho thiết kế và hành vi Android chưa quan sát"
+  },
+  {
+    "requirement": "P0-08",
+    "criteria": "Một bản ghi xuất hiện nhất quán ở lịch sử hai bên; trạng thái rỗng và lỗi có thể thử lại.",
+    "tests": [
+      "UI-E2E",
+      "API-VALID"
+    ],
+    "manualReview": "MANUAL_REVIEW_REQUIRED cho thiết kế và hành vi Android chưa quan sát"
+  },
+  {
+    "requirement": "P0-09",
+    "criteria": "Tìm đối tác, mã, lời nhắn hoặc số tiền theo chuỗi ký tự; lọc tất cả/đã gửi/đã nhận kết hợp từ khóa.",
+    "tests": [
+      "V2-P0"
+    ],
+    "manualReview": "MANUAL_REVIEW_REQUIRED cho thiết kế và hành vi Android chưa quan sát"
+  },
+  {
+    "requirement": "P0-10",
+    "criteria": "Mở đúng giao dịch từ lịch sử, hiển thị số tiền và lời nhắn giống API.",
+    "tests": [
+      "V2-P0",
+      "API-VALID"
+    ],
+    "manualReview": "MANUAL_REVIEW_REQUIRED cho thiết kế và hành vi Android chưa quan sát"
+  },
+  {
+    "requirement": "P0-11",
+    "criteria": "Hiện tên, mã demo, số dư. Đổi tài khoản cập nhật thông tin.",
+    "tests": [
+      "V2-P0"
+    ],
+    "manualReview": "MANUAL_REVIEW_REQUIRED cho thiết kế và hành vi Android chưa quan sát"
+  },
+  {
+    "requirement": "P0-12",
+    "criteria": "Xác nhận trước khi xóa lịch sử; khôi phục seed và trở lại điểm bắt đầu reset.",
+    "tests": [
+      "UI-E2E",
+      "V2-P0",
+      "API-RESTART"
+    ],
+    "manualReview": "MANUAL_REVIEW_REQUIRED cho thiết kế và hành vi Android chưa quan sát"
+  }
+]

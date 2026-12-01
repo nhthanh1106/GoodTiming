@@ -1,0 +1,341 @@
+{
+  "checkpoint": "UI-CP02",
+  "sources": {
+    "P01": {
+      "title": "Ảnh hướng dẫn của MoMo, bước 1",
+      "path": "https://homepage.momocdn.net/img/momo-upload-api-231122134940-638362577802048608.png",
+      "observation": "Màn hình minh họa có tìm kiếm và chuông ở đầu, khuyến mãi, lối tắt, vùng số dư, lưới tính năng và đề xuất. Thứ tự chỉ được quan sát trong ảnh công khai.",
+      "kind": "PUBLIC_REFERENCE",
+      "build": "UNKNOWN"
+    },
+    "P02": {
+      "title": "Ảnh hướng dẫn của MoMo, bước 3",
+      "path": "https://homepage.momocdn.net/img/momo-upload-api-231122134959-638362577992610789.png",
+      "observation": "Ảnh đặt ô tìm kiếm ở đầu, tiếp theo là nhóm bộ lọc, người nhận đề xuất và danh sách. Dữ liệu danh bạ trong ảnh thuộc hệ thống nguồn.",
+      "kind": "PUBLIC_REFERENCE",
+      "build": "UNKNOWN"
+    },
+    "P03": {
+      "title": "Ảnh hướng dẫn của MoMo, bước 4",
+      "path": "https://homepage.momocdn.net/img/momo-upload-api-231122135003-638362578037320251.png",
+      "observation": "Người nhận ở đầu, số tiền nổi bật, lời nhắn ở dưới và hành động chính ở đáy.",
+      "kind": "PUBLIC_REFERENCE",
+      "build": "UNKNOWN"
+    },
+    "P04": {
+      "title": "Ảnh hướng dẫn của MoMo, bước 5",
+      "path": "https://homepage.momocdn.net/img/momo-upload-api-231122135008-638362578082308044.png",
+      "observation": "Ảnh có vùng nguồn tiền và vùng chi tiết giao dịch, trong đó có người nhận, số tiền và lời nhắn. CTA cuối không được dùng để kết luận vị trí từ ảnh này.",
+      "kind": "PUBLIC_REFERENCE",
+      "build": "UNKNOWN"
+    },
+    "P05": {
+      "title": "FAQ MoMo về kết quả",
+      "path": "https://www.momo.vn/hoi-dap/lam-the-nao-de-biet-giao-dich-da-thanh-cong",
+      "observation": "FAQ mô tả xác minh bằng thông báo, số dư hoặc lịch sử và nêu chuông ở vùng trên của Trang chủ. Cây màn hình kết quả chưa được quan sát.",
+      "kind": "PUBLIC_REFERENCE",
+      "build": "UNKNOWN"
+    },
+    "P06": {
+      "title": "FAQ MoMo về lịch sử và chi tiết",
+      "path": "https://www.momo.vn/hoi-dap/khi-chuyen-tien-neu-gap-su-co-va-nguoi-nhan-khong-nhan-duoc-toi-phai-lam-sao",
+      "observation": "FAQ mô tả Trang chủ → Lịch sử → chọn giao dịch → Chi tiết. Bố cục tìm kiếm, bộ lọc và các trường chi tiết chưa được xác lập từ FAQ.",
+      "kind": "PUBLIC_REFERENCE",
+      "build": "UNKNOWN"
+    },
+    "P07": {
+      "title": "Hướng dẫn chính thức về luồng chuyển",
+      "path": "https://www.momo.vn/chuyen-nhan-tien",
+      "observation": "Bước 1–5 xác nhận thứ tự chức năng từ Trang chủ, chọn người nhận, nhập tiền/lời nhắn, chọn nguồn và xác nhận.",
+      "kind": "PUBLIC_REFERENCE",
+      "build": "UNKNOWN"
+    },
+    "A01": {
+      "title": "Tên lớp ứng viên trong APK",
+      "path": "../../reports/cp04/evidence.jsonl",
+      "observation": "CP04-F04 ghi nhận HomeScreenKt và TransactionHistoryScreenKt ở classes5.dex của base. Giá trị chỉ ở mức tên ứng viên.",
+      "kind": "ARTIFACT_FACT"
+    },
+    "A02": {
+      "title": "Giới hạn kiểm kê APK UI-CP01",
+      "path": "../../reports/ui-cp01/ui-resource-analysis.md",
+      "observation": "UI01-E04 là XML AppCompat mẫu và theme khai báo. UI01-E06 là một phương thức đổi chủ đề dùng Compose. UI01-E07/E08 giới hạn phần RN và cây runtime. Chưa có giao cắt widget cụ thể với chín màn nghiệp vụ.",
+      "kind": "ARTIFACT_FACT"
+    },
+    "V2": {
+      "title": "Traceability và UX của Ví Mầm V2",
+      "path": "../v2/traceability-matrix.json",
+      "observation": "Các P0 và luồng đã có của bản demo. Ảnh V2 từng màn có trong screen-inventory.json.",
+      "kind": "DEMO_BASELINE"
+    },
+    "D01": {
+      "title": "Đặc tả giao diện riêng của Ví Mầm",
+      "path": "UX_SPEC.md",
+      "observation": "Quyết định bố cục và hành vi cho ví mô phỏng, dùng dữ liệu demo và API V2.",
+      "kind": "DEMO_DESIGN"
+    }
+  },
+  "screens": [
+    {
+      "id": "home",
+      "title": "Trang chủ",
+      "purpose": "Vào nhanh tác vụ, xem số dư và tìm tính năng demo.",
+      "hierarchy": "AppBar, SearchTrigger và NoticeTrigger ở trên. BalanceSummary → QuickActionRow → PromoCard → ServiceGrid → RecommendationCard trong vùng cuộn. TabBar ở đáy.",
+      "navigation": "Tổng quan ↔ Lịch sử/Hồ sơ. Chuyển tiền → Người nhận. Tìm tính năng và Thông báo mở panel trong Trang chủ, đóng bằng nút Đóng hoặc Back. Reset nằm trong Hồ sơ và lối quản lý dữ liệu ở Trang chủ.",
+      "interaction": "Cuộn dọc, không cuộn ngang. Tìm tính năng demo theo nhãn không dấu, có rỗng. Thông báo trong phiên có rỗng và mở kết quả đã ghi nhận trong phiên. Khi tải/lỗi số dư, khóa tác vụ cần tài khoản và có Thử lại. Nội dung khuyến mãi mẫu và đề xuất có đích thật trong demo.",
+      "links": [
+        "recipient",
+        "history",
+        "profile",
+        "reset"
+      ],
+      "p0": [
+        "P0-01",
+        "P0-02",
+        "P0-03",
+        "P0-12"
+      ],
+      "evidence": [
+        "A01",
+        "A02",
+        "P01",
+        "P05",
+        "P07"
+      ],
+      "layoutOrigin": "DEMO_DESIGN",
+      "apkLayout": "UNKNOWN",
+      "v2Screenshot": "screenshots/cp11/01-home.png",
+      "wireframe": "specs/ui-v3/wireframes/01-home.png",
+      "current": "V2 đặt số dư, hai nút, danh sách tài khoản và reset trong một cột.",
+      "proposal": "Số dư đứng đầu nội dung sau vùng tìm kiếm. Thêm khối ưu đãi, lưới DEMO và đề xuất. Giữ lối đổi tài khoản qua Hồ sơ, giữ lối reset Trang chủ.",
+      "review": "Xem được số dư và hành động Chuyển tiền ngay ở đầu. Tại 360/390/412 px, lưới co đều và cuộn tới đề xuất. Kiểm tra từng lối tắt có đích thật."
+    },
+    {
+      "id": "recipient",
+      "title": "Danh sách người nhận",
+      "purpose": "Tìm và chọn tài khoản seed khác tài khoản đang gửi.",
+      "hierarchy": "StepBar → SearchField → khu vực người nhận demo → RecipientRows trong vùng cuộn.",
+      "navigation": "Trang chủ → Người nhận → Nhập số tiền. Back về Trang chủ. Chọn một dòng mới chuyển bước, giữ truy vấn nếu quay lại từ Nhập số tiền.",
+      "interaction": "Tìm không dấu theo tên hoặc mã, loại tài khoản đang gửi. Danh sách cuộn dọc khi dài. Hiện riêng không có người nhận và không khớp. Giữ hàng đủ cao khi bàn phím mở.",
+      "links": [
+        "home",
+        "amount"
+      ],
+      "p0": [
+        "P0-02",
+        "P0-04"
+      ],
+      "evidence": [
+        "A02",
+        "P02",
+        "P07"
+      ],
+      "layoutOrigin": "DEMO_DESIGN",
+      "apkLayout": "UNKNOWN",
+      "v2Screenshot": "screenshots/cp11/03-recipient.png",
+      "wireframe": "specs/ui-v3/wireframes/02-recipient.png",
+      "current": "V2 để ô tìm, danh sách và nút Quay lại chung một panel.",
+      "proposal": "Tách tìm kiếm và kết quả thành hai vùng. Hàng người nhận hiển thị tên và mã demo. Dùng một danh sách seed.",
+      "review": "Tìm `binh` thấy `Bình Trần`. Không hiển thị tài khoản gửi. Quay lại từ bước nhập tiền giữ truy vấn."
+    },
+    {
+      "id": "amount",
+      "title": "Nhập số tiền",
+      "purpose": "Nhập số VND nguyên dương và lời nhắn tùy chọn.",
+      "hierarchy": "StepBar → RecipientSummary → AmountField → NoteField, rồi ContinueButton ở vùng hành động.",
+      "navigation": "Người nhận → Nhập số tiền → Xác nhận. Back về Người nhận. Từ Xác nhận quay lại để sửa, giữ bản nháp hiện tại.",
+      "interaction": "Cuộn phần form khi bàn phím mở, CTA vẫn tới được, không che lỗi. Tiền: số nguyên VND dương trong phạm vi an toàn. Lời nhắn tối đa 120 ký tự. Lỗi đặt cạnh trường và giữ giá trị đã nhập.",
+      "links": [
+        "recipient",
+        "confirm"
+      ],
+      "p0": [
+        "P0-02",
+        "P0-05"
+      ],
+      "evidence": [
+        "A02",
+        "P03",
+        "P07"
+      ],
+      "layoutOrigin": "DEMO_DESIGN",
+      "apkLayout": "UNKNOWN",
+      "v2Screenshot": "screenshots/cp11/04-amount.png",
+      "wireframe": "specs/ui-v3/wireframes/03-amount.png",
+      "current": "V2 dùng hai input cùng các nút trong một panel.",
+      "proposal": "Nâng số tiền thành vùng nổi bật, tách hàng người nhận và vùng lời nhắn, đưa Tiếp tục xuống vùng thao tác.",
+      "review": "Thử rỗng, 0, âm, chữ và số vượt phạm vi. Giá trị hợp lệ đi tiếp và giữ tiền/lời nhắn khi sửa."
+    },
+    {
+      "id": "confirm",
+      "title": "Xác nhận giao dịch",
+      "purpose": "Soát lại bản nháp trước khi gửi giao dịch giả.",
+      "hierarchy": "StepBar → AmountSummary → TransferFacts gồm nguồn/người gửi, người nhận và lời nhắn → DemoNotice → ActionDock.",
+      "navigation": "Nhập số tiền ↔ Xác nhận. Sửa thông tin về Nhập số tiền. Chỉ phản hồi gửi thành công mới sang Kết quả.",
+      "interaction": "Cuộn dọc khi lời nhắn dài. Khi gửi, khóa nút và điều hướng. Khi lỗi, hiển thị tại chỗ và cho thử lại với cùng khóa nếu payload không đổi. Đổi payload dùng khóa mới.",
+      "links": [
+        "amount",
+        "result"
+      ],
+      "p0": [
+        "P0-02",
+        "P0-06"
+      ],
+      "evidence": [
+        "A02",
+        "P04",
+        "P07"
+      ],
+      "layoutOrigin": "DEMO_DESIGN",
+      "apkLayout": "UNKNOWN",
+      "v2Screenshot": "screenshots/cp11/05-confirm.png",
+      "wireframe": "specs/ui-v3/wireframes/04-confirm.png",
+      "current": "V2 hiển thị bốn dòng dữ liệu với nút Xác nhận và Sửa trong panel.",
+      "proposal": "Đưa số tiền lên trước. Nhóm nguồn tiền demo và dữ liệu kiểm tra, ghim hai thao tác ở cuối.",
+      "review": "Đọc được người gửi/nhận, tiền, lời nhắn. Thử nhấp liên tiếp và retry cùng payload, chỉ tạo một giao dịch."
+    },
+    {
+      "id": "result",
+      "title": "Kết quả giao dịch demo",
+      "purpose": "Cho biết giao dịch đã ghi nhận và cung cấp lối kiểm tra lịch sử.",
+      "hierarchy": "StatusHero → TransferFacts → ActionDock và tab của V2.",
+      "navigation": "Sau xác nhận thành công → Kết quả. Xem lịch sử → Lịch sử và đặt lại truy vấn/lọc để thấy bản ghi mới. Về Tổng quan → Trang chủ.",
+      "interaction": "Cuộn dọc nếu nội dung dài. Kết quả chỉ xuất hiện sau khi API xác nhận. Lỗi làm mới số dư hiển thị riêng và không biến thành gửi thất bại. Tab và thao tác tuân theo khóa busy.",
+      "links": [
+        "history",
+        "home",
+        "profile"
+      ],
+      "p0": [
+        "P0-02",
+        "P0-03",
+        "P0-07"
+      ],
+      "evidence": [
+        "A02",
+        "P05"
+      ],
+      "layoutOrigin": "DEMO_DESIGN",
+      "apkLayout": "UNKNOWN",
+      "v2Screenshot": "screenshots/cp11/06-result.png",
+      "wireframe": "specs/ui-v3/wireframes/05-result.png",
+      "current": "V2 dùng tiêu đề thành công, panel dữ liệu và nút Xem lịch sử.",
+      "proposal": "Đặt trạng thái và số tiền ở vùng đầu, giữ thông tin biên nhận và bổ sung nút Về Tổng quan.",
+      "review": "Thấy DEMO, số tiền và thời gian. Chọn Xem lịch sử thấy giao dịch vừa tạo. Lỗi refresh số dư không làm gửi lại."
+    },
+    {
+      "id": "history",
+      "title": "Lịch sử giao dịch",
+      "purpose": "Xem, tìm và lọc giao dịch theo tài khoản demo đang dùng.",
+      "hierarchy": "AppBar → AccountScope → HistorySearch → DirectionFilter → TransactionRows → TabBar.",
+      "navigation": "Tổng quan/Tab/Kết quả → Lịch sử. Chạm giao dịch → Chi tiết. Back từ Chi tiết khôi phục truy vấn và bộ lọc của danh sách.",
+      "interaction": "Cuộn dọc danh sách. Từ khóa và chiều giao dịch kết hợp. Hai trạng thái rỗng cho dữ liệu trống và bộ lọc không khớp. Có loading, lỗi và Thử lại giữ điều kiện lọc.",
+      "links": [
+        "home",
+        "profile",
+        "detail"
+      ],
+      "p0": [
+        "P0-02",
+        "P0-08",
+        "P0-09"
+      ],
+      "evidence": [
+        "A01",
+        "A02",
+        "P05",
+        "P06"
+      ],
+      "layoutOrigin": "DEMO_DESIGN",
+      "apkLayout": "UNKNOWN",
+      "v2Screenshot": "screenshots/cp11/07-history.png",
+      "wireframe": "specs/ui-v3/wireframes/06-history.png",
+      "current": "V2 đặt tìm kiếm, bộ lọc trong panel và kết quả trong panel kế tiếp.",
+      "proposal": "Hiện rõ phạm vi tài khoản, tách vùng lọc khỏi danh sách để quét nhanh. Giữ bộ lọc, số tiền có dấu và thời gian trên từng hàng.",
+      "review": "Lọc Đã gửi/Đã nhận kết hợp tìm tên hoặc lời nhắn. Chi tiết quay lại giữ truy vấn. Thử lại giữ bộ lọc."
+    },
+    {
+      "id": "detail",
+      "title": "Chi tiết giao dịch",
+      "purpose": "Xác nhận thông tin của một bản ghi đã chọn.",
+      "hierarchy": "AppBar có Back → TransactionSummary → TransactionFacts → ReturnAction, giữ tab Lịch sử.",
+      "navigation": "Lịch sử → Chi tiết. Back hoặc Về lịch sử quay về danh sách với từ khóa và bộ lọc cũ.",
+      "interaction": "Cuộn dọc và xuống dòng với lời nhắn dài. Có loading, lỗi/không xem được bản ghi và Thử lại cùng ID. Chỉ hiển thị dữ liệu trả về của bản ghi demo.",
+      "links": [
+        "history",
+        "home",
+        "profile"
+      ],
+      "p0": [
+        "P0-02",
+        "P0-10"
+      ],
+      "evidence": [
+        "A02",
+        "P06"
+      ],
+      "layoutOrigin": "DEMO_DESIGN",
+      "apkLayout": "UNKNOWN",
+      "v2Screenshot": "screenshots/cp11/08-detail.png",
+      "wireframe": "specs/ui-v3/wireframes/07-detail.png",
+      "current": "V2 dùng panel năm dòng dữ liệu và nút Xem lịch sử.",
+      "proposal": "Thêm số tiền và trạng thái demo ở đầu, tách thông tin bản ghi thành nhóm để đọc rõ hơn.",
+      "review": "Mở đúng bản ghi đang chọn. Thử lại truy vấn cùng ID và quay về đúng lịch sử trước đó."
+    },
+    {
+      "id": "profile",
+      "title": "Hồ sơ",
+      "purpose": "Xem tài khoản đang dùng và đổi giữa tài khoản demo seed.",
+      "hierarchy": "AppBar → ActiveProfile → AccountSelector → DataManagement → TabBar.",
+      "navigation": "Tab Hồ sơ hoặc lối Đổi tài khoản ở Trang chủ → Hồ sơ. Đặt lại → Reset. Đổi tài khoản giữ màn Hồ sơ và cập nhật các tab theo tài khoản mới.",
+      "interaction": "Cuộn dọc. Hàng được chọn có chữ và trạng thái truy cập. Khóa thao tác khi đang tải. Tài khoản thiếu dữ liệu có trạng thái rỗng/lỗi dùng luồng thử lại tải tài khoản.",
+      "links": [
+        "home",
+        "history",
+        "reset"
+      ],
+      "p0": [
+        "P0-02",
+        "P0-03",
+        "P0-11",
+        "P0-12"
+      ],
+      "evidence": [
+        "A02"
+      ],
+      "layoutOrigin": "DEMO_DESIGN",
+      "apkLayout": "UNKNOWN",
+      "v2Screenshot": "screenshots/cp11/02-profile.png",
+      "wireframe": "specs/ui-v3/wireframes/08-profile.png",
+      "current": "V2 gom hồ sơ, lựa chọn tài khoản và reset trong một panel.",
+      "proposal": "Tách thông tin tài khoản, vùng đổi tài khoản và vùng quản lý dữ liệu thành ba nhóm.",
+      "review": "Đổi sang Bình và kiểm tra số dư, lịch sử theo Bình. Nhìn rõ tài khoản đang dùng và lối Reset."
+    },
+    {
+      "id": "reset",
+      "title": "Đặt lại dữ liệu demo",
+      "purpose": "Xin xác nhận trước khi xóa giao dịch demo và khôi phục số dư seed.",
+      "hierarchy": "AppBar có Back → ImpactSummary → ActionDock với Hủy trước và hành động phá hủy được phân biệt.",
+      "navigation": "Từ Trang chủ hoặc Hồ sơ → Reset. Hủy/Back hoặc hoàn tất thành công quay về đúng nơi mở. Lúc đang gửi yêu cầu, khóa đóng và nhấp lặp.",
+      "interaction": "Cuộn dọc ở khung thấp. Có trạng thái xác nhận, đang đặt lại và lỗi có thể thử lại. Xóa lịch sử và phục hồi số dư chỉ sau khi API thành công.",
+      "links": [
+        "home",
+        "profile"
+      ],
+      "p0": [
+        "P0-02",
+        "P0-12"
+      ],
+      "evidence": [
+        "A02"
+      ],
+      "layoutOrigin": "DEMO_DESIGN",
+      "apkLayout": "UNKNOWN",
+      "v2Screenshot": "screenshots/cp11/09-reset.png",
+      "wireframe": "specs/ui-v3/wireframes/09-reset.png",
+      "current": "V2 đặt lời cảnh báo và hai nút trong một panel.",
+      "proposal": "Tách từng hệ quả để đọc trước. Hủy là lựa chọn đầu tiên và được ưu tiên khi nhận focus.",
+      "review": "Hủy giữ dữ liệu và quay đúng màn nguồn. Xác nhận xóa lịch sử demo, khôi phục số dư seed và quay đúng màn nguồn."
+    }
+  ]
+}

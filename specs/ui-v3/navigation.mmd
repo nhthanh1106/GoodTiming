@@ -1,0 +1,21 @@
+flowchart TD
+    home["Trang chủ"] <-->|Tab| history["Lịch sử"]
+    history <-->|Tab| profile["Hồ sơ"]
+    profile <-->|Tab hoặc đổi tài khoản| home
+    home -->|Chuyển tiền| recipient["Chọn người nhận"]
+    recipient -->|Quay lại| home
+    recipient <-->|Chọn hoặc quay lại| amount["Nhập số tiền"]
+    amount <-->|Tiếp tục hoặc sửa| confirm["Xác nhận"]
+    confirm -->|API thành công| result["Kết quả DEMO"]
+    result -->|Xem lịch sử và xóa lọc| history
+    result --> home & profile
+    history <-->|Chọn bản ghi hoặc quay lại giữ lọc| detail["Chi tiết"]
+    detail --> home & profile
+    home -->|Quản lý dữ liệu| reset["Đặt lại dữ liệu demo"]
+    profile -->|Đặt lại| reset
+    reset -->|Quay về đúng màn nguồn| home & profile
+    home --> search["Panel tìm tính năng"]
+    home --> notices["Panel thông báo trong phiên"]
+    search -->|Đóng| home
+    notices -->|Đóng| home
+    notices -.->|Mở kết quả đã ghi nhận trong phiên| result
