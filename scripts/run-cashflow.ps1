@@ -6,4 +6,4 @@ $env:EXPO_PUBLIC_API_BASE_URL = 'http://127.0.0.1:43933'
 $env:WALLET_PREVIEW_DB = Join-Path (Get-Location) '.data/cashflow.sqlite'
 npm.cmd run build
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-node tests/serve-demo.mjs
+node --env-file-if-exists=.env tests/serve-demo.mjs

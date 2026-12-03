@@ -19,6 +19,9 @@ async function request<T>(account: string, path = '', method = 'GET', body?: unk
   return value as T;
 }
 export const assistantApi = {
+  aiStatus: (account: string) => request<{configured: boolean; model: string | null; provider: string}>(account, '/ai/status'),
+  understand: (account: string, input: {text?: string; dataUrl?: string; filename?: string; selfName?: string; consent: boolean}) => request<AssistantState>(account, '/understand', 'POST', input),
+  narration: (account: string, kind: 'salary' | 'brake', id: string) => request<{text: string; factualText: string}>(account, '/narration', 'POST', {kind,id}),
   state: (account: string) => request<AssistantState>(account),
   plan: (account: string, input: Pick<CashPlan, 'payday' | 'reserve' | 'autoRemind'>) => request<AssistantState>(account, '/plan', 'PUT', input),
   add: (account: string, input: CashEventInput) => request<AssistantState>(account, '/events', 'POST', input),

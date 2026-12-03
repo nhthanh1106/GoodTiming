@@ -1,0 +1,328 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\ADMIN\\Documents\\PRJ\\Momo\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/claude-upgrade.spec.ts",
+      "--reporter=list,json"
+    ],
+    "configFile": "C:\\Users\\ADMIN\\Documents\\PRJ\\Momo\\output\\releases\\GoodTiming-main\\playwright.config.ts",
+    "rootDir": "C:/Users/ADMIN/Documents/PRJ/Momo/output/releases/GoodTiming-main/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/ADMIN/Documents/PRJ/Momo/output/releases/GoodTiming-main/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/ADMIN/Documents/PRJ/Momo/output/releases/GoodTiming-main/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\ADMIN\\Documents\\PRJ\\Momo\\output\\releases\\GoodTiming-main\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Users\\ADMIN\\Documents\\PRJ\\Momo\\output\\releases\\GoodTiming-main\\tests",
+        "snapshotDir": "C:\\Users\\ADMIN\\Documents\\PRJ\\Momo\\output\\releases\\GoodTiming-main\\tests",
+        "testIgnore": [],
+        "testMatch": "*.spec.ts",
+        "timeout": 30000,
+        "use": {
+          "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Mobile Safari/537.36",
+          "viewport": {
+            "width": 412,
+            "height": 839
+          },
+          "screen": {
+            "width": 412,
+            "height": 915
+          },
+          "deviceScaleFactor": 2.625,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "chromium",
+          "browserName": "chromium",
+          "baseURL": "http://127.0.0.1:8081"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": {
+      "command": "node tests/serve-demo.mjs",
+      "url": "http://127.0.0.1:8081",
+      "reuseExistingServer": false,
+      "env": {
+        "ALLUSERSPROFILE": "C:\\ProgramData",
+        "APPDATA": "C:\\Users\\ADMIN\\AppData\\Roaming",
+        "BROWSER_USE_ACCESS_EXECUTOR_ID": "[\"eedf4f2d-10a1-47a5-929f-8eef2d7d288f\",\"native-browser-plugin\"]",
+        "BROWSER_USE_ACCESS_PIPE_PATH": "\\\\.\\pipe\\codex-app-tools-397b4f65-bab7-419f-8a07-d3b8929daaea",
+        "BROWSER_USE_ACCESS_VERIFYING_IDENTITY": "MCowBQYDK2VwAyEAi3sSzgbx7FYlZQ7h0RA8xGGzxWr7YPt5H1n8h/k+e7s=",
+        "CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGS": "1",
+        "CODEX_APP_RUNTIME_CLI_PATH": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1123.12889.0_x64__2p2nqsd0c76g0\\app\\resources\\codex.exe",
+        "CODEX_APP_TOOLS_PIPE_PATH": "\\\\.\\pipe\\codex-app-tools-397b4f65-bab7-419f-8a07-d3b8929daaea",
+        "CODEX_CI": "1",
+        "CODEX_INTERNAL_ORIGINATOR_OVERRIDE": "Codex Desktop",
+        "CODEX_MCP_NODE_PATH": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1123.12889.0_x64__2p2nqsd0c76g0\\app\\resources\\cua_node\\bin\\node.exe",
+        "CODEX_PERMISSION_PROFILE": ":danger-full-access",
+        "CODEX_SAGE_BACKFILL_TRACKER_TAB_REUSE": "1",
+        "CODEX_SESSION_ID": "01a23a18-e6be-75b3-953b-856cbb098510",
+        "CODEX_SHELL": "1",
+        "CODEX_TASK_WORKSPACE_VERIFYING_IDENTITY": "MCowBQYDK2VwAyEAi3sSzgbx7FYlZQ7h0RA8xGGzxWr7YPt5H1n8h/k+e7s=",
+        "CODEX_TECTONIC_PATH": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\native\\tectonic\\tectonic.exe",
+        "CODEX_THREAD_ID": "01a23a18-e6be-75b3-953b-856cbb098510",
+        "CODEX_TOOL_CALL_ID": "exec-4411f93a-7019-485b-bf77-a7e484c38a26",
+        "CODEX_VERSION": "0.173.0-alpha.4.1",
+        "CODEX_WINDOWS_REGISTERED_CORE": "1",
+        "CODEX_WINDOWS_SANDBOX_PACKAGE_FAMILY": "OpenAI.Codex_2p2nqsd0c76g0",
+        "COLORTERM": "",
+        "CommonProgramFiles": "C:\\Program Files\\Common Files",
+        "CommonProgramFiles(x86)": "C:\\Program Files (x86)\\Common Files",
+        "CommonProgramW6432": "C:\\Program Files\\Common Files",
+        "COMPUTERNAME": "LAPTOP-ELKU5RUP",
+        "ComSpec": "C:\\WINDOWS\\system32\\cmd.exe",
+        "DISABLE_AUTO_UPDATE": "true",
+        "DriverData": "C:\\Windows\\System32\\Drivers\\DriverData",
+        "GH_PAGER": "cat",
+        "GIT_CONFIG_COUNT": "10",
+        "GIT_CONFIG_KEY_0": "credential.https://chatgpt.com/backend-api/codex/sites/git/.helper",
+        "GIT_CONFIG_KEY_1": "credential.https://chatgpt.com/backend-api/codex/sites/git/.helper",
+        "GIT_CONFIG_KEY_2": "credential.https://chatgpt.com/backend-api/codex/sites/git/.useHttpPath",
+        "GIT_CONFIG_KEY_3": "http.https://chatgpt.com/backend-api/codex/sites/git/.proactiveAuth",
+        "GIT_CONFIG_KEY_4": "http.https://chatgpt.com/backend-api/codex/sites/git/.followRedirects",
+        "GIT_CONFIG_KEY_5": "credential.https://chatgpt-staging.com/backend-api/codex/sites/git/.helper",
+        "GIT_CONFIG_KEY_6": "credential.https://chatgpt-staging.com/backend-api/codex/sites/git/.helper",
+        "GIT_CONFIG_KEY_7": "credential.https://chatgpt-staging.com/backend-api/codex/sites/git/.useHttpPath",
+        "GIT_CONFIG_KEY_8": "http.https://chatgpt-staging.com/backend-api/codex/sites/git/.proactiveAuth",
+        "GIT_CONFIG_KEY_9": "http.https://chatgpt-staging.com/backend-api/codex/sites/git/.followRedirects",
+        "GIT_CONFIG_VALUE_0": "",
+        "GIT_CONFIG_VALUE_1": "!exec 'C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1123.12889.0_x64__2p2nqsd0c76g0\\app\\resources\\codex.exe' git-credential",
+        "GIT_CONFIG_VALUE_2": "true",
+        "GIT_CONFIG_VALUE_3": "auto",
+        "GIT_CONFIG_VALUE_4": "false",
+        "GIT_CONFIG_VALUE_5": "",
+        "GIT_CONFIG_VALUE_6": "!exec 'C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1123.12889.0_x64__2p2nqsd0c76g0\\app\\resources\\codex.exe' git-credential",
+        "GIT_CONFIG_VALUE_7": "true",
+        "GIT_CONFIG_VALUE_8": "auto",
+        "GIT_CONFIG_VALUE_9": "false",
+        "GIT_PAGER": "cat",
+        "HOMEDRIVE": "C:",
+        "HOMEPATH": "\\Users\\ADMIN",
+        "IGCCSVC_DB": "AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAYMIDkV2clE+nyh0EgGvrhgQAAAACAAAAAAAQZgAAAAEAACAAAACSBYe08tFXSw2vqeeV0ZU1xSaW0TxwgT0JCTBjRUCbRgAAAAAOgAAAAAIAACAAAABgBq0h+3wS6rQe6GFO/ArtOXxU+A1sfMUsBX+dBXhIUmAAAAAmEd25mpz4IcqBDCD8w4Ox7YrBj0XAJmYiu5rh6P+SpvyLbfQXg5UpVK9lRovLo+vpybX3T+CSZPjpU+jOhSlXkmMz9P25F93JZjuOVjMrWZ25rk8BsvDsJ7/IF1fsjilAAAAAxFRwCyZrI/5uL8KeRkL0ZW0wgbsvOFxEtQqJf8L59UvbO5QdlgyO7RpKMO85e5lBLJxfQSmxDBZ6ZM0eMZ5zLw==",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LC_CTYPE": "C.UTF-8",
+        "LOCALAPPDATA": "C:\\Users\\ADMIN\\AppData\\Local",
+        "LOGONSERVER": "\\\\LAPTOP-ELKU5RUP",
+        "LOG_FORMAT": "json",
+        "MOZ_PLUGIN_PATH": "C:\\Program Files (x86)\\Foxit Software\\Foxit Reader\\plugins\\",
+        "NO_COLOR": "1",
+        "NUMBER_OF_PROCESSORS": "12",
+        "OneDrive": "C:\\Users\\ADMIN\\OneDrive",
+        "OneDriveConsumer": "C:\\Users\\ADMIN\\OneDrive",
+        "OS": "Windows_NT",
+        "PAGER": "cat",
+        "Path": "C:\\Users\\ADMIN\\.codex\\tmp\\arg0-windows\\codex-arg0cVxVSg;C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\native\\powershell;C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\native\\libheif\\libheif\\bin;C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\native\\jxrlib\\jxrlib\\bin;C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\native\\poppler\\Library\\bin;C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\native\\tectonic;C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\bin\\override;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\NVIDIA Corporation\\NVIDIA NvDLISR;C:\\Program Files (x86)\\Microsoft SQL Server\\160\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\160\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\160\\DTS\\Binn\\;C:\\Program Files\\Git\\cmd;C:\\Program Files\\Docker\\Docker\\resources\\bin;C:\\Program Files\\Cloudflare\\Cloudflare WARP\\;C:\\Program Files\\nodejs\\;C:\\Users\\ADMIN\\.local\\bin;C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Python\\Python311\\Scripts\\;C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Python\\Python311\\;C:\\Users\\ADMIN\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Ollama;C:\\Users\\ADMIN\\AppData\\Local\\Python\\bin;C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Antigravity\\bin;C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Antigravity IDE\\bin;C:\\Users\\ADMIN\\AppData\\Roaming\\npm;C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Amazon\\AWSCLIV2\\;C:\\Users\\ADMIN\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Hashicorp.Terraform_Microsoft.Winget.Source_8wekyb3d8bbwe;C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim;C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\bin\\fallback;C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\node\\bin;C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\native\\git\\cmd;C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1123.12889.0_x64__2p2nqsd0c76g0\\app\\resources",
+        "PATHEXT": ".COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.CPL",
+        "PLAYWRIGHT_JSON_OUTPUT_FILE": "reports/claude-upgrade/playwright-final.json",
+        "PROCESSOR_ARCHITECTURE": "AMD64",
+        "PROCESSOR_IDENTIFIER": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+        "PROCESSOR_LEVEL": "6",
+        "PROCESSOR_REVISION": "9702",
+        "ProgramData": "C:\\ProgramData",
+        "ProgramFiles": "C:\\Program Files",
+        "ProgramFiles(x86)": "C:\\Program Files (x86)",
+        "ProgramW6432": "C:\\Program Files",
+        "PROMPT": "$P$G",
+        "PSModulePath": "C:\\Users\\ADMIN\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules;C:\\Program Files (x86)\\Microsoft SQL Server\\160\\Tools\\PowerShell\\Modules\\",
+        "PUBLIC": "C:\\Users\\Public",
+        "RUST_LOG": "warn",
+        "SHELL": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "SystemDrive": "C:",
+        "SystemRoot": "C:\\WINDOWS",
+        "TEMP": "C:\\Users\\ADMIN\\AppData\\Local\\Temp",
+        "TERM": "dumb",
+        "TMP": "C:\\Users\\ADMIN\\AppData\\Local\\Temp",
+        "USERDOMAIN": "LAPTOP-ELKU5RUP",
+        "USERDOMAIN_ROAMINGPROFILE": "LAPTOP-ELKU5RUP",
+        "USERNAME": "ADMIN",
+        "USERPROFILE": "C:\\Users\\ADMIN",
+        "windir": "C:\\WINDOWS",
+        "ZES_ENABLE_SYSMAN": "1",
+        "ZSH_TMUX_AUTOSTART": "false",
+        "ZSH_TMUX_AUTOSTARTED": "true",
+        "WALLET_RECORDING_CLOCK": "1"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "claude-upgrade.spec.ts",
+      "file": "claude-upgrade.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Claude UI discloses missing configuration and cannot send without consent",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2485,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T12:40:35.858Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "17002fdb3144febdbe97-9218965b02c7dfe264e8",
+          "file": "claude-upgrade.spec.ts",
+          "line": 4,
+          "column": 1
+        },
+        {
+          "title": "Claude UI explicit send renders review proposals; API response is mocked only in this browser case",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1841,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T12:40:38.782Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "17002fdb3144febdbe97-f6dea0b4208e2c384392",
+          "file": "claude-upgrade.spec.ts",
+          "line": 14,
+          "column": 1
+        },
+        {
+          "title": "Learning UI shows nine features and actual same-context score change after decision",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2287,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T12:40:40.664Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "17002fdb3144febdbe97-3decb5e431dfa95a6f8a",
+          "file": "claude-upgrade.spec.ts",
+          "line": 29,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-03T12:40:28.557Z",
+    "duration": 16412.178,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

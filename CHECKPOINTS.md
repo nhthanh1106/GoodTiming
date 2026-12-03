@@ -65,3 +65,8 @@ PASSED kỹ thuật: 91 Node, 35 Playwright, lượt cuối 18 baseline, build/t
 ## OLD-UI-IMAGES-CLEANUP — 03/12/2026
 
 PASSED: gỡ 92 PNG cũ, kiểm tra hash 188 ảnh hiện tại, dựng lại 3 contact sheet và cập nhật gallery. PENDING_USER_PUSH theo yêu cầu.
+
+
+## CLAUDE-NINE-SIGNALS — 03/12/2026
+
+Code/local tests PASSED: 101 Node tuần tự, 38 browser, final 3 Claude UI + 3 capture, backend/mobile build cuối và typecheck exit 0. Claude live BLOCKED do thiếu key/model; chất lượng model và độ chính xác dự báo UNKNOWN. reports/claude-upgrade/verification.json ghi rõ phạm vi; SETUP.md có lệnh kiểm chứng live. Push code được người dùng yêu cầu; chưa suy ra nghiệm thu API thật.

@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { AssistantError } from './cashflow-errors.js';
-import { newLearningModel, predictImpulse } from './cashflow-learning.js';
+import { newLearningModel, predictImpulse, type WalletSignals } from './cashflow-learning.js';
 import type { FinancialBand, ImpulseBand, Intervention, LearningModel, MonthPlan, Assessment, CashEvent, CashPlan, Feedback, Forecast, ForecastDay, PurchaseInput, Shortage } from './cashflow-types.js';
 
 export const dayMs = 86_400_000;
@@ -60,7 +60,7 @@ export function forecast(balance: number, plan: CashPlan, events: CashEvent[]): 
 }
 const formatMoney = (value: number) => new Intl.NumberFormat('vi-VN').format(value) + 'đ';
 const dateLabel = (date: string) => date.slice(8, 10) + '/' + date.slice(5, 7);
-export function assessPurchase(balance: number, plan: CashPlan, events: CashEvent[], input: PurchaseInput, feedback: Feedback[] = [], model: LearningModel = newLearningModel(), availableBalance = balance, monthPlanRevision = plan.revision, monthPlan?: MonthPlan): Assessment {
+export function assessPurchase(balance: number, plan: CashPlan, events: CashEvent[], input: PurchaseInput, feedback: Feedback[] = [], model: LearningModel = newLearningModel(), availableBalance = balance, monthPlanRevision = plan.revision, monthPlan?: MonthPlan, wallet: WalletSignals = {}): Assessment {
   const before = forecast(balance, plan, events);
   const planned = input.plannedEventId ? events.find(row => row.id === input.plannedEventId && row.status === 'pending' && row.direction === 'out') : undefined;
   if (input.plannedEventId && !planned) throw new AssistantError(400, 'INVALID_PLANNED_ITEM', 'Khoản mua đã lên kế hoạch không còn khả dụng.');
@@ -92,7 +92,7 @@ export function assessPurchase(balance: number, plan: CashPlan, events: CashEven
   const financialBand: FinancialBand = riskAfter.shortage ? 'broken' : afterLow <= thinThreshold || input.amount > availableBalance ? 'thin' : 'safe';
   const planScore = financialBand === 'broken' ? 95 : financialBand === 'thin' ? 80 : moreRisk ? 20 : 0;
   const context = input.context;
-  const predicted = predictImpulse(context, model);
+  const predicted = predictImpulse(context, model, wallet);
   const impulseScore = predicted.score;
   const impulseBand: ImpulseBand = impulseScore === null ? 'unknown' : impulseScore < 40 ? 'low' : impulseScore < 70 ? 'medium' : 'high';
   const intervention: Intervention = impulseBand === 'high' && financialBand !== 'safe' ? 'red'

@@ -3,8 +3,9 @@ import cors from '@fastify/cors';
 import { LedgerError, openLedger, type TransferInput } from './ledger.js';
 import { AssistantError } from './cashflow-errors.js';
 import { registerCashflowRoutes } from './cashflow-routes.js';
+import type { ClaudeClient } from './cashflow-claude.js';
 
-export function buildServer(database: string, allowedOrigins: string[] = []) {
+export function buildServer(database: string, allowedOrigins: string[] = [], claude?: ClaudeClient) {
   const app = Fastify({ bodyLimit: 12 * 1024 * 1024, ajv: { customOptions: { coerceTypes: false, removeAdditional: false } } });
   const ledger = openLedger(database);
   app.addHook('onClose', async () => ledger.close());
@@ -23,7 +24,7 @@ export function buildServer(database: string, allowedOrigins: string[] = []) {
   app.get<{ Params: { account: string } }>('/accounts/:account/history', async req => ledger.history(req.params.account));
   app.get<{ Params: { id: string } }>('/transfers/:id', async req => ledger.detail(req.params.id));
   app.post('/reset', async () => ledger.reset());
-  registerCashflowRoutes(app, ledger.assistant, ledger.accounts);
+  registerCashflowRoutes(app, ledger.assistant, ledger.accounts, claude);
   app.post<{ Body: TransferInput; Headers: { 'idempotency-key': string } }>('/transfers', {
     schema: {
       headers: {

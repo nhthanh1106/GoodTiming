@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { ClaudeUnderstanding, ClaudeNarration } from './claude-assistant';
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { randomUUID } from 'expo-crypto';
 import { assistantApi, AssistantError, type AssistantState, type CashEvent, type CashEventInput,
@@ -173,7 +174,7 @@ export function CashflowAssistant({ accountId, onClose, onBalanceChange, merchan
         ? void preview({ title: purchase.title, amount: purchase.amount, context: purchase.context, plannedEventId: purchase.plannedEventId, purchaseId: purchase.id }) : void load()} disabled={busy} /></View>}
     {!!notice && <View accessibilityRole="status" style={s.success}><WebIcon name="shield" color={c.green} size={21} /><Text style={s.successText}>{notice}</Text></View>}
     {data && <>
-      <SalaryCallPanel call={data.salaryCalls.find(value => ['ringing', 'answered'].includes(value.status))} busy={busy}
+      <SalaryCallPanel account={accountId} call={data.salaryCalls.find(value => ['ringing', 'answered'].includes(value.status))} busy={busy}
         action={(id, action) => { if (action === 'answer') go('calendar'); void perform(() => assistantApi.salaryAction(accountId, id, action), action === 'answer' ? 'Đã nghe cuộc gọi. Chọn các khoản cố định để giữ riêng bên dưới.' : 'Đã lưu lựa chọn cuộc gọi.'); }} />
       {merchantIntentId && (() => { const intent = data.merchantIntents.find(value => value.id === merchantIntentId); return intent && <View style={s.info} testID="merchant-checkout">
         <Text style={s.infoTitle}>Thanh toán từ cửa hàng mẫu</Text><Text style={s.caption}>{intent.title} · {money(intent.amount)} · {intent.status === 'paid' ? 'Đã thanh toán' : intent.status === 'held' ? 'Đã để dành' : intent.status === 'cancelled' ? 'Đã bỏ đơn' : intent.status === 'refunded' ? 'Đã hoàn tiền' : 'Chờ quyết định trong Ví MoMo'}</Text>
@@ -244,6 +245,7 @@ export function CashflowAssistant({ accountId, onClose, onBalanceChange, merchan
         </View>}
       </>}
       {mode === 'chat' && <>
+        <ClaudeUnderstanding account={accountId} busy={busy} perform={(op,message)=>void perform(op,message)} />
         <DebtScreenshotInput key={accountId} busy={busy} extract={input => void perform(() => assistantApi.extractImage(accountId, input), 'Đã đọc ảnh. Kiểm tra ai nợ ai, số tiền, chiều và ngày trước khi lưu.')} />
         <View style={s.section}><Text style={s.fieldLabel}>Nội dung đoạn chat</Text>
           <TextInput accessibilityLabel="Nội dung đoạn chat" style={[s.input, s.textarea]} multiline value={chat} onChangeText={setChat} maxLength={6000}
@@ -342,9 +344,10 @@ function ProposalList({ data, busy, review, dismiss, showEmpty }: { data: Assist
         <Text style={s.smallTag}>{value.source === 'chat' ? 'CHAT' : value.source === 'screenshot' ? 'ẢNH CHAT' : 'ĐỊNH KỲ'}</Text></View>
       {value.source === 'screenshot' && <View style={s.info}><Text style={s.infoTitle}>{value.debtor ?? 'Chưa rõ người nợ'} → {value.creditor ?? 'Chưa rõ người nhận'}</Text>
         <Text style={s.caption}>{value.direction === 'in' ? 'Bạn sẽ nhận tiền · phải thu' : value.direction === 'out' ? 'Bạn cần trả tiền · phải trả' : 'Chưa xác định chiều tiền'}</Text>
-        <Text style={s.fine}>OCR {value.ocrEngine ?? 'local'}{value.ocrConfidence !== undefined ? ` · độ tin cậy chữ ${Math.round(value.ocrConfidence)}%` : ''}. Chỉ số OCR không xác nhận thông tin nợ là đúng.</Text>
+        <Text style={s.fine}>{value.extractionProvider === 'claude' ? '' : 'OCR '}{value.ocrEngine ?? 'local'}{value.ocrConfidence !== undefined ? ` · độ tin cậy chữ ${Math.round(value.ocrConfidence)}%` : ''}. Kết quả nhận diện không xác nhận thông tin nợ là đúng.</Text>
         {value.ocrWarnings?.map((warning, index) => <Text key={index} style={s.reserveNote}>{warning}</Text>)}</View>}
       <View style={s.quote}><Text style={s.quoteText}>“{value.sourceSpan}”</Text></View>
+      {value.extractionProvider === 'claude' && <Text style={s.fine}>Claude {value.extractionModel} · AI đề xuất, cần bạn kiểm tra rồi mới duyệt.</Text>}
       {!!value.missingFields.length && <Text style={s.reserveNote}>Cần bổ sung: {value.missingFields.join(', ')}</Text>}
       <View style={s.row}><View style={s.flex}><Action label={'Duyệt ' + value.title} display="Duyệt và sửa" secondary onPress={() => review(value)} disabled={busy} /></View>
         <Action label={'Bỏ qua ' + value.title} display="Bỏ qua" quiet onPress={() => dismiss(value)} disabled={busy} /></View>
@@ -476,6 +479,7 @@ function Checkout({ data, purchase, busy, preview, decide, change }: { data: Ass
         <Text style={s.fine}>Sau 10 phút, hỏi lại trong ứng dụng. Không tự thanh toán, giữ giá hoặc tồn kho.</Text>
       </View>
       <View style={s.scores}><Score label="Vỡ kế hoạch" value={a.planScore} color={c.coral} /><Score label="Bốc đồng" value={a.impulseScore} color={c.primary} /></View>
+      <ClaudeNarration key={a.id} account={data.accountId} kind="brake" id={purchase.id} />
       <Text style={s.caption}>Tài chính: {a.financialBand === 'safe' ? 'An toàn' : a.financialBand === 'thin' ? 'Mỏng' : 'Vỡ lịch'} · Bốc đồng: {a.impulseBand === 'low' ? 'Thấp' : a.impulseBand === 'medium' ? 'Vừa' : a.impulseBand === 'high' ? 'Cao' : 'Chưa rõ'}</Text>
       <DecisionMatrix assessment={a} />
       <View style={s.section}><Text style={s.sectionTitle}>Sau lần mua này</Text>

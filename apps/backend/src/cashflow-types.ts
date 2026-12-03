@@ -17,6 +17,7 @@ export type Forecast = { dailyBudget: number; daysUntilPayday: number; days: For
 export type Proposal = { id: string; title: string; amount: number | null; direction: 'in' | 'out' | null;
   date: string | null; party: string; sourceSpan: string; source: 'chat' | 'screenshot' | 'recurring';
   imageHash?: string; ocrConfidence?: number; ocrEngine?: string; ocrWarnings?: string[]; debtor?: string; creditor?: string;
+  extractionProvider?: 'claude'; extractionModel?: string;
   missingFields: string[]; status: 'pending' | 'confirmed' | 'dismissed'; eventId?: string };
 export type PurchaseContext = { source: 'livestream' | 'flash-sale' | 'planned' | 'normal' | 'unknown';
   decisionSeconds?: number; recentOrders?: number; hour?: number };
@@ -41,7 +42,7 @@ export type FinancialBand = 'safe' | 'thin' | 'broken';
 export type ImpulseBand = 'low' | 'medium' | 'high' | 'unknown';
 export type Intervention = 'pass' | 'gentle' | 'red';
 export type LearningModel = { version: number; updates: number; bias: number; weights: Record<string, number>;
-  lastUpdate?: { at: string; source: string; target: number; rate: number; predictionBefore: number; weightDelta: number; reason: string };
+  lastUpdate?: { at: string; source: string; target: number; rate: number; predictionBefore: number; predictionAfter?: number; scoreBefore?: number; scoreAfter?: number; weightDelta: number; reason: string };
   history: { at: string; source: string; target: number; reason: string }[]; mode: 'online-logistic';
   limitation: string };
 export type PocketAllocation = { eventId: string; title: string; amount: number; date: string; lockedAt: string };

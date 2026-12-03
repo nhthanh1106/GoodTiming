@@ -186,6 +186,13 @@ async function decodeScreenshot(input: ScreenshotOcrInput): Promise<{ bytes: Buf
   }
 }
 
+/** Validate and normalize before an explicitly consented vision request; no OCR/network. */
+export async function prepareVisionScreenshot(input: ScreenshotOcrInput) {
+  const result = await decodeScreenshot(input);
+  if (result.bytes.length > 5 * 1024 * 1024) throw new AssistantError(413, 'VISION_IMAGE_TOO_LARGE', 'Ảnh sau chuẩn hóa vượt 5 MB. Hãy cắt vùng tin nhắn rồi thử lại.');
+  return { image: result.bytes.toString('base64'), imageHash: result.imageHash };
+}
+
 /** OCR only. The caller must create review proposals; never write ledger entries from this result. */
 export async function extractScreenshot(input: ScreenshotOcrInput): Promise<ScreenshotOcrResult> {
   if (pending >= MAX_QUEUE) throw new AssistantError(503, 'OCR_BUSY', 'OCR đang xử lý ảnh khác. Vui lòng thử lại sau.');

@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { newLearningModel, updateLearning, impulseFeatures } from './cashflow-learning.js';
+import type { DebtCandidate } from './cashflow-claude.js';
 import type { DatabaseSync } from 'node:sqlite';
 import { AssistantError } from './cashflow-errors.js';
 import { addDays, addMonths, assessPurchase, forecast, localToday, safeMoney, validDate } from './cashflow-engine.js';
@@ -101,6 +102,12 @@ export function createCashflowStore(db: DatabaseSync, atomic: Atomic) {
       let migrated = !state.pocketAllocations || !state.salaryCalls || !state.merchantIntents || !state.learningModel || !state.monthPlan || state.scoringMode !== 'online-logistic';
       state.pocketAllocations ??= []; state.salaryCalls ??= []; state.merchantIntents ??= [];
       state.learningModel ??= newLearningModel(); state.scoringMode = 'online-logistic';
+      const defaults = newLearningModel().weights;
+      let addedFeatures = false;
+      for (const key of Object.keys(defaults)) if (state.learningModel.weights[key] === undefined) {
+        state.learningModel.weights[key] = defaults[key]; addedFeatures = true;
+      }
+      if (addedFeatures) { state.learningModel.version++; migrated = true; }
       state.monthPlan ??= { date: state.plan.today, revision: state.plan.revision, events: structuredClone(state.events) };
       const now = localToday();
       if (state.clockMode !== 'fixed' && state.plan.today !== now) {
@@ -253,7 +260,7 @@ export function createCashflowStore(db: DatabaseSync, atomic: Atomic) {
   }
   function learnDecision(state: Stored, row: Purchase, choice: 'buy' | 'cancel') {
     if (row.context.source === 'unknown') return;
-    updateLearning(state.learningModel, row.assessment.impulseFeatures ?? impulseFeatures(row.context), choice === 'cancel' ? .65 : .35, .08,
+    updateLearning(state.learningModel, row.assessment.impulseFeatures ?? impulseFeatures(row.context), choice === 'cancel' ? .65 : .35, .24,
       'decision:' + row.id, choice === 'cancel' ? 'Bỏ đơn là tín hiệu yếu về bốc đồng, không phải nhãn hối hận chắc chắn.'
         : 'Vẫn mua là tín hiệu yếu về nhu cầu; cần phản hồi sau sử dụng để xác minh.');
   }
@@ -309,13 +316,38 @@ export function createCashflowStore(db: DatabaseSync, atomic: Atomic) {
         || ['source', 'decisionSeconds', 'recentOrders', 'hour'].some(key => intent.context[key as keyof PurchaseContext] !== input.context[key as keyof PurchaseContext]))
         return fail('Thông tin đơn hàng phải khớp yêu cầu từ cửa hàng mẫu.', 'MERCHANT_INTENT_MISMATCH', 409);
     }
-    const assessment = assessPurchase(balance, state.plan, state.events, input, state.feedback, state.learningModel, available(state), state.monthPlan.revision, state.monthPlan);
+    const journal = db.prepare('SELECT amount,direction,kind,created_at FROM assistant_journal WHERE account_id=?').all(state.accountId) as { amount: number; direction: string; kind: string; created_at: string }[];
+    const age = (date: string) => (Date.now() - Date.parse(date)) / 86_400_000;
+    const salary = journal.filter(row => row.kind === 'salary-received-local' && age(row.created_at) >= 0).sort((a,b) => b.created_at.localeCompare(a.created_at))[0];
+    const transfers = db.prepare('SELECT amount,created_at FROM transfers WHERE sender=?').all(state.accountId) as { amount: number; created_at: string }[];
+    const recentOut = [...journal.filter(row => row.direction === 'out'), ...transfers].filter(row => age(row.created_at) >= 0 && age(row.created_at) <= 7).reduce((sum,row) => safeMoney(sum + row.amount), 0);
+    const installments = state.events.filter(row => row.source === 'installment' && row.confirmed && row.direction === 'out' && row.status === 'pending' && row.date < state.plan.payday).reduce((sum,row) => safeMoney(sum + row.amount),0);
+    const wallet = { salaryRecency: salary ? Math.max(0,1-age(salary.created_at)/3) : 0, amountBalanceRatio: input.amount / Math.max(1,balance),
+      recentSpendRatio: recentOut / Math.max(1,balance), installmentPressure: installments / Math.max(1,balance) };
+    const assessment = assessPurchase(balance, state.plan, state.events, input, state.feedback, state.learningModel, available(state), state.monthPlan.revision, state.monthPlan, wallet);
     const row: Purchase = { ...existing, id: existing?.id ?? randomUUID(), title: input.title, amount: input.amount, context: input.context,
       plannedEventId: input.plannedEventId, createdAt: existing?.createdAt ?? nowIso(), status: existing?.status ?? 'preview', assessment };
     if (existing) Object.assign(existing, row); else state.purchases.unshift(row);
     return row;
   }
   return {
+    claudeProposals(id: string, candidates: DebtCandidate[], model: string, source: 'chat' | 'screenshot', selfName: string, imageHash?: string) {
+      return mutate(id, state => {
+        const normalize = (value: string) => value.normalize('NFC').trim().toLocaleLowerCase('vi');
+        for (const item of candidates) {
+          const self = (value: string | null) => !!value && !(source === 'screenshot' && ['tôi','mình','bạn'].includes(normalize(value))) && (selfName ? normalize(value) === normalize(selfName) : source === 'chat' && ['tôi','mình'].includes(normalize(value)));
+          let direction: 'in' | 'out' | null = null, party = '';
+          if (!item.uncertain && self(item.creditor) && !self(item.debtor) && item.debtor) { direction = 'in'; party = item.debtor; }
+          if (!item.uncertain && self(item.debtor) && !self(item.creditor) && item.creditor) { direction = 'out'; party = item.creditor; }
+          if (state.proposals.some(row => row.extractionProvider === 'claude' && row.sourceSpan === item.sourceSpan && row.amount === item.amount && row.date === item.date && row.direction === direction && row.imageHash === imageHash)) continue;
+          state.proposals.push({ id: randomUUID(), title: item.title, amount: item.amount, date: item.date, party, direction, source, sourceSpan: item.sourceSpan,
+            debtor: item.debtor ?? '', creditor: item.creditor ?? '', extractionProvider: 'claude', extractionModel: model, imageHash,
+            ocrEngine: source === 'screenshot' ? 'Claude Vision · ' + model : undefined,
+            ocrWarnings: ['Claude có thể hiểu sai; cần kiểm tra câu nguồn, người nợ, số tiền, ngày và chiều tiền.', ...(item.uncertain ? ['Nội dung chưa chắc chắn; không tự suy ra chiều khoản nợ.'] : [])],
+            missingFields: [!item.amount ? 'amount' : '', !item.date ? 'date' : '', !direction ? 'direction' : '', !party ? 'party' : ''].filter(Boolean), status: 'pending' });
+        }
+      }, false);
+    },
     availableBalance(id: string) { return available(load(id)); },
     state(id: string) { return atomic(() => view(load(id))); },
     salaryReceive(id: string, raw: unknown) {
@@ -381,7 +413,7 @@ export function createCashflowStore(db: DatabaseSync, atomic: Atomic) {
           .run(journalId, id, 'refund:' + row.id, row.amount, 'in', 'confirmed-refund', nowIso());
         row.refundTransactionId = journalId; row.refundedAmount = row.amount; row.refundedAt = nowIso();
         merchantStatus(state, row, 'refunded');
-        if (reason === 'changed-mind' && row.context.source !== 'unknown') updateLearning(state.learningModel, row.assessment.impulseFeatures ?? impulseFeatures(row.context), 1, .45,
+        if (reason === 'changed-mind' && row.context.source !== 'unknown') updateLearning(state.learningModel, row.assessment.impulseFeatures ?? impulseFeatures(row.context), 1, .8,
           'refund:' + purchaseId, 'Người dùng xác nhận đã hoàn tiền do đổi ý. Hoàn tiền lỗi hàng không được xem là bốc đồng.');
       });
     },
@@ -599,7 +631,7 @@ export function createCashflowStore(db: DatabaseSync, atomic: Atomic) {
         const prior = state.feedback.find(item => item.purchaseId === purchaseId);
         if (prior) Object.assign(prior, { kind, reason, createdAt: nowIso() });
         else state.feedback.push({ id: randomUUID(), purchaseId, kind, reason, createdAt: nowIso() });
-        if (kind !== 'returned-fault' && row.context.source !== 'unknown') updateLearning(state.learningModel, row.assessment.impulseFeatures ?? impulseFeatures(row.context), kind === 'useful' ? 0 : 1, .45,
+        if (kind !== 'returned-fault' && row.context.source !== 'unknown') updateLearning(state.learningModel, row.assessment.impulseFeatures ?? impulseFeatures(row.context), kind === 'useful' ? 0 : 1, .8,
           'feedback:' + purchaseId + ':' + kind, kind === 'useful' ? 'Người dùng xác nhận đã dùng hữu ích.' : 'Phản hồi trực tiếp về hối hận/không dùng/đổi ý, mạnh hơn quyết định mua hoặc bỏ.');
       });
     },

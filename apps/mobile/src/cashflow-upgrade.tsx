@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { ClaudeNarration } from './claude-assistant';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { randomUUID } from 'expo-crypto';
 import type { AssistantState, Assessment, Purchase, SalaryCall } from './cashflow-api';
@@ -52,7 +53,7 @@ export function DebtScreenshotInput({ busy, extract }: { busy: boolean; extract:
   </View>;
 }
 
-export function SalaryCallPanel({ call, busy, action }: { call?: SalaryCall; busy: boolean; action: (id: string, action: 'answer' | 'dismiss' | 'done') => void }) {
+export function SalaryCallPanel({ account, call, busy, action }: { account: string; call?: SalaryCall; busy: boolean; action: (id: string, action: 'answer' | 'dismiss' | 'done') => void }) {
   const [speaking, setSpeaking] = useState(false);
   useEffect(() => () => { if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel(); }, []);
   function speak() {
@@ -71,6 +72,7 @@ export function SalaryCallPanel({ call, busy, action }: { call?: SalaryCall; bus
       <Button label={speaking ? 'Dừng giọng đọc' : 'Nghe lời nhắc bằng giọng nói'} secondary onPress={() => { if (speaking) { speechSynthesis.cancel(); setSpeaking(false); } else speak(); }} />
       <Text style={u.callBody}>Mở “Nguồn tiền được giữ riêng” bên dưới để chọn và giữ các khoản. Tiền vẫn thuộc tổng số dư, nhưng không dùng cho thanh toán tùy ý.</Text>
       <Button label="Kết thúc cuộc gọi" disabled={busy} onPress={() => { if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel(); setSpeaking(false); action(call.id, 'done'); }} />
+      <ClaudeNarration account={account} kind="salary" id={call.id} />
     </>}
     <Text style={u.callMeta}>Chỉ hoạt động trong ứng dụng · không gọi tới số điện thoại.</Text>
   </View>;
@@ -132,10 +134,11 @@ export function DecisionMatrix({ assessment }: { assessment?: Assessment }) {
 export function LearningProfile({ data, busy, reset }: { data: AssistantState; busy: boolean; reset: () => void }) {
   const [open, setOpen] = useState(false), [confirm, setConfirm] = useState(false);
   const model = data.learningModel;
-  const labels: Record<string, string> = { lateNight: 'Giờ mua muộn', urgency: 'Livestream / Flash sale', fastDecision: 'Chốt đơn nhanh', recentOrders: 'Số đơn gần đây', planned: 'Đã cân nhắc' };
+  const labels: Record<string, string> = { lateNight: 'Giờ mua muộn (ngữ cảnh)', urgency: 'Livestream / Flash sale (ngữ cảnh)', fastDecision: 'Chốt đơn nhanh (ngữ cảnh)', recentOrders: 'Số đơn gần đây (tự khai)', planned: 'Đã cân nhắc (tự khai)', salaryRecency:'Vừa nhận lương (sổ ví)', amountBalanceRatio:'Giá đơn / số dư (sổ ví)', recentSpendRatio:'Chi 7 ngày / số dư (sổ ví)', installmentPressure:'Trả góp trong kỳ / số dư (lịch ví)' };
   return <View style={u.learning} testID="learning-profile"><View style={u.row}><ServiceIcon name="user" size={40} /><View style={u.flex}><Text style={u.title}>Phanh Tay đang học từ bạn</Text><Text style={u.body}>Mô hình v{model.version} · {model.updates} lần cập nhật trọng số</Text></View></View>
     {model.lastUpdate && <View style={u.learningNote}><Text style={u.label}>Đã cập nhật trọng số</Text><Text style={u.body}>{model.lastUpdate.reason}</Text><Text style={u.fine}>{dateLabel(model.lastUpdate.at)} · thay đổi {model.lastUpdate.weightDelta.toFixed(4)}</Text></View>}
-    <Text style={u.fine}>“Vẫn mua”, “Bỏ đơn” và phản hồi sau mua giúp điều chỉnh riêng cho tài khoản này. Trả vì sản phẩm lỗi không bị hiểu thành mua bốc đồng.</Text>
+    {model.lastUpdate?.scoreBefore !== undefined && model.lastUpdate.scoreAfter !== undefined && <Text testID="learning-score-change" style={u.title}>Điểm bốc đồng: {model.lastUpdate.scoreBefore}/100 → {model.lastUpdate.scoreAfter}/100</Text>}
+    <Text style={u.fine}>9 tín hiệu: 5 ngữ cảnh/tự khai, 4 tính từ sổ ví. “Vẫn mua”, “Bỏ đơn” là tín hiệu yếu; phản hồi hữu ích/hối hận mạnh hơn. Trả vì sản phẩm lỗi không bị hiểu thành bốc đồng. Điểm không phải xác suất; thay đổi trước/sau dùng cùng ngữ cảnh đã lưu.</Text>
     <Button label={open ? 'Ẩn cách cá nhân hóa' : 'Xem cách cá nhân hóa'} secondary onPress={() => setOpen(!open)} />
     {open && <><Text style={u.body}>{model.limitation}</Text>{Object.entries(model.weights).map(([key, value]) => <View key={key} style={u.weightRow}><Text style={[u.body, u.flex]}>{labels[key] ?? key}</Text><Text style={u.label}>{value.toFixed(3)}</Text></View>)}
       <Text style={u.fine}>Mô hình logistic học trực tuyến với phản hồi cục bộ; chưa phải mô hình được huấn luyện và đánh giá trên người dùng thật.</Text>

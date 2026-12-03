@@ -1,5 +1,11 @@
 # GoodTiming - Ví MoMo
 
+## Claude và học cá nhân 9 tín hiệu
+
+Đã có luồng **Claude hiểu tiếng Việt** cho câu tự nhiên/ảnh, lời gọi/lời Phanh Tay bằng Claude và hiển thị điểm học trước/sau theo thang 0–100. Cần cấu hình `ANTHROPIC_API_KEY` và `ANTHROPIC_MODEL` trong `.env` backend, rồi khởi động lại preview. Xem [cách cấu hình và kiểm tra API thật](reports/claude-upgrade/SETUP.md) và [đối chiếu bốn mục](reports/claude-upgrade/REVIEW.md). Khi chưa cấu hình, app báo rõ; OCR/quy tắc local vẫn là một lựa chọn riêng. Các kiểm thử Claude tự động dùng API giả lập, không thay cho kiểm chứng model thật.
+
+Mô hình có 5 tín hiệu ngữ cảnh/tự khai và 4 tín hiệu tính từ sổ ví local. Điểm thay đổi thực theo trọng số; không gán sẵn số trên slide và chưa có đánh giá độ chính xác dự đoán.
+
 Ứng dụng ví web với 15 màn hình, giao diện Ví MoMo và backend local. Bản này đã dọn nhãn thử nghiệm trên giao diện. Tài khoản, số dư và giao dịch sử dụng dữ liệu giả trong SQLite local.
 
 ## Trợ lý dòng tiền và Phanh Tay

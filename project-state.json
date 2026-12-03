@@ -317,5 +317,20 @@
     "newContactSheets": 3,
     "publication": "PENDING_USER_PUSH",
     "verification": "reports/momo-rebrand/verification.json"
+  },
+  "claudeUpgrade": {
+    "status": "PASSED",
+    "scope": "CODE_AND_LOCAL_TESTS_ONLY",
+    "liveClaude": "BLOCKED_MISSING_KEY_MODEL",
+    "verification": "reports/claude-upgrade/verification.json",
+    "setup": "reports/claude-upgrade/SETUP.md",
+    "nodePassed": 101,
+    "browserPassed": 38,
+    "finalClaudeUI": 3,
+    "finalCapture": 3,
+    "signals": 9,
+    "trainedAccuracy": "UNKNOWN",
+    "publicationRequested": true,
+    "approval": "PENDING_USER_REVIEW"
   }
 }

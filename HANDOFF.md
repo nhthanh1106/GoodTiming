@@ -1,3 +1,9 @@
+# Bàn giao Claude và 9 tín hiệu — 03/12/2026
+
+Đã thêm Claude text/vision có đồng ý gửi dữ liệu, 9 tín hiệu bốc đồng, học nhanh hơn và điểm trước/sau 0–100, lời dẫn Claude ghép với số liệu cố định từ bộ tính. 101 Node, 38 Playwright và hai lượt cuối 3 Claude UI + 3 capture đạt. Backend/web build cuối và typecheck exit 0; build dùng heap giới hạn do host thiếu RAM. Code/local tests PASSED. Claude thật BLOCKED vì chưa có ANTHROPIC_API_KEY / ANTHROPIC_MODEL; không được dùng mock làm bằng chứng hiểu ngôn ngữ thật. Xem reports/claude-upgrade/SETUP.md và verification.json.
+
+---
+
 # Dọn ảnh giao diện cũ — 03/12/2026
 
 Đã gỡ 92 PNG giao diện/preview cũ khỏi snapshot Git, giữ 188 ảnh MoMo hiện tại và kiểm tra toàn bộ SHA-256 khớp manifest. Đã dựng lại 3 contact sheet từ ảnh mới và đổi gallery trước/sau thành gallery MoMo. ZIP ảnh cũ lưu ngoài repo tại output/archives/momo-old-ui-2026-12-03.zip. Đã chuẩn bị commit local; người dùng tự push bằng git push origin main. Không cần force.
