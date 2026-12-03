@@ -1,0 +1,340 @@
+{
+  "status": "PASSED",
+  "reviewedOn": "2026-12-03",
+  "scope": "Local synthetic web: Cashflow calendar and Handbrake",
+  "nodePassed": 91,
+  "browserPassed": 35,
+  "probesPassed": 10,
+  "buildExitCode": 0,
+  "typecheckExitCode": 0,
+  "specExitCode": 0,
+  "baselineAssertionsUnchanged": true,
+  "publicationAuthorized": true,
+  "targetBranch": "main",
+  "findings": [
+    {
+      "id": "MAIN-001",
+      "label": "RUNTIME_OBSERVED",
+      "claim": "Unlock previously sent an invalid ISO timestamp request key; epoch-based key now releases funds without changing wallet total.",
+      "source": "apps/mobile/src/cashflow-upgrade.tsx",
+      "artifactHash": "f700d2ee78fc5344a52fa401e6f32e8a9935730a7017f82d11a53dbb2cc336d1",
+      "location": "apps/mobile/src/cashflow-upgrade.tsx:96",
+      "confidence": "HIGH",
+      "limitation": "Verified local synthetic web scenario; not a production integration.",
+      "verificationMethod": "tests/cashflow-release.spec.ts:6; real browser click plus ledger assertions and reload",
+      "status": "PASSED"
+    },
+    {
+      "id": "MAIN-002",
+      "label": "RUNTIME_OBSERVED",
+      "claim": "Merchant previously hardcoded API port 43933; runtime configuration now uses the actual preview API.",
+      "source": "apps/mobile/public/merchant-demo/index.html",
+      "artifactHash": "9eb4fae9fde256efa70f4e46318c9fe7eb1ffb3ef2342237e98fe0098a85acef",
+      "location": "apps/mobile/public/merchant-demo/index.html:11",
+      "confidence": "HIGH",
+      "limitation": "Verified local synthetic web scenario; not a production integration.",
+      "verificationMethod": "tests/cashflow-release.spec.ts:24; no request forwarding; actual merchant cancel/return flow",
+      "status": "PASSED"
+    }
+  ],
+  "limitations": [
+    "Synthetic data and loopback backend; no live financial/chat connectors or production authentication.",
+    "OCR needs human review; personalized model prediction accuracy is unvalidated.",
+    "Ten-minute expiry tested with isolated clocks, not continuous ten-minute observation.",
+    "Initial browser run had 2 failures while build files were being replaced; final 35-test run used an unchanged build."
+  ],
+  "sources": [
+    {
+      "path": "apps/backend/package.json",
+      "sha256": "8251224a66c1e9ff40f2bd3951fe6e3fec06f0cebf6143d2841dc2138775910b"
+    },
+    {
+      "path": "apps/backend/src/cashflow-engine.ts",
+      "sha256": "2eda6978a221be39a1d9cd8687ac491d028817d203c6e2049d18a97b1b5ac824"
+    },
+    {
+      "path": "apps/backend/src/cashflow-errors.ts",
+      "sha256": "23204df5db84073d7762e40d6bd153b80a8d0840b2e13a5d4f08501c2acd4d77"
+    },
+    {
+      "path": "apps/backend/src/cashflow-learning.ts",
+      "sha256": "56a025730b7d61fdfe4d01935fc275f40da733b6458155f422e1107f68f4738b"
+    },
+    {
+      "path": "apps/backend/src/cashflow-ocr.ts",
+      "sha256": "9b40e09194c9f3c6210cf84c113913fd1103e6eba9bf990970224c3339ee6fab"
+    },
+    {
+      "path": "apps/backend/src/cashflow-routes.ts",
+      "sha256": "b687e9281ec74740087a798371244d77807ffe7c1579332eced93b0a625cba16"
+    },
+    {
+      "path": "apps/backend/src/cashflow-store.ts",
+      "sha256": "420260c9689ed41212c8d5a6baa5e42824a9ec18c8a6763bdd1096b56f81866f"
+    },
+    {
+      "path": "apps/backend/src/cashflow-types.ts",
+      "sha256": "66025b4a5ecb94af683a66da35498f35018d91c7483f52736db3597839f91cb0"
+    },
+    {
+      "path": "apps/backend/src/index.ts",
+      "sha256": "900b1cf5b0f13a44f4d7b508aa49d0b964a42f908a5302a376272bb911f6071e"
+    },
+    {
+      "path": "apps/backend/src/ledger.ts",
+      "sha256": "6be49f0f4df2c8d8e6616dd0d6a0e56ae32701742050e29da2a828350ab6b1ba"
+    },
+    {
+      "path": "apps/backend/src/server.ts",
+      "sha256": "cafa8d43ac1f5f594b27e6a33eb55500e7156c81fbec22a5e806bb0b9ff8d66c"
+    },
+    {
+      "path": "apps/backend/tsconfig.json",
+      "sha256": "8d47642bd1b30defc474f1aa76754566e800d8212e76d66d970a0ddd51b5f55d"
+    },
+    {
+      "path": "apps/mobile/app.json",
+      "sha256": "ac8f1a59fd5ad6b4f98e1e172dbe1b72f2cf67afcd9c39188365165c17a0d08c"
+    },
+    {
+      "path": "apps/mobile/app/_layout.tsx",
+      "sha256": "e661d1908cf3adedd61c2d21fe7c5df2d03029a4fa8f026dc756890c57338409"
+    },
+    {
+      "path": "apps/mobile/app/index.tsx",
+      "sha256": "beeed5b7fa9f089315489fcadf800e0ef3454bbd0c1bfb60cae5eb7edb25bf0a"
+    },
+    {
+      "path": "apps/mobile/app/showcase.tsx",
+      "sha256": "8b019a7e0728cd2a03abf0ceed291364902fc633155aa7e1ea8e245e4e6e1e1a"
+    },
+    {
+      "path": "apps/mobile/package.json",
+      "sha256": "6cedb247d7b30daadb3fea268d35e5a69fed085ade2ce59363dc3190fd95c08f"
+    },
+    {
+      "path": "apps/mobile/public/merchant-demo/index.html",
+      "sha256": "9eb4fae9fde256efa70f4e46318c9fe7eb1ffb3ef2342237e98fe0098a85acef"
+    },
+    {
+      "path": "apps/mobile/src/api.ts",
+      "sha256": "15009fb8127ab8329c04899ac2f6ecc477f36d9255e037ff9cf357b79e4fb29a"
+    },
+    {
+      "path": "apps/mobile/src/assistant-entry.tsx",
+      "sha256": "73e35aeeb0c1278fb5e06dd9bcfc4ac7536028aee0445f6bf41a3957f87070ab"
+    },
+    {
+      "path": "apps/mobile/src/cashflow-api.ts",
+      "sha256": "c7537dbc3a4c970f2016cd496fde6fc8bb7c1e0ef14ed28da399668008966c78"
+    },
+    {
+      "path": "apps/mobile/src/cashflow-assistant.tsx",
+      "sha256": "555e510885748aaa4aa073155ff813c7aca086e0163e519351db2985d870b824"
+    },
+    {
+      "path": "apps/mobile/src/cashflow-upgrade.tsx",
+      "sha256": "f700d2ee78fc5344a52fa401e6f32e8a9935730a7017f82d11a53dbb2cc336d1"
+    },
+    {
+      "path": "apps/mobile/src/theme/tokens.ts",
+      "sha256": "f58a51246a152be718ca40e7261048a16183e33eb6599f6657a9caa4e784a1ee"
+    },
+    {
+      "path": "apps/mobile/src/theme/web.ts",
+      "sha256": "ef80d93d714ca9ae29f5ee59ec0dc3a9f8ae3dd47e8250c14ff4dd1b67c9ee67"
+    },
+    {
+      "path": "apps/mobile/src/ui.tsx",
+      "sha256": "438990c7630e8f66f8cafdcded4aca492e24f38d509db57fe95daf0e4903f05c"
+    },
+    {
+      "path": "apps/mobile/src/wallet-view.ts",
+      "sha256": "cfbca7c5754448b1d5fc75c24b109e41905b09ea38379db96ffed0b72a553b69"
+    },
+    {
+      "path": "apps/mobile/src/web-art.tsx",
+      "sha256": "612750bc48ba7814bc2ab879e28dee57ed616d237ea1ab626bdf49b2e1f6d2d0"
+    },
+    {
+      "path": "apps/mobile/src/web-demo-code.tsx",
+      "sha256": "0701a07f0e9e8155ac377b9f01712955530433153ea01954a60d669cedc15af6"
+    },
+    {
+      "path": "apps/mobile/src/web-extras.tsx",
+      "sha256": "70770cdc66716deb40ba31832bc4a0b02b70de18d7497c8e3fa1a1ebe5eaacb8"
+    },
+    {
+      "path": "apps/mobile/src/web-home.tsx",
+      "sha256": "c0ea6f15a25a1428404e6101a52357375e681b7f47f22dee9aa62e427499ed14"
+    },
+    {
+      "path": "apps/mobile/src/web-icon.tsx",
+      "sha256": "4402166fc9ca47bb115df846b669efd5b72956d1da4eecaabb6771b1a5cd1bf6"
+    },
+    {
+      "path": "apps/mobile/src/web-presentation.tsx",
+      "sha256": "412b5061a8f9124ce0131d0bbf33569148791900936bba7d7128e6e72520139a"
+    },
+    {
+      "path": "apps/mobile/src/web-screens.tsx",
+      "sha256": "638eba4bfb41813383c5eadf4c944b3fb4bec2fe8a8f155e69cf870a0d4a8804"
+    },
+    {
+      "path": "apps/mobile/tsconfig.json",
+      "sha256": "0cfa48acf4bd24dddbbe64a2764fa23cf4e266101d51150fd8bde924f525cbf9"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "c1175b212c6268535b5a27aafed4fca7757e3452b3dcc6f6db0df038f2e90526"
+    },
+    {
+      "path": "package.json",
+      "sha256": "d46499f3b7d8c6cf205043ee9787e6e0b89c404e6d29a4fe07a7110ac30c05c8"
+    },
+    {
+      "path": "playwright.config.ts",
+      "sha256": "d6b18fc8d8cd008c56f29b8d425732b9b782ea3e0c7be9974d51e41581f88a0a"
+    },
+    {
+      "path": "scripts/cashflow-gallery.mjs",
+      "sha256": "27e325c9e956ae45e4811c87602867b6ab9c47aa67773862dc961fe2f49ef131"
+    },
+    {
+      "path": "scripts/verify/cashflow-preview.mjs",
+      "sha256": "95b586eebfc8464868d41f151195c9b9fcf10653558b27b163fcb30c16060932"
+    },
+    {
+      "path": "scripts/verify/cashflow-v2-gallery.mjs",
+      "sha256": "d31202349e68c99ea03f48f0ff64273888eea5973b5ab4e55571f3190fec31a9"
+    },
+    {
+      "path": "scripts/verify/cashflow-v2-preview.mjs",
+      "sha256": "5e3d18f538d4e50839393552ae22d7326933b8f44d835554b372e4006637b30f"
+    },
+    {
+      "path": "scripts/verify/cashflow-v2.mjs",
+      "sha256": "12e35f47c96cdcddf3d4259fb349ee1a8a9936c15f496a1721ca8057f4185d8f"
+    },
+    {
+      "path": "scripts/verify/cashflow.mjs",
+      "sha256": "c5fc7e5c538b7da521346e49d48146cc6cdfbeeec0c2822d0acbb2a211d5d7ef"
+    },
+    {
+      "path": "scripts/verify/spec.mjs",
+      "sha256": "87b5a9e2cc9bb7824df9adb0857d0039501be9e379e00ac35a618dc6d4882145"
+    },
+    {
+      "path": "specs/database-schema.sql",
+      "sha256": "584fc1e73b6e397e2fa9e8736863dd202eaebd894eee64d6db27269c8967d0e7"
+    },
+    {
+      "path": "specs/openapi.yaml",
+      "sha256": "31aa443d6851d3ae27ae80c999e2ec4c803b15351dce904298bf78f32055aa9f"
+    },
+    {
+      "path": "specs/traceability-matrix.json",
+      "sha256": "97bafc5484c9c46fd2d66ee1ad39eeeac5c05677bd30da7e2dd8d38faf69857b"
+    },
+    {
+      "path": "specs/ui-v3/component-hierarchy.json",
+      "sha256": "fdaa201226ac7a2744e319de959187a5795221cb9b6e5e8f3b0b290c274bc3f4"
+    },
+    {
+      "path": "specs/ui-v3/screen-inventory.json",
+      "sha256": "ac768c9d0e0b6107f850be49fc84a49a44db8d2d41b8a5cb9f0f083498a15672"
+    },
+    {
+      "path": "specs/v2/SCREEN_INVENTORY.json",
+      "sha256": "125ad32f9538c977de746a12b949cc539d6d5db72300ad1188484bd78956c4d2"
+    },
+    {
+      "path": "specs/v2/acceptance-criteria.json",
+      "sha256": "a82121da6281e6fd0191b72ccb635c23c61b00afda8147f44c36304d13311d6e"
+    },
+    {
+      "path": "specs/v2/traceability-matrix.json",
+      "sha256": "db3dd10df65591a2c30a92e449f2ab87b37292505754395a049f059fcf036aa3"
+    },
+    {
+      "path": "tests/backend-restart.mjs",
+      "sha256": "a7e6a420cc4ca95be8e5be0cd1476cfc205420e6fc1474018cfeea5fad36af6f"
+    },
+    {
+      "path": "tests/backend.test.mjs",
+      "sha256": "897ba95097e977a324dc66294080e004365ae59b94a2e1435c9a36c7e802e820"
+    },
+    {
+      "path": "tests/cashflow-integrity.test.mjs",
+      "sha256": "f7c08f02ac486ba913e1635cbf15d81c6f5c307efe4af71e24b1be469e608a11"
+    },
+    {
+      "path": "tests/cashflow-legacy.test.mjs",
+      "sha256": "9776527f90ebf3094c6e438588bcc048472184b60b83dc031458716b42b8211b"
+    },
+    {
+      "path": "tests/cashflow-monthplan.test.mjs",
+      "sha256": "38610d6ad6a6d746f606bede5229465a14a8a6e085f8f5c6a03a936417de365c"
+    },
+    {
+      "path": "tests/cashflow-release.spec.ts",
+      "sha256": "481b2a594a6537873e98fb2f936fb9c9282609eb2de311ec9a5803ae2c593d88"
+    },
+    {
+      "path": "tests/cashflow-upgrade.spec.ts",
+      "sha256": "299147a7763e0e77ca31e445fa97435553a9246a09af30b7674d29cb3963859c"
+    },
+    {
+      "path": "tests/cashflow-upgrade.test.mjs",
+      "sha256": "2d400478259887e337e17e5e4a03ae9f607cc6daab882d3a9754701b882a3fc1"
+    },
+    {
+      "path": "tests/cashflow.spec.ts",
+      "sha256": "ec914d14509849909528ee68dfceeb651ac58e282fd205efc5015b8e5f970059"
+    },
+    {
+      "path": "tests/cashflow.test.mjs",
+      "sha256": "b8fe2119a6dd5c60aaffebef6d999ce3c27977b629884e57746cf3020b9d1dde"
+    },
+    {
+      "path": "tests/fixtures/debt-chat-image.mjs",
+      "sha256": "6dcba2a0f59ad1c4c800b9f8521b55b1145513106682382e66cf79dccd281044"
+    },
+    {
+      "path": "tests/helpers/cashflow-forwarding.ts",
+      "sha256": "fa2c2d5574d6765f587d13da04dbff9ac524012474ac5fb901e8a70aeebbd5eb"
+    },
+    {
+      "path": "tests/ocr-route.test.mjs",
+      "sha256": "f4e822741f3655e4f27452f9ffbc38fa19c2e0a0fb68295a14927483e3fde1ec"
+    },
+    {
+      "path": "tests/ocr.test.mjs",
+      "sha256": "37ad0150d6266395a9b0fa5c27b543be17cd3b526e96df4e8c85d4196b29be3f"
+    },
+    {
+      "path": "tests/serve-demo.mjs",
+      "sha256": "46564651d4e3383b92fdc30ccab1c8df612365abd6a42d969ec8116c5a4eed83"
+    },
+    {
+      "path": "tests/wallet-home-v3.spec.ts",
+      "sha256": "ecc3f39b8af5559bf1e51133be3e7376d70199bbaaf48e1c7a731b06c6c20e50"
+    },
+    {
+      "path": "tests/wallet-reconstruction.spec.ts",
+      "sha256": "c1db7ea0d64a650e369081c7e6b7c6c0ff8d821a7596c99b89bcd95fb6c9baff"
+    },
+    {
+      "path": "tests/wallet-user-kit.spec.ts",
+      "sha256": "a681bd38a64a40701508f6855453972e28ed441bc15df9182f123c82a1cf7438"
+    },
+    {
+      "path": "tests/wallet-v2.spec.ts",
+      "sha256": "75b0ff75d0c61a6975cfb8d075f06c92b2d24dc66a79c36127ed820a2d6db9ec"
+    },
+    {
+      "path": "tests/wallet.spec.ts",
+      "sha256": "1e8430d490f8abb94ff47432c2cdfa4c315e61783e3e5415069682e57076cbb9"
+    }
+  ]
+}

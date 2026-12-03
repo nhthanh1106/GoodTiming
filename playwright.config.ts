@@ -11,6 +11,7 @@ export default defineConfig({
     command: 'node tests/serve-demo.mjs',
     url: web,
     reuseExistingServer: false,
+    env: { ...process.env, WALLET_RECORDING_CLOCK: '1' },
   },
   reporter: [['list'], ['json', { outputFile: 'reports/cp13/playwright-results.json' }]],
 });

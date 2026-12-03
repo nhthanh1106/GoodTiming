@@ -1,14 +1,17 @@
 import Fastify from 'fastify';
 import cors from '@fastify/cors';
 import { LedgerError, openLedger, type TransferInput } from './ledger.js';
+import { AssistantError } from './cashflow-errors.js';
+import { registerCashflowRoutes } from './cashflow-routes.js';
 
 export function buildServer(database: string, allowedOrigins: string[] = []) {
-  const app = Fastify({ ajv: { customOptions: { coerceTypes: false, removeAdditional: false } } });
+  const app = Fastify({ bodyLimit: 12 * 1024 * 1024, ajv: { customOptions: { coerceTypes: false, removeAdditional: false } } });
   const ledger = openLedger(database);
   app.addHook('onClose', async () => ledger.close());
-  app.register(cors, { origin: allowedOrigins });
+  app.register(cors, { origin: allowedOrigins, methods: ['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'] });
   app.setErrorHandler((error, req, reply) => {
-    if (error instanceof LedgerError) return reply.code(error.status).send({ code: error.code, message: error.message });
+    if (error instanceof LedgerError || error instanceof AssistantError) return reply.code(error.status).send({ code: error.code, message: error.message });
+    if (error instanceof Error && 'statusCode' in error && error.statusCode === 413) return reply.code(413).send({ code: 'PAYLOAD_TOO_LARGE', message: 'Ảnh tải lên vượt giới hạn dung lượng cho phép.' });
     if (error instanceof Error && (('validation' in error && error.validation) || ('statusCode' in error && error.statusCode === 400))) {
       return reply.code(400).send({ code: 'INVALID_REQUEST', message: 'Dữ liệu giao dịch demo không hợp lệ.' });
     }
@@ -20,6 +23,7 @@ export function buildServer(database: string, allowedOrigins: string[] = []) {
   app.get<{ Params: { account: string } }>('/accounts/:account/history', async req => ledger.history(req.params.account));
   app.get<{ Params: { id: string } }>('/transfers/:id', async req => ledger.detail(req.params.id));
   app.post('/reset', async () => ledger.reset());
+  registerCashflowRoutes(app, ledger.assistant, ledger.accounts);
   app.post<{ Body: TransferInput; Headers: { 'idempotency-key': string } }>('/transfers', {
     schema: {
       headers: {

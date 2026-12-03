@@ -1,0 +1,632 @@
+{
+  "checkpoint": "CASHFLOW-UPGRADE-V2",
+  "status": "PASSED",
+  "approval": "PENDING_USER_REVIEW",
+  "verifiedAt": "2026-12-02T17:56:00.400Z",
+  "node": {
+    "passed": 91,
+    "failed": 0,
+    "baseline": 13
+  },
+  "playwright": {
+    "uniquePassed": 33,
+    "fullRunPassed": 32,
+    "finalFocusedPassed": 15,
+    "failed": 0,
+    "baseline": 18,
+    "existingAssistant": 8,
+    "upgrade": 7
+  },
+  "probes": 10,
+  "screenshots": [
+    {
+      "path": "screenshots/cashflow-v2/360/01-cashflow-calendar.png",
+      "width": 360,
+      "pixels": [
+        720,
+        1688
+      ],
+      "sha256": "c564b61e2f341d05b2dad0b64f89a302c5a9f2b5633d5476dfa00a3e96b9676b"
+    },
+    {
+      "path": "screenshots/cashflow-v2/360/02-screenshot-upload.png",
+      "width": 360,
+      "pixels": [
+        720,
+        1688
+      ],
+      "sha256": "40832b0efc2c187dd4f1644085c6c15ab99564e3879b1faf08ce7e61efb68a7a"
+    },
+    {
+      "path": "screenshots/cashflow-v2/360/03-ocr-reviewed-proposals.png",
+      "width": 360,
+      "pixels": [
+        720,
+        1688
+      ],
+      "sha256": "60bc71a04fbc0b4f33aad5fad4d50e5f471527719f4c324ee87d1be89d7c112a"
+    },
+    {
+      "path": "screenshots/cashflow-v2/360/04-debt-review.png",
+      "width": 360,
+      "pixels": [
+        720,
+        1688
+      ],
+      "sha256": "325c2ae7c0922902ce1b3109fa7139433a1e32897ff02e7ae99a27f65b358534"
+    },
+    {
+      "path": "screenshots/cashflow-v2/360/05-incoming-salary-call.png",
+      "width": 360,
+      "pixels": [
+        720,
+        1688
+      ],
+      "sha256": "76197f0a4f4d6541fc2cbc0301d6fedf5c7acc86940b3ee8c6ed8142092d93d8"
+    },
+    {
+      "path": "screenshots/cashflow-v2/360/06-salary-call-answered.png",
+      "width": 360,
+      "pixels": [
+        720,
+        1688
+      ],
+      "sha256": "e5b723000ec24eeca72a383190b971944500df6d84596b2df1cc33dae2e7960f"
+    },
+    {
+      "path": "screenshots/cashflow-v2/360/07-protected-pocket.png",
+      "width": 360,
+      "pixels": [
+        720,
+        1688
+      ],
+      "sha256": "6b8276f9002d608fbbc35d6cdc931f1f49bafcbd92dce51c2c03d411a25ceb41"
+    },
+    {
+      "path": "screenshots/cashflow-v2/360/08-decision-matrix.png",
+      "width": 360,
+      "pixels": [
+        720,
+        1688
+      ],
+      "sha256": "1de6543b32e64a843568eb186148863a3c67bbeed8ce3707ee7c168810cfd2e6"
+    },
+    {
+      "path": "screenshots/cashflow-v2/360/09-gentle-financial-nudge.png",
+      "width": 360,
+      "pixels": [
+        720,
+        1688
+      ],
+      "sha256": "b07c52424366e6d1e7b151b4b5a5e5d45ba054ec45790f953039eb169b4d031b"
+    },
+    {
+      "path": "screenshots/cashflow-v2/360/10-personal-learning.png",
+      "width": 360,
+      "pixels": [
+        720,
+        1688
+      ],
+      "sha256": "4f12ed6d2a85369169668498cae1f0c799478956cc9d1f1eb625ec56f088db4c"
+    },
+    {
+      "path": "screenshots/cashflow-v2/360/11-red-brake.png",
+      "width": 360,
+      "pixels": [
+        720,
+        1688
+      ],
+      "sha256": "9df7b62a0cb7f64b7b1d3bcc280e1ab3e67aac5654415eaa55c44994c8e8048e"
+    },
+    {
+      "path": "screenshots/cashflow-v2/360/12-ten-minute-hold.png",
+      "width": 360,
+      "pixels": [
+        720,
+        1688
+      ],
+      "sha256": "9fa61cef5925ab26ee58ddab13388d6849dbec40eb034411312ce7159db5d189"
+    },
+    {
+      "path": "screenshots/cashflow-v2/360/13-followup-due.png",
+      "width": 360,
+      "pixels": [
+        720,
+        1688
+      ],
+      "sha256": "6d2814608565d7e1aadd926b181db10b98e6d211f965e7ec2786c3cc1934b81f"
+    },
+    {
+      "path": "screenshots/cashflow-v2/360/14-merchant-wallet-payment.png",
+      "width": 360,
+      "pixels": [
+        720,
+        1688
+      ],
+      "sha256": "25bec1dc138b3f50fbea02a4d693266ec982ede7c095badd2f3b40e38060d0ef"
+    },
+    {
+      "path": "screenshots/cashflow-v2/360/15-merchant-return.png",
+      "width": 360,
+      "pixels": [
+        720,
+        1980
+      ],
+      "sha256": "41f4382432897df6509246c3801eeb9ce73deb37bac8ea4227e929d2c2ddb887"
+    },
+    {
+      "path": "screenshots/cashflow-v2/390/01-cashflow-calendar.png",
+      "width": 390,
+      "pixels": [
+        780,
+        1688
+      ],
+      "sha256": "41c8064c1e54958fba2a2509637f5ff89c0dd1c100b52619e7dca1d8f6755c1f"
+    },
+    {
+      "path": "screenshots/cashflow-v2/390/02-screenshot-upload.png",
+      "width": 390,
+      "pixels": [
+        780,
+        1688
+      ],
+      "sha256": "dca5cf104101723aa711c63ce41c3017ab6d4e5f0a62054cc7ec44c8646e787e"
+    },
+    {
+      "path": "screenshots/cashflow-v2/390/03-ocr-reviewed-proposals.png",
+      "width": 390,
+      "pixels": [
+        780,
+        1688
+      ],
+      "sha256": "94c2ffc44e065867bc13cb730af6727116fdee1cbbfbc3ea153dc203cee3dd4f"
+    },
+    {
+      "path": "screenshots/cashflow-v2/390/04-debt-review.png",
+      "width": 390,
+      "pixels": [
+        780,
+        1688
+      ],
+      "sha256": "7b8897b840d02793a9e7e5db93c665d024bb1640b94f262ec571293622a99ab6"
+    },
+    {
+      "path": "screenshots/cashflow-v2/390/05-incoming-salary-call.png",
+      "width": 390,
+      "pixels": [
+        780,
+        1688
+      ],
+      "sha256": "8bef820761a33c50198fedc9b53d40ae69dcf2f0cd81fff2250c90a957a62618"
+    },
+    {
+      "path": "screenshots/cashflow-v2/390/06-salary-call-answered.png",
+      "width": 390,
+      "pixels": [
+        780,
+        1688
+      ],
+      "sha256": "cbea85946ced3d2a75870c226351564d802b3d7b4f7ebcc1baee64b6b8a4c27c"
+    },
+    {
+      "path": "screenshots/cashflow-v2/390/07-protected-pocket.png",
+      "width": 390,
+      "pixels": [
+        780,
+        1688
+      ],
+      "sha256": "00d1275d5742ebeb7da9647084661a9b4050dc957a0ebf1cda0b2419ed42251f"
+    },
+    {
+      "path": "screenshots/cashflow-v2/390/08-decision-matrix.png",
+      "width": 390,
+      "pixels": [
+        780,
+        1688
+      ],
+      "sha256": "7baa786a96a5c707f019f623b7cf19effc8f4d55c330c87ae63a9f01223a6f74"
+    },
+    {
+      "path": "screenshots/cashflow-v2/390/09-gentle-financial-nudge.png",
+      "width": 390,
+      "pixels": [
+        780,
+        1688
+      ],
+      "sha256": "387cd2a133ccac917fbde0c01361f50951fa0681bc285e0687377c02aea8d901"
+    },
+    {
+      "path": "screenshots/cashflow-v2/390/10-personal-learning.png",
+      "width": 390,
+      "pixels": [
+        780,
+        1688
+      ],
+      "sha256": "ec1e80b6eae89a17c3688a32178c25a0315efd3013e36e9d0b50df027a168b42"
+    },
+    {
+      "path": "screenshots/cashflow-v2/390/11-red-brake.png",
+      "width": 390,
+      "pixels": [
+        780,
+        1688
+      ],
+      "sha256": "b541c926d01893c108451d125af6f9a10d59aacbbcbcce54afc5a1eb825f4364"
+    },
+    {
+      "path": "screenshots/cashflow-v2/390/12-ten-minute-hold.png",
+      "width": 390,
+      "pixels": [
+        780,
+        1688
+      ],
+      "sha256": "b6ee26e5e92688569512af6fa75a16602141284e8e64d13c2e7298dcc274a1d8"
+    },
+    {
+      "path": "screenshots/cashflow-v2/390/13-followup-due.png",
+      "width": 390,
+      "pixels": [
+        780,
+        1688
+      ],
+      "sha256": "390aeafb866e341b1a1ab2895584bdbc0d256fb6d30677632b634c096600c1e0"
+    },
+    {
+      "path": "screenshots/cashflow-v2/390/14-merchant-wallet-payment.png",
+      "width": 390,
+      "pixels": [
+        780,
+        1688
+      ],
+      "sha256": "3110904f77c4a6d4d603140f5d948ca442f03d60bf16956a33a79cdc80ca54c0"
+    },
+    {
+      "path": "screenshots/cashflow-v2/390/15-merchant-return.png",
+      "width": 390,
+      "pixels": [
+        780,
+        1980
+      ],
+      "sha256": "c194b4f1991c619b495268dc4b3b3f2a9e4214ad86dcaa38ab2baaba954bf564"
+    },
+    {
+      "path": "screenshots/cashflow-v2/412/01-cashflow-calendar.png",
+      "width": 412,
+      "pixels": [
+        824,
+        1688
+      ],
+      "sha256": "872b480cf8a391e1c4b0fbd9e9516001b14e58803ada7db0c70b03f1978f1926"
+    },
+    {
+      "path": "screenshots/cashflow-v2/412/02-screenshot-upload.png",
+      "width": 412,
+      "pixels": [
+        824,
+        1688
+      ],
+      "sha256": "015759b2a42ac0358e000a3ce84cbc22d7cec37ecd6af4834b85c939eef98f55"
+    },
+    {
+      "path": "screenshots/cashflow-v2/412/03-ocr-reviewed-proposals.png",
+      "width": 412,
+      "pixels": [
+        824,
+        1688
+      ],
+      "sha256": "74a283b2877afc3f3c05e76e0302ba881fa60dc89b74dc67c6787816b4e46709"
+    },
+    {
+      "path": "screenshots/cashflow-v2/412/04-debt-review.png",
+      "width": 412,
+      "pixels": [
+        824,
+        1688
+      ],
+      "sha256": "1398e86858c34ec186420bf51c2c20f5c8ce331aa5fbc74623397b9bc3a3c57a"
+    },
+    {
+      "path": "screenshots/cashflow-v2/412/05-incoming-salary-call.png",
+      "width": 412,
+      "pixels": [
+        824,
+        1688
+      ],
+      "sha256": "8ea704db426e4c458ac707fe5b3091fa567186262c14491e1c4199c26b5046bd"
+    },
+    {
+      "path": "screenshots/cashflow-v2/412/06-salary-call-answered.png",
+      "width": 412,
+      "pixels": [
+        824,
+        1688
+      ],
+      "sha256": "dddde72cfb3ecddcd983b052e755d9078b2061658e64a7b7469f4dbe03db330b"
+    },
+    {
+      "path": "screenshots/cashflow-v2/412/07-protected-pocket.png",
+      "width": 412,
+      "pixels": [
+        824,
+        1688
+      ],
+      "sha256": "d973964538d3ca9ce26715dd7036ee556b8a46b03cb4006e3ae0e9feb38cd718"
+    },
+    {
+      "path": "screenshots/cashflow-v2/412/08-decision-matrix.png",
+      "width": 412,
+      "pixels": [
+        824,
+        1688
+      ],
+      "sha256": "437db98742717c45e2bd150458d55c131370e12a165e5f1061f4483faedeb84e"
+    },
+    {
+      "path": "screenshots/cashflow-v2/412/09-gentle-financial-nudge.png",
+      "width": 412,
+      "pixels": [
+        824,
+        1688
+      ],
+      "sha256": "457c5368fc8d299639ad8044f18dc0365a1a97573d88e570eca32a10fc5c1b53"
+    },
+    {
+      "path": "screenshots/cashflow-v2/412/10-personal-learning.png",
+      "width": 412,
+      "pixels": [
+        824,
+        1688
+      ],
+      "sha256": "eb450744a6cd5152387fe1bcf633928475906765302719d6ed8d5d3e75c5337d"
+    },
+    {
+      "path": "screenshots/cashflow-v2/412/11-red-brake.png",
+      "width": 412,
+      "pixels": [
+        824,
+        1688
+      ],
+      "sha256": "b4c62d4c28e44c4d35dd5559a95f756e0229e18f657f2ec5e7e239157f9c1823"
+    },
+    {
+      "path": "screenshots/cashflow-v2/412/12-ten-minute-hold.png",
+      "width": 412,
+      "pixels": [
+        824,
+        1688
+      ],
+      "sha256": "17893a01cdace3e25ba18a1122e4dd717624c39da96c64f0d9e617a386cac6b6"
+    },
+    {
+      "path": "screenshots/cashflow-v2/412/13-followup-due.png",
+      "width": 412,
+      "pixels": [
+        824,
+        1688
+      ],
+      "sha256": "a12ff46cf10693e70c9833f723375fd5f72a61c030d27b6aa0290024cd010261"
+    },
+    {
+      "path": "screenshots/cashflow-v2/412/14-merchant-wallet-payment.png",
+      "width": 412,
+      "pixels": [
+        824,
+        1688
+      ],
+      "sha256": "47c8f01d4bc0872634bbecbcbcc0b8d7c32dc53cd38cbd8eee70061613d357a9"
+    },
+    {
+      "path": "screenshots/cashflow-v2/412/15-merchant-return.png",
+      "width": 412,
+      "pixels": [
+        824,
+        1980
+      ],
+      "sha256": "f36b289b0fab5d3d816ef0f9e7b64cd1245c801a1b570ee8473886bf56121a26"
+    }
+  ],
+  "metrics": [
+    {
+      "metric": "Node baseline",
+      "target": 13,
+      "actual": 13,
+      "status": "PASS",
+      "evidence": "tests/backend.test.mjs (unchanged); node-tests.log"
+    },
+    {
+      "metric": "Node total",
+      "target": ">=91",
+      "actual": 91,
+      "status": "PASS",
+      "evidence": "node-tests.log"
+    },
+    {
+      "metric": "Playwright baseline",
+      "target": 18,
+      "actual": 18,
+      "status": "PASS",
+      "evidence": "tests/wallet*.spec.ts (unchanged); playwright.json"
+    },
+    {
+      "metric": "Playwright unique cases across full/focused runs",
+      "target": 33,
+      "actual": 33,
+      "status": "PASS",
+      "evidence": "playwright-full.json (32) + final focused15 inclnew expiry regression"
+    },
+    {
+      "metric": "Assistant rerun after final presentation/timer fixes",
+      "target": 15,
+      "actual": 15,
+      "status": "PASS",
+      "evidence": "playwright-final-assistant.log"
+    },
+    {
+      "metric": "Supplementary probes",
+      "target": 10,
+      "actual": 10,
+      "status": "PASS",
+      "evidence": "probes.json"
+    },
+    {
+      "metric": "Impulse × finances policy cells",
+      "target": 9,
+      "actual": 9,
+      "status": "PASS",
+      "evidence": "cashflow-upgrade.test.mjs UP-01"
+    },
+    {
+      "metric": "Actual responsive new screenshots",
+      "target": 45,
+      "actual": 45,
+      "status": "PASS",
+      "evidence": "screenshots-360/390/412.json"
+    },
+    {
+      "metric": "Horizontal overflow in inspected flows",
+      "target": 0,
+      "actual": 0,
+      "status": "PASS",
+      "evidence": "cashflow-upgrade.spec.ts inspect() assertions"
+    },
+    {
+      "metric": "Build/typecheck exit",
+      "target": 0,
+      "actual": 0,
+      "status": "PASS",
+      "evidence": "build.log; typecheck.log"
+    }
+  ],
+  "sources": [
+    {
+      "path": "apps/backend/src/cashflow-engine.ts",
+      "sha256": "2eda6978a221be39a1d9cd8687ac491d028817d203c6e2049d18a97b1b5ac824"
+    },
+    {
+      "path": "apps/backend/src/cashflow-errors.ts",
+      "sha256": "23204df5db84073d7762e40d6bd153b80a8d0840b2e13a5d4f08501c2acd4d77"
+    },
+    {
+      "path": "apps/backend/src/cashflow-learning.ts",
+      "sha256": "56a025730b7d61fdfe4d01935fc275f40da733b6458155f422e1107f68f4738b"
+    },
+    {
+      "path": "apps/backend/src/cashflow-ocr.ts",
+      "sha256": "9b40e09194c9f3c6210cf84c113913fd1103e6eba9bf990970224c3339ee6fab"
+    },
+    {
+      "path": "apps/backend/src/cashflow-routes.ts",
+      "sha256": "b687e9281ec74740087a798371244d77807ffe7c1579332eced93b0a625cba16"
+    },
+    {
+      "path": "apps/backend/src/cashflow-store.ts",
+      "sha256": "420260c9689ed41212c8d5a6baa5e42824a9ec18c8a6763bdd1096b56f81866f"
+    },
+    {
+      "path": "apps/backend/src/cashflow-types.ts",
+      "sha256": "66025b4a5ecb94af683a66da35498f35018d91c7483f52736db3597839f91cb0"
+    },
+    {
+      "path": "apps/backend/src/ledger.ts",
+      "sha256": "6be49f0f4df2c8d8e6616dd0d6a0e56ae32701742050e29da2a828350ab6b1ba"
+    },
+    {
+      "path": "apps/backend/src/server.ts",
+      "sha256": "cafa8d43ac1f5f594b27e6a33eb55500e7156c81fbec22a5e806bb0b9ff8d66c"
+    },
+    {
+      "path": "apps/mobile/src/cashflow-api.ts",
+      "sha256": "c7537dbc3a4c970f2016cd496fde6fc8bb7c1e0ef14ed28da399668008966c78"
+    },
+    {
+      "path": "apps/mobile/src/cashflow-assistant.tsx",
+      "sha256": "555e510885748aaa4aa073155ff813c7aca086e0163e519351db2985d870b824"
+    },
+    {
+      "path": "apps/mobile/src/cashflow-upgrade.tsx",
+      "sha256": "416801838124d5709c80cf796fa3333d78ce6bef3e31dc06b8ffa19e8264a215"
+    },
+    {
+      "path": "apps/mobile/app/index.tsx",
+      "sha256": "beeed5b7fa9f089315489fcadf800e0ef3454bbd0c1bfb60cae5eb7edb25bf0a"
+    },
+    {
+      "path": "apps/mobile/public/merchant-demo/index.html",
+      "sha256": "6281a2d979a633bf0b36535bcb78ce0b39a1ebd058e0961594fcff7643b1b587"
+    },
+    {
+      "path": "tests/serve-demo.mjs",
+      "sha256": "73047fa9e9ad71d68c7a478ea3e576ba71ac9d7cd81b7bdc89448c5c2f8f8f76"
+    },
+    {
+      "path": "tests/helpers/cashflow-forwarding.ts",
+      "sha256": "fa2c2d5574d6765f587d13da04dbff9ac524012474ac5fb901e8a70aeebbd5eb"
+    },
+    {
+      "path": "playwright.config.ts",
+      "sha256": "d6b18fc8d8cd008c56f29b8d425732b9b782ea3e0c7be9974d51e41581f88a0a"
+    },
+    {
+      "path": "tests/cashflow-integrity.test.mjs",
+      "sha256": "f7c08f02ac486ba913e1635cbf15d81c6f5c307efe4af71e24b1be469e608a11"
+    },
+    {
+      "path": "tests/cashflow-legacy.test.mjs",
+      "sha256": "9776527f90ebf3094c6e438588bcc048472184b60b83dc031458716b42b8211b"
+    },
+    {
+      "path": "tests/cashflow-monthplan.test.mjs",
+      "sha256": "38610d6ad6a6d746f606bede5229465a14a8a6e085f8f5c6a03a936417de365c"
+    },
+    {
+      "path": "tests/cashflow-upgrade.spec.ts",
+      "sha256": "299147a7763e0e77ca31e445fa97435553a9246a09af30b7674d29cb3963859c"
+    },
+    {
+      "path": "tests/cashflow-upgrade.test.mjs",
+      "sha256": "2d400478259887e337e17e5e4a03ae9f607cc6daab882d3a9754701b882a3fc1"
+    },
+    {
+      "path": "tests/cashflow.spec.ts",
+      "sha256": "ec914d14509849909528ee68dfceeb651ac58e282fd205efc5015b8e5f970059"
+    },
+    {
+      "path": "tests/cashflow.test.mjs",
+      "sha256": "b8fe2119a6dd5c60aaffebef6d999ce3c27977b629884e57746cf3020b9d1dde"
+    },
+    {
+      "path": "tests/ocr-route.test.mjs",
+      "sha256": "f4e822741f3655e4f27452f9ffbc38fa19c2e0a0fb68295a14927483e3fde1ec"
+    },
+    {
+      "path": "tests/ocr.test.mjs",
+      "sha256": "37ad0150d6266395a9b0fa5c27b543be17cd3b526e96df4e8c85d4196b29be3f"
+    }
+  ],
+  "preview": "http://127.0.0.1:48338/#cashflow",
+  "merchant": "http://127.0.0.1:48338/merchant-demo/",
+  "gallery": "http://127.0.0.1:48338/cashflow-v2-review/",
+  "tested": [
+    "Actual PNG/JPEG local OCR; reviewed parties/directions and non-mutating proposals",
+    "Salary call + protected balance + own-bill settlement + no double count",
+    "9-cell policy, exact40/70 boundaries, unknown and planned purchase financial nudge",
+    "600-second expiry, repeat hold, restart persistence, no automatic purchase",
+    "Start-cycle schedule comparison and settlement reconciliation",
+    "Per-account bounded online model changes, neutral product fault and exactly-once confirmed refunds",
+    "Local merchant redirect/return, immutable bound intent and legacy state migration"
+  ],
+  "limits": [
+    "No live MoMo/TikTok/bank/chat connector or real transaction",
+    "Reminders and salary call operate locally inside the app",
+    "OCR + rule parser can misread; ownership/debt truth not verified",
+    "Online model trained from sparse self-report; prediction accuracy not validated",
+    "No production authentication; backend bound to loopback",
+    "600-second browser expiry accelerated using isolated test clock; boundary additionally verified with Node mock clock"
+  ],
+  "changedAcceptance": [
+    "48-hour hold replaced by600 seconds per latest brief",
+    "Planned/unknown risky purchase now gentle nudge rather than clear state",
+    "Feedback success text reflects actual model update",
+    "Expired hold reminder IDs include cycle; dedup assertions retained"
+  ]
+}

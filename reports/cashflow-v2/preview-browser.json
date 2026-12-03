@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "web": "http://127.0.0.1:48338",
+  "api": "http://127.0.0.1:43933",
+  "readonly": true,
+  "balance": 1000000,
+  "budget": 11111,
+  "available": 1000000,
+  "protected": 0,
+  "screenshotGallery": [
+    {
+      "width": 360,
+      "loaded": 15
+    },
+    {
+      "width": 390,
+      "loaded": 15
+    },
+    {
+      "width": 412,
+      "loaded": 15
+    }
+  ],
+  "sampleImageLoaded": true,
+  "merchantPageLoaded": true,
+  "recordingClockDisabled": true,
+  "pageErrors": []
+}

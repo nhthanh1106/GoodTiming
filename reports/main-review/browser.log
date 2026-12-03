@@ -1,0 +1,1539 @@
+[WebServer] (node:9552) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 35 tests using 1 worker
+
+(node:14292) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\cashflow-release.spec.ts:6:1 › Release unlock button releases reserved money without debiting the wallet (2.6s)
+  ok  2 tests\cashflow-release.spec.ts:24:1 › Release merchant uses the configured API directly without request forwarding (1.7s)
+  ok  3 tests\cashflow-upgrade.spec.ts:22:3 › UPGRADE actual screenshot OCR, call, pocket and presentation at 360 (27.1s)
+  ok  4 tests\cashflow-upgrade.spec.ts:22:3 › UPGRADE actual screenshot OCR, call, pocket and presentation at 390 (25.7s)
+  ok  5 tests\cashflow-upgrade.spec.ts:22:3 › UPGRADE actual screenshot OCR, call, pocket and presentation at 412 (25.4s)
+  ok  6 tests\cashflow-upgrade.spec.ts:98:1 › UPGRADE planned broken purchase gets financial nudge and decisions update real model (2.3s)
+  ok  7 tests\cashflow-upgrade.spec.ts:110:1 › UPGRADE merchant hands payment to wallet and returns actual cancelled status (1.8s)
+  ok  8 tests\cashflow-upgrade.spec.ts:119:1 › UPGRADE refund credits once, returned-fault is not impulse training (2.8s)
+  ok  9 tests\cashflow-upgrade.spec.ts:130:1 › UPGRADE reloaded held merchant checkout automatically asks again at actual due time (3.1s)
+  ok 10 tests\cashflow.spec.ts:35:3 › CASHFLOW actual sample journey and screenshots at 360 (13.3s)
+  ok 11 tests\cashflow.spec.ts:35:3 › CASHFLOW actual sample journey and screenshots at 390 (13.0s)
+  ok 12 tests\cashflow.spec.ts:35:3 › CASHFLOW actual sample journey and screenshots at 412 (13.4s)
+  ok 13 tests\cashflow.spec.ts:141:1 › CASHFLOW failed reads can retry and browser back returns to the wallet (1.8s)
+  ok 14 tests\cashflow.spec.ts:156:1 › CASHFLOW cancel does not spend and stale preview requires refresh (2.3s)
+  ok 15 tests\cashflow.spec.ts:176:1 › CASHFLOW forms update the plan, support CRUD and confirm edited chat proposals (4.0s)
+  ok 16 tests\cashflow.spec.ts:243:1 › CASHFLOW planned and unknown context preserve the dual-condition gate on web (2.3s)
+  ok 17 tests\cashflow.spec.ts:260:1 › CASHFLOW reminder setup and settlement work through UI without duplicate local delivery (3.0s)
+  ok 18 tests\wallet-home-v3.spec.ts:8:3 › UI-CP03 layout, scroll and touch targets at 360 (2.4s)
+  ok 19 tests\wallet-home-v3.spec.ts:8:3 › UI-CP03 layout, scroll and touch targets at 390 (3.3s)
+  ok 20 tests\wallet-home-v3.spec.ts:8:3 › UI-CP03 layout, scroll and touch targets at 412 (2.7s)
+  ok 21 tests\wallet-home-v3.spec.ts:55:1 › UI-CP03 every Home shortcut reaches its demo destination (3.3s)
+  ok 22 tests\wallet-home-v3.spec.ts:82:1 › UI-CP03 local search, Back, and session notifications (3.0s)
+  ok 23 tests\wallet-reconstruction.spec.ts:9:3 › UI-V3 12-screen walkthrough and responsive audit at 360 (10.0s)
+  ok 24 tests\wallet-reconstruction.spec.ts:9:3 › UI-V3 12-screen walkthrough and responsive audit at 390 (10.5s)
+  ok 25 tests\wallet-reconstruction.spec.ts:9:3 › UI-V3 12-screen walkthrough and responsive audit at 412 (7.2s)
+  ok 26 tests\wallet-reconstruction.spec.ts:90:1 › UI-V3 detail and reset failures support safe retry (1.3s)
+  ok 27 tests\wallet-user-kit.spec.ts:7:3 › USER-KIT added panels and responsive layout at 360 (2.7s)
+  ok 28 tests\wallet-user-kit.spec.ts:7:3 › USER-KIT added panels and responsive layout at 390 (2.6s)
+  ok 29 tests\wallet-user-kit.spec.ts:7:3 › USER-KIT added panels and responsive layout at 412 (2.5s)
+  ok 30 tests\wallet-v2.spec.ts:9:1 › V2-P0 profile, recipient search, transfer, history query and filters (3.7s)
+  ok 31 tests\wallet-v2.spec.ts:88:3 › UI-VIEWPORT-360 all components fit and remain interactive (1.1s)
+  ok 32 tests\wallet-v2.spec.ts:88:3 › UI-VIEWPORT-390 all components fit and remain interactive (1.1s)
+  ok 33 tests\wallet-v2.spec.ts:88:3 › UI-VIEWPORT-412 all components fit and remain interactive (1.2s)
+  ok 34 tests\wallet.spec.ts:7:1 › UI-E2E demo transfer, both balances, history detail and reset (3.1s)
+  ok 35 tests\wallet.spec.ts:57:1 › UI-RETRY loading disables transfer and a failed initial read can be retried (845ms)
+
+  35 passed (3.6m)
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\ADMIN\\Documents\\PRJ\\Momo\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--reporter=list,json"
+    ],
+    "configFile": "C:\\Users\\ADMIN\\Documents\\PRJ\\Momo\\output\\releases\\GoodTiming-main\\playwright.config.ts",
+    "rootDir": "C:/Users/ADMIN/Documents/PRJ/Momo/output/releases/GoodTiming-main/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/ADMIN/Documents/PRJ/Momo/output/releases/GoodTiming-main/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/ADMIN/Documents/PRJ/Momo/output/releases/GoodTiming-main/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\ADMIN\\Documents\\PRJ\\Momo\\output\\releases\\GoodTiming-main\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "C:\\Users\\ADMIN\\Documents\\PRJ\\Momo\\output\\releases\\GoodTiming-main\\tests",
+        "snapshotDir": "C:\\Users\\ADMIN\\Documents\\PRJ\\Momo\\output\\releases\\GoodTiming-main\\tests",
+        "testIgnore": [],
+        "testMatch": "*.spec.ts",
+        "timeout": 30000,
+        "use": {
+          "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Mobile Safari/537.36",
+          "viewport": {
+            "width": 412,
+            "height": 839
+          },
+          "screen": {
+            "width": 412,
+            "height": 915
+          },
+          "deviceScaleFactor": 2.625,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "chromium",
+          "browserName": "chromium",
+          "baseURL": "http://127.0.0.1:8081"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": {
+      "command": "node tests/serve-demo.mjs",
+      "url": "http://127.0.0.1:8081",
+      "reuseExistingServer": false,
+      "env": {
+        "ALLUSERSPROFILE": "C:\\ProgramData",
+        "APPDATA": "C:\\Users\\ADMIN\\AppData\\Roaming",
+        "BROWSER_USE_ACCESS_EXECUTOR_ID": "[\"1da3a0de-95df-4e3c-831d-72e14fb6991d\",\"native-browser-plugin\"]",
+        "BROWSER_USE_ACCESS_PIPE_PATH": "\\\\.\\pipe\\codex-app-tools-9605c0e5-1711-4d3e-a141-f490e6edc35a",
+        "BROWSER_USE_ACCESS_VERIFYING_IDENTITY": "MCowBQYDK2VwAyEA4lV7KQtcvqZ1QgFV4f34a7kQWeGLzoEXWWIkSsYYQl4=",
+        "CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGS": "1",
+        "CODEX_APP_RUNTIME_CLI_PATH": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1123.12889.0_x64__2p2nqsd0c76g0\\app\\resources\\codex.exe",
+        "CODEX_APP_TOOLS_PIPE_PATH": "\\\\.\\pipe\\codex-app-tools-9605c0e5-1711-4d3e-a141-f490e6edc35a",
+        "CODEX_CI": "1",
+        "CODEX_INTERNAL_ORIGINATOR_OVERRIDE": "Codex Desktop",
+        "CODEX_MCP_NODE_PATH": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1123.12889.0_x64__2p2nqsd0c76g0\\app\\resources\\cua_node\\bin\\node.exe",
+        "CODEX_PERMISSION_PROFILE": ":danger-full-access",
+        "CODEX_SAGE_BACKFILL_TRACKER_TAB_REUSE": "1",
+        "CODEX_SESSION_ID": "01a23a18-e6be-75b3-953b-856cbb098510",
+        "CODEX_SHELL": "1",
+        "CODEX_TASK_WORKSPACE_VERIFYING_IDENTITY": "MCowBQYDK2VwAyEA4lV7KQtcvqZ1QgFV4f34a7kQWeGLzoEXWWIkSsYYQl4=",
+        "CODEX_TECTONIC_PATH": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\native\\tectonic\\tectonic.exe",
+        "CODEX_THREAD_ID": "01a23a18-e6be-75b3-953b-856cbb098510",
+        "CODEX_TOOL_CALL_ID": "exec-6ffb9d25-bb23-44c5-bc49-e2c64c829164",
+        "CODEX_VERSION": "0.173.0-alpha.4.1",
+        "CODEX_WINDOWS_REGISTERED_CORE": "1",
+        "CODEX_WINDOWS_SANDBOX_PACKAGE_FAMILY": "OpenAI.Codex_2p2nqsd0c76g0",
+        "COLOR": "0",
+        "COLORTERM": "",
+        "CommonProgramFiles": "C:\\Program Files\\Common Files",
+        "CommonProgramFiles(x86)": "C:\\Program Files (x86)\\Common Files",
+        "CommonProgramW6432": "C:\\Program Files\\Common Files",
+        "COMPUTERNAME": "LAPTOP-ELKU5RUP",
+        "ComSpec": "C:\\WINDOWS\\system32\\cmd.exe",
+        "DISABLE_AUTO_UPDATE": "true",
+        "DriverData": "C:\\Windows\\System32\\Drivers\\DriverData",
+        "EDITOR": "C:\\WINDOWS\\notepad.exe",
+        "GH_PAGER": "cat",
+        "GIT_CONFIG_COUNT": "10",
+        "GIT_CONFIG_KEY_0": "credential.https://chatgpt.com/backend-api/codex/sites/git/.helper",
+        "GIT_CONFIG_KEY_1": "credential.https://chatgpt.com/backend-api/codex/sites/git/.helper",
+        "GIT_CONFIG_KEY_2": "credential.https://chatgpt.com/backend-api/codex/sites/git/.useHttpPath",
+        "GIT_CONFIG_KEY_3": "http.https://chatgpt.com/backend-api/codex/sites/git/.proactiveAuth",
+        "GIT_CONFIG_KEY_4": "http.https://chatgpt.com/backend-api/codex/sites/git/.followRedirects",
+        "GIT_CONFIG_KEY_5": "credential.https://chatgpt-staging.com/backend-api/codex/sites/git/.helper",
+        "GIT_CONFIG_KEY_6": "credential.https://chatgpt-staging.com/backend-api/codex/sites/git/.helper",
+        "GIT_CONFIG_KEY_7": "credential.https://chatgpt-staging.com/backend-api/codex/sites/git/.useHttpPath",
+        "GIT_CONFIG_KEY_8": "http.https://chatgpt-staging.com/backend-api/codex/sites/git/.proactiveAuth",
+        "GIT_CONFIG_KEY_9": "http.https://chatgpt-staging.com/backend-api/codex/sites/git/.followRedirects",
+        "GIT_CONFIG_VALUE_0": "",
+        "GIT_CONFIG_VALUE_1": "!exec 'C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1123.12889.0_x64__2p2nqsd0c76g0\\app\\resources\\codex.exe' git-credential",
+        "GIT_CONFIG_VALUE_2": "true",
+        "GIT_CONFIG_VALUE_3": "auto",
+        "GIT_CONFIG_VALUE_4": "false",
+        "GIT_CONFIG_VALUE_5": "",
+        "GIT_CONFIG_VALUE_6": "!exec 'C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1123.12889.0_x64__2p2nqsd0c76g0\\app\\resources\\codex.exe' git-credential",
+        "GIT_CONFIG_VALUE_7": "true",
+        "GIT_CONFIG_VALUE_8": "auto",
+        "GIT_CONFIG_VALUE_9": "false",
+        "GIT_PAGER": "cat",
+        "HOME": "C:\\Users\\ADMIN",
+        "HOMEDRIVE": "C:",
+        "HOMEPATH": "\\Users\\ADMIN",
+        "IGCCSVC_DB": "AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAYMIDkV2clE+nyh0EgGvrhgQAAAACAAAAAAAQZgAAAAEAACAAAACSBYe08tFXSw2vqeeV0ZU1xSaW0TxwgT0JCTBjRUCbRgAAAAAOgAAAAAIAACAAAABgBq0h+3wS6rQe6GFO/ArtOXxU+A1sfMUsBX+dBXhIUmAAAAAmEd25mpz4IcqBDCD8w4Ox7YrBj0XAJmYiu5rh6P+SpvyLbfQXg5UpVK9lRovLo+vpybX3T+CSZPjpU+jOhSlXkmMz9P25F93JZjuOVjMrWZ25rk8BsvDsJ7/IF1fsjilAAAAAxFRwCyZrI/5uL8KeRkL0ZW0wgbsvOFxEtQqJf8L59UvbO5QdlgyO7RpKMO85e5lBLJxfQSmxDBZ6ZM0eMZ5zLw==",
+        "INIT_CWD": "C:\\Users\\ADMIN\\Documents\\PRJ\\Momo\\output\\releases\\GoodTiming-main",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LC_CTYPE": "C.UTF-8",
+        "LOCALAPPDATA": "C:\\Users\\ADMIN\\AppData\\Local",
+        "LOGONSERVER": "\\\\LAPTOP-ELKU5RUP",
+        "LOG_FORMAT": "json",
+        "MOZ_PLUGIN_PATH": "C:\\Program Files (x86)\\Foxit Software\\Foxit Reader\\plugins\\",
+        "NODE": "C:\\Program Files\\nodejs\\node.exe",
+        "NO_COLOR": "1",
+        "npm_command": "exec",
+        "npm_config_allow_scripts": "",
+        "npm_config_cache": "C:\\Users\\ADMIN\\AppData\\Local\\npm-cache",
+        "npm_config_globalconfig": "C:\\Users\\ADMIN\\AppData\\Roaming\\npm\\etc\\npmrc",
+        "npm_config_global_prefix": "C:\\Users\\ADMIN\\AppData\\Roaming\\npm",
+        "npm_config_init_module": "C:\\Users\\ADMIN\\.npm-init.js",
+        "npm_config_local_prefix": "C:\\Users\\ADMIN\\Documents\\PRJ\\Momo\\output\\releases\\GoodTiming-main",
+        "npm_config_node_gyp": "C:\\Program Files\\nodejs\\node_modules\\npm\\node_modules\\node-gyp\\bin\\node-gyp.js",
+        "npm_config_noproxy": "",
+        "npm_config_npm_version": "11.16.0",
+        "npm_config_prefix": "C:\\Users\\ADMIN\\AppData\\Roaming\\npm",
+        "npm_config_userconfig": "C:\\Users\\ADMIN\\.npmrc",
+        "npm_config_user_agent": "npm/11.16.0 node/v24.18.0 win32 x64 workspaces/false",
+        "npm_execpath": "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+        "npm_lifecycle_event": "npx",
+        "npm_lifecycle_script": "playwright",
+        "npm_node_execpath": "C:\\Program Files\\nodejs\\node.exe",
+        "npm_package_engines_node": ">=24",
+        "npm_package_json": "C:\\Users\\ADMIN\\Documents\\PRJ\\Momo\\output\\releases\\GoodTiming-main\\package.json",
+        "npm_package_name": "vi-mam-demo",
+        "NUMBER_OF_PROCESSORS": "12",
+        "OneDrive": "C:\\Users\\ADMIN\\OneDrive",
+        "OneDriveConsumer": "C:\\Users\\ADMIN\\OneDrive",
+        "OS": "Windows_NT",
+        "PAGER": "cat",
+        "Path": "C:\\Users\\ADMIN\\Documents\\PRJ\\Momo\\node_modules\\.bin;C:\\Users\\ADMIN\\Documents\\PRJ\\Momo\\output\\releases\\GoodTiming-main\\node_modules\\.bin;C:\\Users\\ADMIN\\Documents\\PRJ\\Momo\\output\\releases\\node_modules\\.bin;C:\\Users\\ADMIN\\Documents\\PRJ\\Momo\\output\\node_modules\\.bin;C:\\Users\\ADMIN\\Documents\\PRJ\\Momo\\node_modules\\.bin;C:\\Users\\ADMIN\\Documents\\PRJ\\node_modules\\.bin;C:\\Users\\ADMIN\\Documents\\node_modules\\.bin;C:\\Users\\ADMIN\\node_modules\\.bin;C:\\Users\\node_modules\\.bin;C:\\node_modules\\.bin;C:\\Program Files\\nodejs\\node_modules\\npm\\node_modules\\@npmcli\\run-script\\lib\\node-gyp-bin;C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\native\\powershell;C:\\Users\\ADMIN\\.codex\\tmp\\arg0-windows\\codex-arg0jHhQQp;C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\native\\powershell;C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\native\\libheif\\libheif\\bin;C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\native\\jxrlib\\jxrlib\\bin;C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\native\\poppler\\Library\\bin;C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\native\\tectonic;C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\bin\\override;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\NVIDIA Corporation\\NVIDIA NvDLISR;C:\\Program Files (x86)\\Microsoft SQL Server\\160\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\160\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\Client SDK\\ODBC\\170\\Tools\\Binn\\;C:\\Program Files\\Microsoft SQL Server\\160\\DTS\\Binn\\;C:\\Program Files\\Git\\cmd;C:\\Program Files\\Docker\\Docker\\resources\\bin;C:\\Program Files\\Cloudflare\\Cloudflare WARP\\;C:\\Program Files\\nodejs\\;C:\\Users\\ADMIN\\.local\\bin;C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Python\\Python311\\Scripts\\;C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Python\\Python311\\;C:\\Users\\ADMIN\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Ollama;C:\\Users\\ADMIN\\AppData\\Local\\Python\\bin;C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Antigravity\\bin;C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Antigravity IDE\\bin;C:\\Users\\ADMIN\\AppData\\Roaming\\npm;C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Amazon\\AWSCLIV2\\;C:\\Users\\ADMIN\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Hashicorp.Terraform_Microsoft.Winget.Source_8wekyb3d8bbwe;C:\\Users\\ADMIN\\AppData\\Local\\Programs\\Microsoft VS Code\\bin\\copilot-shim;C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\bin\\fallback;C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\node\\bin;C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\native\\git\\cmd;C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1123.12889.0_x64__2p2nqsd0c76g0\\app\\resources",
+        "PATHEXT": ".COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.CPL",
+        "PROCESSOR_ARCHITECTURE": "AMD64",
+        "PROCESSOR_IDENTIFIER": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+        "PROCESSOR_LEVEL": "6",
+        "PROCESSOR_REVISION": "9702",
+        "ProgramData": "C:\\ProgramData",
+        "ProgramFiles": "C:\\Program Files",
+        "ProgramFiles(x86)": "C:\\Program Files (x86)",
+        "ProgramW6432": "C:\\Program Files",
+        "PROMPT": "$P$G",
+        "PSModulePath": "C:\\Users\\ADMIN\\Documents\\PowerShell\\Modules;C:\\Program Files\\PowerShell\\Modules;c:\\program files\\windowsapps\\openai.codexprimaryruntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\native\\powershell\\Modules;C:\\Users\\ADMIN\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules;C:\\Program Files (x86)\\Microsoft SQL Server\\160\\Tools\\PowerShell\\Modules\\",
+        "PUBLIC": "C:\\Users\\Public",
+        "RUST_LOG": "warn",
+        "SHELL": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "SystemDrive": "C:",
+        "SystemRoot": "C:\\WINDOWS",
+        "TEMP": "C:\\Users\\ADMIN\\AppData\\Local\\Temp",
+        "TERM": "dumb",
+        "TMP": "C:\\Users\\ADMIN\\AppData\\Local\\Temp",
+        "USERDOMAIN": "LAPTOP-ELKU5RUP",
+        "USERDOMAIN_ROAMINGPROFILE": "LAPTOP-ELKU5RUP",
+        "USERNAME": "ADMIN",
+        "USERPROFILE": "C:\\Users\\ADMIN",
+        "windir": "C:\\WINDOWS",
+        "ZES_ENABLE_SYSMAN": "1",
+        "ZSH_TMUX_AUTOSTART": "false",
+        "ZSH_TMUX_AUTOSTARTED": "true",
+        "WALLET_RECORDING_CLOCK": "1"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "cashflow-release.spec.ts",
+      "file": "cashflow-release.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Release unlock button releases reserved money without debiting the wallet",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2598,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T04:20:40.750Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0b85ee26df3d6d1daafd-2cf3fcdac5f56573d215",
+          "file": "cashflow-release.spec.ts",
+          "line": 6,
+          "column": 1
+        },
+        {
+          "title": "Release merchant uses the configured API directly without request forwarding",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1719,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T04:20:43.533Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0b85ee26df3d6d1daafd-3bba0aa8654d1da65d99",
+          "file": "cashflow-release.spec.ts",
+          "line": 24,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "cashflow-upgrade.spec.ts",
+      "file": "cashflow-upgrade.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "UPGRADE actual screenshot OCR, call, pocket and presentation at 360",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 27111,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T04:20:45.341Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7754836ac18f1a5f07de-97a9e6e0396b40f7bbb0",
+          "file": "cashflow-upgrade.spec.ts",
+          "line": 22,
+          "column": 3
+        },
+        {
+          "title": "UPGRADE actual screenshot OCR, call, pocket and presentation at 390",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 25716,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T04:21:12.491Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7754836ac18f1a5f07de-6e7fe209284978dbf094",
+          "file": "cashflow-upgrade.spec.ts",
+          "line": 22,
+          "column": 3
+        },
+        {
+          "title": "UPGRADE actual screenshot OCR, call, pocket and presentation at 412",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 25425,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T04:21:38.247Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7754836ac18f1a5f07de-ca2b03f53f79ed1f7fe5",
+          "file": "cashflow-upgrade.spec.ts",
+          "line": 22,
+          "column": 3
+        },
+        {
+          "title": "UPGRADE planned broken purchase gets financial nudge and decisions update real model",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2331,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T04:22:03.719Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7754836ac18f1a5f07de-04561d30621dc144b965",
+          "file": "cashflow-upgrade.spec.ts",
+          "line": 98,
+          "column": 1
+        },
+        {
+          "title": "UPGRADE merchant hands payment to wallet and returns actual cancelled status",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1840,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T04:22:06.100Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7754836ac18f1a5f07de-c15c0bf0101ab8e9a015",
+          "file": "cashflow-upgrade.spec.ts",
+          "line": 110,
+          "column": 1
+        },
+        {
+          "title": "UPGRADE refund credits once, returned-fault is not impulse training",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2831,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T04:22:07.983Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7754836ac18f1a5f07de-cce162d351ce189aa758",
+          "file": "cashflow-upgrade.spec.ts",
+          "line": 119,
+          "column": 1
+        },
+        {
+          "title": "UPGRADE reloaded held merchant checkout automatically asks again at actual due time",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3148,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T04:22:10.856Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7754836ac18f1a5f07de-2495daa113605c706c94",
+          "file": "cashflow-upgrade.spec.ts",
+          "line": 130,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "cashflow.spec.ts",
+      "file": "cashflow.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "CASHFLOW actual sample journey and screenshots at 360",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13317,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T04:22:14.114Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "37ef796230b7d5192dc2-b2bce499f38e6c6a57b6",
+          "file": "cashflow.spec.ts",
+          "line": 35,
+          "column": 3
+        },
+        {
+          "title": "CASHFLOW actual sample journey and screenshots at 390",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13001,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T04:22:27.466Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "37ef796230b7d5192dc2-3d4a95b9f62d94f3a70d",
+          "file": "cashflow.spec.ts",
+          "line": 35,
+          "column": 3
+        },
+        {
+          "title": "CASHFLOW actual sample journey and screenshots at 412",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 13373,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T04:22:40.503Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "37ef796230b7d5192dc2-f300d93eb77c873686f6",
+          "file": "cashflow.spec.ts",
+          "line": 35,
+          "column": 3
+        },
+        {
+          "title": "CASHFLOW failed reads can retry and browser back returns to the wallet",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1774,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T04:22:53.914Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "37ef796230b7d5192dc2-b112ffed437dec3f9a16",
+          "file": "cashflow.spec.ts",
+          "line": 141,
+          "column": 1
+        },
+        {
+          "title": "CASHFLOW cancel does not spend and stale preview requires refresh",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2306,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T04:22:55.730Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "37ef796230b7d5192dc2-5b66da370f737bddc382",
+          "file": "cashflow.spec.ts",
+          "line": 156,
+          "column": 1
+        },
+        {
+          "title": "CASHFLOW forms update the plan, support CRUD and confirm edited chat proposals",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3965,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T04:22:58.087Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "37ef796230b7d5192dc2-11b0284c49954029ffb0",
+          "file": "cashflow.spec.ts",
+          "line": 176,
+          "column": 1
+        },
+        {
+          "title": "CASHFLOW planned and unknown context preserve the dual-condition gate on web",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2258,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T04:23:02.090Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "37ef796230b7d5192dc2-2a773ed3ea1959822b7e",
+          "file": "cashflow.spec.ts",
+          "line": 243,
+          "column": 1
+        },
+        {
+          "title": "CASHFLOW reminder setup and settlement work through UI without duplicate local delivery",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3037,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T04:23:04.387Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "37ef796230b7d5192dc2-d8a90dfe99a0edcdc5e3",
+          "file": "cashflow.spec.ts",
+          "line": 260,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "wallet-home-v3.spec.ts",
+      "file": "wallet-home-v3.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "UI-CP03 layout, scroll and touch targets at 360",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2361,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T04:23:07.518Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c8a4ddaa32e988722491-2fc5864b8bfd00a6612c",
+          "file": "wallet-home-v3.spec.ts",
+          "line": 8,
+          "column": 3
+        },
+        {
+          "title": "UI-CP03 layout, scroll and touch targets at 390",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3250,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T04:23:09.909Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c8a4ddaa32e988722491-8399dc3efeadbbc7ac3e",
+          "file": "wallet-home-v3.spec.ts",
+          "line": 8,
+          "column": 3
+        },
+        {
+          "title": "UI-CP03 layout, scroll and touch targets at 412",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2702,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T04:23:13.191Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c8a4ddaa32e988722491-904d721110b8b11d3c33",
+          "file": "wallet-home-v3.spec.ts",
+          "line": 8,
+          "column": 3
+        },
+        {
+          "title": "UI-CP03 every Home shortcut reaches its demo destination",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3324,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T04:23:15.925Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c8a4ddaa32e988722491-2ce4d34a055b881c7c74",
+          "file": "wallet-home-v3.spec.ts",
+          "line": 55,
+          "column": 1
+        },
+        {
+          "title": "UI-CP03 local search, Back, and session notifications",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2959,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T04:23:19.289Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c8a4ddaa32e988722491-1c966edb7fcebb0e5b85",
+          "file": "wallet-home-v3.spec.ts",
+          "line": 82,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "wallet-reconstruction.spec.ts",
+      "file": "wallet-reconstruction.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "UI-V3 12-screen walkthrough and responsive audit at 360",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10006,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T04:23:22.339Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2b43ad091b2404548e90-54abe3a33f6ad009619a",
+          "file": "wallet-reconstruction.spec.ts",
+          "line": 9,
+          "column": 3
+        },
+        {
+          "title": "UI-V3 12-screen walkthrough and responsive audit at 390",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10517,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T04:23:32.381Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2b43ad091b2404548e90-a6bd2960dd9cca36143c",
+          "file": "wallet-reconstruction.spec.ts",
+          "line": 9,
+          "column": 3
+        },
+        {
+          "title": "UI-V3 12-screen walkthrough and responsive audit at 412",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7198,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T04:23:42.931Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2b43ad091b2404548e90-3fa15284c9911668716f",
+          "file": "wallet-reconstruction.spec.ts",
+          "line": 9,
+          "column": 3
+        },
+        {
+          "title": "UI-V3 detail and reset failures support safe retry",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1272,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T04:23:50.150Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2b43ad091b2404548e90-4bb01af0b7e1543250c4",
+          "file": "wallet-reconstruction.spec.ts",
+          "line": 90,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "wallet-user-kit.spec.ts",
+      "file": "wallet-user-kit.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "USER-KIT added panels and responsive layout at 360",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2699,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T04:23:51.442Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dc9683960a6ae603b34e-8beb19f551f17ee7166e",
+          "file": "wallet-user-kit.spec.ts",
+          "line": 7,
+          "column": 3
+        },
+        {
+          "title": "USER-KIT added panels and responsive layout at 390",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2576,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T04:23:54.152Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dc9683960a6ae603b34e-9aeb1763e717a89dca67",
+          "file": "wallet-user-kit.spec.ts",
+          "line": 7,
+          "column": 3
+        },
+        {
+          "title": "USER-KIT added panels and responsive layout at 412",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2546,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T04:23:56.740Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dc9683960a6ae603b34e-7259e8e9cd6c275fb8ad",
+          "file": "wallet-user-kit.spec.ts",
+          "line": 7,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "wallet-v2.spec.ts",
+      "file": "wallet-v2.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "V2-P0 profile, recipient search, transfer, history query and filters",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3722,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T04:23:59.315Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "33558890a20a75a717a8-dff741ab0a33e6521c3c",
+          "file": "wallet-v2.spec.ts",
+          "line": 9,
+          "column": 1
+        },
+        {
+          "title": "UI-VIEWPORT-360 all components fit and remain interactive",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1148,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T04:24:03.055Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "33558890a20a75a717a8-1ac18f5668e104100982",
+          "file": "wallet-v2.spec.ts",
+          "line": 88,
+          "column": 3
+        },
+        {
+          "title": "UI-VIEWPORT-390 all components fit and remain interactive",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1102,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T04:24:04.217Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "33558890a20a75a717a8-4766ea8b7448f138936f",
+          "file": "wallet-v2.spec.ts",
+          "line": 88,
+          "column": 3
+        },
+        {
+          "title": "UI-VIEWPORT-412 all components fit and remain interactive",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1152,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T04:24:05.330Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "33558890a20a75a717a8-ab06ebc1fe15bc8808e8",
+          "file": "wallet-v2.spec.ts",
+          "line": 88,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "wallet.spec.ts",
+      "file": "wallet.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "UI-E2E demo transfer, both balances, history detail and reset",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3078,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T04:24:06.501Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "27e87c8ff6887d69f80e-c8ba9266261a20fb3a55",
+          "file": "wallet.spec.ts",
+          "line": 7,
+          "column": 1
+        },
+        {
+          "title": "UI-RETRY loading disables transfer and a failed initial read can be retried",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 845,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-03T04:24:09.590Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "27e87c8ff6887d69f80e-3de4bd05b5551190f1b5",
+          "file": "wallet.spec.ts",
+          "line": 57,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-03T04:20:37.367Z",
+    "duration": 214046.45,
+    "expected": 35,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

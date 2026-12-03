@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "web": "http://127.0.0.1:48338/#cashflow",
+  "persistentPreview": true,
+  "readonly": true,
+  "expectedBalance": 1000000,
+  "expectedBudget": 10000,
+  "galleryImages": [
+    {
+      "width": 360,
+      "loaded": 11
+    },
+    {
+      "width": 390,
+      "loaded": 11
+    },
+    {
+      "width": 412,
+      "loaded": 11
+    }
+  ],
+  "pageErrors": []
+}

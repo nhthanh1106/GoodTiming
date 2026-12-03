@@ -2,6 +2,30 @@
 
 Ứng dụng ví web với 15 màn hình, giao diện Ví Mầm và backend local. Bản này đã dọn nhãn thử nghiệm trên giao diện. Tài khoản, số dư và giao dịch sử dụng dữ liệu giả trong SQLite local.
 
+## Trợ lý dòng tiền và Phanh Tay
+
+Hai feature dùng chung số dư của ví, lưu lịch/đơn/phản hồi trong SQLite. Bản nâng cấp có OCR ảnh chat bằng Tesseract local, parser khoản nợ cần duyệt và model logistic thực sự cập nhật trọng số theo tài khoản. Có cuộc gọi ngày lương trong app, giữ riêng tiền cố định và cửa hàng mẫu chuyển hướng thanh toán về ví. Chỉ dùng dữ liệu mẫu; chưa kết nối MoMo, TikTok Shop, ngân hàng hoặc tài khoản chat bên ngoài. Model chưa được kiểm định độ chính xác; nhắc nợ chỉ chạy local.
+
+Chạy bản mới trong PowerShell:
+
+```powershell
+cd C:\Users\ADMIN\Documents\PRJ\Momo\output\releases\GoodTiming-main
+pwsh -NoProfile -File scripts/run-cashflow.ps1
+```
+
+Web: http://127.0.0.1:48338/#cashflow. Từ Trang chủ cũng có nút **Trợ lý dòng tiền**. Dữ liệu bản này được lưu ở `.data/cashflow.sqlite` và giữ qua restart server. **Đặt lại dữ liệu** xóa cả dữ liệu ví và hai feature mới.
+
+Luồng tự kiểm tra:
+
+1. **Lịch dòng tiền**: xem mức chi mỗi ngày, biểu đồ và các khoản đến hạn. Thêm, sửa, xóa hoặc xác nhận đã thu/đã trả để cập nhật số dư và dự báo.
+2. **Ảnh nợ & chat**: tải PNG/JPEG, nhập tên của bạn hoặc dùng ảnh mẫu, trích xuất rồi kiểm tra ai nợ ai, số tiền, chiều tiền và ngày trước khi lưu. **Tìm khoản định kỳ** rà lịch sử mẫu một đến hai tháng.
+3. **Ngày lương về**: nhận lương mẫu, nghe cuộc gọi trong app, chọn các khoản cố định và xác nhận giữ riêng. Tổng số dư bằng tiền khả dụng cộng tiền được giữ riêng; không trừ hai lần trong dự báo.
+4. **Phanh Tay**: ma trận 9 ô, chỉ phanh đỏ khi bốc đồng từ 70 và tài chính Mỏng/Vỡ lịch. Mua có kế hoạch nhưng thiếu tiền nhận nhắc tài chính. Thử cửa hàng local tại http://127.0.0.1:48338/merchant-demo/.
+5. **Khoản đã lưu**: hẹn 10 phút rồi tự hỏi lại, không tự mua hoặc giữ giá. Lựa chọn và phản hồi cập nhật trọng số có nguồn; hoàn tiền mẫu được ghi nhận đúng một lần, lỗi sản phẩm không được hiểu là bốc đồng.
+6. **Nhắc nợ**: cho phép nhắc từng khoản và bật quy tắc. Kênh local không gửi tin đến người thật.
+
+Hướng dẫn ngắn: `reports/cashflow-v2/QUICKSTART.md`. Brief nâng cấp: `specs/cashflow-assistant/UPGRADE_BRIEF.md`; API và OCR có tài liệu cùng thư mục. Gallery 45 ảnh: http://127.0.0.1:48338/cashflow-v2-review/. Số tiền/ngày trong preview tùy dữ liệu đã lưu; video dùng database riêng.
+
 ## Chạy ứng dụng
 
 Yêu cầu Node.js 24 trở lên và npm. Chạy trong PowerShell.
@@ -27,7 +51,9 @@ Trang chủ, khám phá dịch vụ, tìm tính năng, chọn người nhận, n
 
 ## Kiểm chứng
 
-Bản nguồn tương ứng đã chạy 13/13 Node, 18/18 Playwright và 10/10 probe. Có 45 ảnh browser tại 360/390/412 px. Log và kết quả nằm trong `reports/ui-copy-cleanup/`. Các test chỉ cập nhật locator/copy theo nhãn mới.
+Rà soát trước main ngày 03/12/2026: xem `reports/main-review/REVIEW.md` và kết quả máy đọc `reports/main-review/verification.json`. Đã sửa nút mở khóa tiền giữ riêng và cấu hình cổng API của cửa hàng mẫu. Khi chạy mặc định, hoàn tất `npm run build` trước `npm run test:e2e`; không build lại trong lúc browser test đang chạy. Cửa hàng mẫu đọc API từ `/wallet-config.json` của server preview.
+
+Bản nâng cấp đã chạy 91/91 Node, 33 ca Playwright riêng biệt (full 32 + lượt cuối 15), 10/10 probes. Build/typecheck exit 0. Có 45 ảnh browser ở 360/390/412 px, kiểm tra không tràn ngang và đủ ma trận 9 ô. Log, Target vs Actual và hash nguồn: `reports/cashflow-v2/`. 13 Node và 18 Playwright nền được giữ nguyên; bằng chứng các bản trước được giữ riêng.
 
 ```powershell
 npm.cmd run typecheck
@@ -35,14 +61,15 @@ npm.cmd test
 npm.cmd run validate:spec
 ```
 
-Khi preview đang chạy ở các cổng trên, có thể chạy UI regression từ terminal thứ hai.
+Để chạy UI regression, dừng preview ở các cổng trên trước. Bộ test khởi động backend với database tạm riêng và đặt lại dữ liệu giữa các ca.
 
 ```powershell
 $env:WALLET_QA_API_PORT = '43933'
 $env:WALLET_QA_WEB_PORT = '48338'
 npx.cmd playwright install chromium
-npx.cmd playwright test --config reports/ui-overhaul/playwright-preview.config.ts
-node reports/ui-copy-cleanup/probes.mjs
+npx.cmd playwright test --config reports/cashflow-v2/playwright.config.ts
+$env:WALLET_PROBE_REPORT = 'reports/cashflow-v2/probes.json'
+node reports/cashflow/probes.mjs
 ```
 
 ## Cấu trúc

@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "width": 390,
+  "screenshots": [
+    "01-cashflow-calendar",
+    "02-screenshot-upload",
+    "03-ocr-reviewed-proposals",
+    "04-debt-review",
+    "05-incoming-salary-call",
+    "06-salary-call-answered",
+    "07-protected-pocket",
+    "08-decision-matrix",
+    "09-gentle-financial-nudge",
+    "10-personal-learning",
+    "11-red-brake",
+    "12-ten-minute-hold",
+    "13-followup-due",
+    "14-merchant-wallet-payment",
+    "15-merchant-return"
+  ],
+  "ocrActual": true,
+  "overflow": false,
+  "pageErrors": [],
+  "followupClock": "isolated recording clock advanced 600s; real backend reviewDue verified"
+}

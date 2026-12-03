@@ -1,0 +1,171 @@
+{
+  "checkpoint": "CASHFLOW-SAMPLE-V1",
+  "status": "PASSED",
+  "approval": "PENDING_USER_REVIEW",
+  "verifiedAt": "2026-12-01T17:54:35.819Z",
+  "scope": "Existing Vi Mam web, synthetic data, local rules and local reminders",
+  "node": {
+    "baseline": 13,
+    "feature": 37,
+    "passed": 50,
+    "failed": 0
+  },
+  "playwright": {
+    "baseline": 18,
+    "feature": 8,
+    "passed": 26,
+    "failed": 0
+  },
+  "supplementary": {
+    "passed": 10,
+    "failed": 0
+  },
+  "screenshots": 33,
+  "widths": [
+    360,
+    390,
+    412
+  ],
+  "metrics": [
+    {
+      "metric": "Node baseline",
+      "target": 13,
+      "actual": 13,
+      "status": "PASS",
+      "evidence": "tests/backend.test.mjs; reports/cashflow/node-tests.log"
+    },
+    {
+      "metric": "Node feature",
+      "target": 37,
+      "actual": 37,
+      "status": "PASS",
+      "evidence": "tests/cashflow.test.mjs; reports/cashflow/node-tests.log"
+    },
+    {
+      "metric": "Playwright baseline",
+      "target": 18,
+      "actual": 18,
+      "status": "PASS",
+      "evidence": "reports/cashflow/playwright.json"
+    },
+    {
+      "metric": "Playwright feature",
+      "target": 8,
+      "actual": 8,
+      "status": "PASS",
+      "evidence": "tests/cashflow.spec.ts; reports/cashflow/playwright.json"
+    },
+    {
+      "metric": "Supplementary probes",
+      "target": 10,
+      "actual": 10,
+      "status": "PASS",
+      "evidence": "reports/cashflow/probes.json"
+    },
+    {
+      "metric": "Actual new screenshots",
+      "target": 33,
+      "actual": 33,
+      "status": "PASS",
+      "evidence": "reports/cashflow/screenshots.json; screenshots/cashflow/"
+    },
+    {
+      "metric": "Horizontal overflow at 360/390/412",
+      "target": 0,
+      "actual": 0,
+      "status": "PASS",
+      "evidence": "CASHFLOW actual sample journey assertions"
+    },
+    {
+      "metric": "Page errors in three screenshot journeys",
+      "target": 0,
+      "actual": 0,
+      "status": "PASS",
+      "evidence": "reports/cashflow/browser-{width}.json"
+    },
+    {
+      "metric": "Build and typecheck exit code",
+      "target": 0,
+      "actual": 0,
+      "status": "PASS",
+      "evidence": "reports/cashflow/build.log; reports/cashflow/typecheck.log"
+    }
+  ],
+  "source": [
+    {
+      "path": "apps/backend/src/ledger.ts",
+      "sha256": "d5cd436b9e5bfd511c1580142839ffea4826ec26d863a16b36a1f57a849f93ce"
+    },
+    {
+      "path": "apps/backend/src/server.ts",
+      "sha256": "8331945ec3cbfba06bf3c321266cd4cae0de4edf25f9823fa5100e86d376dc3d"
+    },
+    {
+      "path": "apps/backend/src/cashflow-types.ts",
+      "sha256": "4c206e180f46b3fa933dc184e8301805e98c9cfd274713d3006a72e17b1973be"
+    },
+    {
+      "path": "apps/backend/src/cashflow-engine.ts",
+      "sha256": "190091628860bdd5781f644b3311761fd1eecac68e95a3db3a8465149c0f25d3"
+    },
+    {
+      "path": "apps/backend/src/cashflow-errors.ts",
+      "sha256": "23204df5db84073d7762e40d6bd153b80a8d0840b2e13a5d4f08501c2acd4d77"
+    },
+    {
+      "path": "apps/backend/src/cashflow-routes.ts",
+      "sha256": "a4650e69939df1719d764cacaf942c15744d59602c98990d91b9c9fc78455d73"
+    },
+    {
+      "path": "apps/backend/src/cashflow-store.ts",
+      "sha256": "17b2b11f4a2cfb41c182ae7a030c23b383e06636d9ce93b30ff7bcc491ca5b6e"
+    },
+    {
+      "path": "apps/mobile/app/index.tsx",
+      "sha256": "e0621b0e26e21a5f4527da9473ab21b6c36058e030fa905c8fba55f626d1cd95"
+    },
+    {
+      "path": "apps/mobile/src/web-home.tsx",
+      "sha256": "c0ea6f15a25a1428404e6101a52357375e681b7f47f22dee9aa62e427499ed14"
+    },
+    {
+      "path": "apps/mobile/src/assistant-entry.tsx",
+      "sha256": "73e35aeeb0c1278fb5e06dd9bcfc4ac7536028aee0445f6bf41a3957f87070ab"
+    },
+    {
+      "path": "apps/mobile/src/cashflow-api.ts",
+      "sha256": "9a989d8337640561abec61891dfdedc8247ff9fb3fae25d6b684927ab777ba01"
+    },
+    {
+      "path": "apps/mobile/src/cashflow-assistant.tsx",
+      "sha256": "9a7a6a2446e1cc340be721a0a7402e3a9452e0ecbba9077cb2559d858e181653"
+    },
+    {
+      "path": "tests/cashflow.test.mjs",
+      "sha256": "2e323740a7aa04c77e4821b0925a7a008d80d0811a78b332fb8ac7e20c7e9f4c"
+    },
+    {
+      "path": "tests/cashflow.spec.ts",
+      "sha256": "d6ace40281ec666a98fb8bfc0738040cf5110ddedab6ae55325fa856bc1b7757"
+    },
+    {
+      "path": "tests/serve-demo.mjs",
+      "sha256": "2024e2453ca590ca15bc2437afb7f6d7c5c94e00990fa3511210d9011d208c11"
+    }
+  ],
+  "fixesVerified": [
+    "CORS update/delete preflight",
+    "Concrete consequence and all three decisions above bottom navigation",
+    "Switch exposes aria-checked and 48px target",
+    "Unknown chat date stays unknown",
+    "Monthly anchor and recurrence horizon"
+  ],
+  "limits": [
+    "No live model inference or trained personalization",
+    "No MoMo data access or merchant integration",
+    "Reminders delivered locally only; background server required",
+    "No production authentication or external recipient verification"
+  ],
+  "preview": "http://127.0.0.1:48338/#cashflow",
+  "gallery": "http://127.0.0.1:48338/cashflow-review/"
+}

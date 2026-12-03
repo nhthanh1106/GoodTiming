@@ -1,0 +1,122 @@
+
+[WebServer] (node:17692) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 15 tests using 1 worker
+
+(node:20728) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/15] tests\cashflow-upgrade.spec.ts:22:3 › UPGRADE actual screenshot OCR, call, pocket and presentation at 360
+[2/15] tests\cashflow-upgrade.spec.ts:22:3 › UPGRADE actual screenshot OCR, call, pocket and presentation at 390
+[3/15] tests\cashflow-upgrade.spec.ts:22:3 › UPGRADE actual screenshot OCR, call, pocket and presentation at 412
+[4/15] tests\cashflow-upgrade.spec.ts:98:1 › UPGRADE planned broken purchase gets financial nudge and decisions update real model
+[5/15] tests\cashflow-upgrade.spec.ts:110:1 › UPGRADE merchant hands payment to wallet and returns actual cancelled status
+[6/15] tests\cashflow-upgrade.spec.ts:119:1 › UPGRADE refund credits once, returned-fault is not impulse training
+[7/15] tests\cashflow-upgrade.spec.ts:130:1 › UPGRADE reloaded held merchant checkout automatically asks again at actual due time
+[8/15] tests\cashflow.spec.ts:35:3 › CASHFLOW actual sample journey and screenshots at 360
+  1) tests\cashflow.spec.ts:35:3 › CASHFLOW actual sample journey and screenshots at 360 ───────────
+
+    Error: route.fulfill: Fetch response has been disposed
+
+       at helpers\cashflow-forwarding.ts:10
+
+       8 |     const original = new URL(route.request().url());
+       9 |     const response = await route.fetch({ url: target + original.pathname + original.search });
+    > 10 |     await route.fulfill({ response });
+         |                 ^
+      11 |   });
+      12 | }
+      13 |
+        at C:\Users\ADMIN\Documents\PRJ\Momo\output\releases\GoodTiming-main\tests\helpers\cashflow-forwarding.ts:10:17
+
+    Error Context: test-results\cashflow-v2\cashflow-CASHFLOW-actual-s-6926a-rney-and-screenshots-at-360\error-context.md
+
+
+(node:21080) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[9/15] tests\cashflow.spec.ts:35:3 › CASHFLOW actual sample journey and screenshots at 390
+  2) tests\cashflow.spec.ts:35:3 › CASHFLOW actual sample journey and screenshots at 390 ───────────
+
+    Error: route.fulfill: Fetch response has been disposed
+
+       at helpers\cashflow-forwarding.ts:10
+
+       8 |     const original = new URL(route.request().url());
+       9 |     const response = await route.fetch({ url: target + original.pathname + original.search });
+    > 10 |     await route.fulfill({ response });
+         |                 ^
+      11 |   });
+      12 | }
+      13 |
+        at C:\Users\ADMIN\Documents\PRJ\Momo\output\releases\GoodTiming-main\tests\helpers\cashflow-forwarding.ts:10:17
+
+    Error Context: test-results\cashflow-v2\cashflow-CASHFLOW-actual-s-f21b2-rney-and-screenshots-at-390\error-context.md
+
+
+(node:7412) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[10/15] tests\cashflow.spec.ts:35:3 › CASHFLOW actual sample journey and screenshots at 412
+  3) tests\cashflow.spec.ts:35:3 › CASHFLOW actual sample journey and screenshots at 412 ───────────
+
+    Error: route.fulfill: Fetch response has been disposed
+
+       at helpers\cashflow-forwarding.ts:10
+
+       8 |     const original = new URL(route.request().url());
+       9 |     const response = await route.fetch({ url: target + original.pathname + original.search });
+    > 10 |     await route.fulfill({ response });
+         |                 ^
+      11 |   });
+      12 | }
+      13 |
+        at C:\Users\ADMIN\Documents\PRJ\Momo\output\releases\GoodTiming-main\tests\helpers\cashflow-forwarding.ts:10:17
+
+    Error Context: test-results\cashflow-v2\cashflow-CASHFLOW-actual-s-97935-rney-and-screenshots-at-412\error-context.md
+
+
+
+(node:6516) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[11/15] tests\cashflow.spec.ts:141:1 › CASHFLOW failed reads can retry and browser back returns to the wallet
+  4) tests\cashflow.spec.ts:141:1 › CASHFLOW failed reads can retry and browser back returns to the wallet 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('alert')
+    Expected substring: "Chưa kết nối được"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByRole('alert') with timeout 5000ms
+      - waiting for getByRole('alert')
+
+
+      145 |   await expect(page.getByLabel('Số dư 1.000.000 ₫')).toBeVisible();
+      146 |   await button(page, 'Trợ lý dòng tiền').click();
+    > 147 |   await expect(page.getByRole('alert')).toContainText('Chưa kết nối được');
+          |                                         ^
+      148 |   await page.unroute(api + '/assistant/A');
+      149 |   await button(page, 'Tải lại dữ liệu').click();
+      150 |   await expect(page.getByTestId('cashflow-budget')).toContainText('10.000');
+        at C:\Users\ADMIN\Documents\PRJ\Momo\output\releases\GoodTiming-main\tests\cashflow.spec.ts:147:41
+
+    Error Context: test-results\cashflow-v2\cashflow-CASHFLOW-failed-r-fb9dc--back-returns-to-the-wallet\error-context.md
+
+
+
+(node:4808) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[12/15] tests\cashflow.spec.ts:156:1 › CASHFLOW cancel does not spend and stale preview requires refresh
+[13/15] tests\cashflow.spec.ts:176:1 › CASHFLOW forms update the plan, support CRUD and confirm edited chat proposals
+[14/15] tests\cashflow.spec.ts:243:1 › CASHFLOW planned and unknown context preserve the dual-condition gate on web
+[15/15] tests\cashflow.spec.ts:260:1 › CASHFLOW reminder setup and settlement work through UI without duplicate local delivery
+  4 failed
+    tests\cashflow.spec.ts:35:3 › CASHFLOW actual sample journey and screenshots at 360 ────────────
+    tests\cashflow.spec.ts:35:3 › CASHFLOW actual sample journey and screenshots at 390 ────────────
+    tests\cashflow.spec.ts:35:3 › CASHFLOW actual sample journey and screenshots at 412 ────────────
+    tests\cashflow.spec.ts:141:1 › CASHFLOW failed reads can retry and browser back returns to the wallet 
+  11 passed (1.8m)

@@ -1,0 +1,46 @@
+{
+  "scope": "Chromium + isolated local API, supplemental to baseline",
+  "checks": [
+    {
+      "id": "EX-01 dashboard shortcut opens activity",
+      "result": "PASS"
+    },
+    {
+      "id": "EX-04 recipient scope and id in search",
+      "result": "PASS"
+    },
+    {
+      "id": "EX-02 back button retains steps",
+      "result": "PASS"
+    },
+    {
+      "id": "EX-05 invalid no POST, note max length and optional",
+      "result": "PASS"
+    },
+    {
+      "id": "EX-06 confirmation values and edit",
+      "result": "PASS"
+    },
+    {
+      "id": "EX-08 history GET error then retry",
+      "result": "PASS"
+    },
+    {
+      "id": "EX-09 counterpart, code, amount and direction filters",
+      "result": "PASS"
+    },
+    {
+      "id": "EX-10 detail shows exact transfer amount",
+      "result": "PASS"
+    },
+    {
+      "id": "EX-11 profile id and balance change with active account",
+      "result": "PASS"
+    },
+    {
+      "id": "EX-12 cancel preserves transaction, confirm restores seed and clears history",
+      "result": "PASS"
+    }
+  ],
+  "result": "PASS"
+}

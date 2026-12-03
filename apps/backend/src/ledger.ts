@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
+import { createCashflowStore } from './cashflow-store.js';
 
 const schema = readFileSync(new URL('../../../specs/database-schema.sql', import.meta.url), 'utf8');
 const demoAccounts = [
@@ -38,8 +39,9 @@ export function openLedger(path: string) {
 
   const accounts = () => db.prepare('SELECT id, name, balance FROM accounts ORDER BY id').all() as Account[];
   const getAccount = (id: string) => db.prepare('SELECT id, name, balance FROM accounts WHERE id = ?').get(id) as Account | undefined;
+  const assistant = createCashflowStore(db, atomic);
   const seed = (replace: boolean) => atomic(() => {
-    if (replace) db.exec('DELETE FROM transfers; DELETE FROM accounts;');
+    if (replace) { assistant.clear(); db.exec('DELETE FROM transfers; DELETE FROM accounts;'); }
     const insert = db.prepare('INSERT OR IGNORE INTO accounts(id, name, balance) VALUES (?, ?, ?)');
     for (const account of demoAccounts) insert.run(account.id, account.name, account.balance);
     return accounts();
@@ -49,6 +51,7 @@ export function openLedger(path: string) {
   return {
     close: () => db.close(),
     accounts,
+    assistant,
     reset: () => seed(true),
     history(account: string) {
       if (!getAccount(account)) throw new LedgerError(404, 'ACCOUNT_NOT_FOUND', 'Tài khoản demo không tồn tại.');
@@ -74,12 +77,14 @@ export function openLedger(path: string) {
         }
         const senderAccount = getAccount(sender);
         if (!senderAccount) throw new LedgerError(404, 'ACCOUNT_NOT_FOUND', 'Tài khoản demo không tồn tại.');
-        if (sender === recipient || !getAccount(recipient)) {
+        const recipientAccount = getAccount(recipient);
+        if (sender === recipient || !recipientAccount) {
           throw new LedgerError(400, 'INVALID_RECIPIENT', 'Người nhận demo không hợp lệ.');
         }
-        if (senderAccount.balance < amount) {
-          throw new LedgerError(409, 'INSUFFICIENT_BALANCE', 'Số dư demo không đủ.');
+        if (assistant.availableBalance(sender) < amount) {
+          throw new LedgerError(409, 'INSUFFICIENT_BALANCE', 'Số dư khả dụng không đủ; tiền cố định đang được giữ riêng.');
         }
+        if (!Number.isSafeInteger(recipientAccount.balance + amount)) throw new LedgerError(400, 'MONEY_RANGE', 'Số dư người nhận vượt giới hạn VND an toàn.');
         const id = randomUUID();
         const createdAt = new Date().toISOString();
         const change = db.prepare('UPDATE accounts SET balance = balance + ? WHERE id = ?');

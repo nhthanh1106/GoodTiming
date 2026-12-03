@@ -1,0 +1,233 @@
+[
+  {
+    "width": 360,
+    "slug": "00-home-entry",
+    "title": "Điểm vào từ Trang chủ",
+    "path": "screenshots/cashflow/360/00-home-entry.png",
+    "sha256": "cbfab005c7470dd57c1fbaf2551c44befa3dfdfa8c99cb27e9fef8486ac51ce4"
+  },
+  {
+    "width": 360,
+    "slug": "01-cashflow-calendar",
+    "title": "Ngân sách và lịch dòng tiền",
+    "path": "screenshots/cashflow/360/01-cashflow-calendar.png",
+    "sha256": "39502b0de7c0f359e217b3653d2ada12968cd12f67fac661d75532bfa7fac814"
+  },
+  {
+    "width": 360,
+    "slug": "02-plan-settings",
+    "title": "Kỳ lương và dự phòng",
+    "path": "screenshots/cashflow/360/02-plan-settings.png",
+    "sha256": "6ef55fbf4569eba7889930d089b59788dc69ec184b0248eb429fbe99bfb18788"
+  },
+  {
+    "width": 360,
+    "slug": "03-event-details",
+    "title": "Sửa khoản thu chi",
+    "path": "screenshots/cashflow/360/03-event-details.png",
+    "sha256": "b01b3e5ddf1eb66841fa45438858d7fd99a898015da8ea2b66b4ba8613a532ae"
+  },
+  {
+    "width": 360,
+    "slug": "04-chat-proposals",
+    "title": "Nhận diện khoản nợ",
+    "path": "screenshots/cashflow/360/04-chat-proposals.png",
+    "sha256": "969a4f3d30783c1eda9896357c8e14d6e6a1d5c6dcfe260adcfc546a1bd44822"
+  },
+  {
+    "width": 360,
+    "slug": "05-proposal-review",
+    "title": "Duyệt và sửa đề xuất",
+    "path": "screenshots/cashflow/360/05-proposal-review.png",
+    "sha256": "e79bcd290741c161eff51e38edbcdf78b88b221244b18378ab97968cddd7f133"
+  },
+  {
+    "width": 360,
+    "slug": "06-purchase-checkout",
+    "title": "Khoản mua và ngữ cảnh",
+    "path": "screenshots/cashflow/360/06-purchase-checkout.png",
+    "sha256": "faecb36762e0acd4587f7a3502c4736d35bfc2303e1e43502ae81b17013690c3"
+  },
+  {
+    "width": 360,
+    "slug": "07-handbrake-warning",
+    "title": "Hậu quả và ba lựa chọn",
+    "path": "screenshots/cashflow/360/07-handbrake-warning.png",
+    "sha256": "b966ca8ae183bdfea51d12b4212a6f3a4e98125773101f3193bcb7c9da4a0bf2"
+  },
+  {
+    "width": 360,
+    "slug": "08-held-purchase",
+    "title": "Để dành 48 giờ",
+    "path": "screenshots/cashflow/360/08-held-purchase.png",
+    "sha256": "601c20356eba7217628ed8df26933aa9769cfcf8a9354e6c683448fe4340e2ef"
+  },
+  {
+    "width": 360,
+    "slug": "09-reminder-permission",
+    "title": "Quyền nhắc nợ local",
+    "path": "screenshots/cashflow/360/09-reminder-permission.png",
+    "sha256": "6c4425d3867cbf3e75916c014513ab98968b41806723c5e68ee33d15d9862025"
+  },
+  {
+    "width": 360,
+    "slug": "10-purchase-feedback",
+    "title": "Khoản đã mua và phản hồi",
+    "path": "screenshots/cashflow/360/10-purchase-feedback.png",
+    "sha256": "7f14bfa6eb1dc6960b1838f8c3f2f59dd248eee4b1db9d48f6274e017a9dcc70"
+  },
+  {
+    "width": 390,
+    "slug": "00-home-entry",
+    "title": "Điểm vào từ Trang chủ",
+    "path": "screenshots/cashflow/390/00-home-entry.png",
+    "sha256": "b03c4c06dfdf36636cce2503abfff662e2d42a00ea2932361f2a8a5357bbca86"
+  },
+  {
+    "width": 390,
+    "slug": "01-cashflow-calendar",
+    "title": "Ngân sách và lịch dòng tiền",
+    "path": "screenshots/cashflow/390/01-cashflow-calendar.png",
+    "sha256": "b79e8ae7f45b36ab3e289f2ef2fe1667603fa35911a92b6bfef59b9b25f3a228"
+  },
+  {
+    "width": 390,
+    "slug": "02-plan-settings",
+    "title": "Kỳ lương và dự phòng",
+    "path": "screenshots/cashflow/390/02-plan-settings.png",
+    "sha256": "6c791621129a8755eb5272c085604b6018b4908011c86177ac3e8ba65a6011f7"
+  },
+  {
+    "width": 390,
+    "slug": "03-event-details",
+    "title": "Sửa khoản thu chi",
+    "path": "screenshots/cashflow/390/03-event-details.png",
+    "sha256": "0df163e1c1d940aad284acb97f9ad8e0259fdff37278f9ba57e0051dde71064c"
+  },
+  {
+    "width": 390,
+    "slug": "04-chat-proposals",
+    "title": "Nhận diện khoản nợ",
+    "path": "screenshots/cashflow/390/04-chat-proposals.png",
+    "sha256": "74d3babddd72a1d9c6ed0bfc1f30774410d4396bbd5a7351ed45e846d4fda7f1"
+  },
+  {
+    "width": 390,
+    "slug": "05-proposal-review",
+    "title": "Duyệt và sửa đề xuất",
+    "path": "screenshots/cashflow/390/05-proposal-review.png",
+    "sha256": "c71bfb09ea8d7faca2a72a5693c6a0e9a5a6b9a191df65852fd14b1197915f06"
+  },
+  {
+    "width": 390,
+    "slug": "06-purchase-checkout",
+    "title": "Khoản mua và ngữ cảnh",
+    "path": "screenshots/cashflow/390/06-purchase-checkout.png",
+    "sha256": "b59270e3c375d4fd1db69d2e7f8e71f483a08153596a0a73b7ddb84a0b98070d"
+  },
+  {
+    "width": 390,
+    "slug": "07-handbrake-warning",
+    "title": "Hậu quả và ba lựa chọn",
+    "path": "screenshots/cashflow/390/07-handbrake-warning.png",
+    "sha256": "f6539b8daec0768e15476001f3e68c0eba482dc2342e4743ea417ff7f0aecdd6"
+  },
+  {
+    "width": 390,
+    "slug": "08-held-purchase",
+    "title": "Để dành 48 giờ",
+    "path": "screenshots/cashflow/390/08-held-purchase.png",
+    "sha256": "58bed4ac5327e1a0f127a78af29f2cbc64b7d1b250e9d61142c6cde7cab71ec2"
+  },
+  {
+    "width": 390,
+    "slug": "09-reminder-permission",
+    "title": "Quyền nhắc nợ local",
+    "path": "screenshots/cashflow/390/09-reminder-permission.png",
+    "sha256": "0eb568d968795578784a88c6d2ee815d6832baf89bb6177d2c85e3586ae66a8e"
+  },
+  {
+    "width": 390,
+    "slug": "10-purchase-feedback",
+    "title": "Khoản đã mua và phản hồi",
+    "path": "screenshots/cashflow/390/10-purchase-feedback.png",
+    "sha256": "e026143cf4b0e9713733c682599585cf308cdf9a91a30e4b04956bb122c9dffb"
+  },
+  {
+    "width": 412,
+    "slug": "00-home-entry",
+    "title": "Điểm vào từ Trang chủ",
+    "path": "screenshots/cashflow/412/00-home-entry.png",
+    "sha256": "67e1452f319630e323dbf820d8378e74f208ef34f2c171bd4a9735e8a7d4d8c1"
+  },
+  {
+    "width": 412,
+    "slug": "01-cashflow-calendar",
+    "title": "Ngân sách và lịch dòng tiền",
+    "path": "screenshots/cashflow/412/01-cashflow-calendar.png",
+    "sha256": "8bae12150db8c70f1966c0812dd71124324c95ee73d759536becea0f40d4240d"
+  },
+  {
+    "width": 412,
+    "slug": "02-plan-settings",
+    "title": "Kỳ lương và dự phòng",
+    "path": "screenshots/cashflow/412/02-plan-settings.png",
+    "sha256": "cd567f41ecd52c02cba1b2344c2b9d8d936aa2fb4c0518dffd200b1e1087e687"
+  },
+  {
+    "width": 412,
+    "slug": "03-event-details",
+    "title": "Sửa khoản thu chi",
+    "path": "screenshots/cashflow/412/03-event-details.png",
+    "sha256": "f3350a42c2dab575f57e39eeba983e1277146256d12641e1e2ae0b33e3615984"
+  },
+  {
+    "width": 412,
+    "slug": "04-chat-proposals",
+    "title": "Nhận diện khoản nợ",
+    "path": "screenshots/cashflow/412/04-chat-proposals.png",
+    "sha256": "a45f30df123a677437dd3df81cd6754fae0d5b968f6327eb1ce23b88da90b58a"
+  },
+  {
+    "width": 412,
+    "slug": "05-proposal-review",
+    "title": "Duyệt và sửa đề xuất",
+    "path": "screenshots/cashflow/412/05-proposal-review.png",
+    "sha256": "8cf54759a882eb0b9f5d1b970f99a06be15f1aa83f939a77eb0cd3ced02ff538"
+  },
+  {
+    "width": 412,
+    "slug": "06-purchase-checkout",
+    "title": "Khoản mua và ngữ cảnh",
+    "path": "screenshots/cashflow/412/06-purchase-checkout.png",
+    "sha256": "1d4c8cc3870fbbb379aa9e4672ee646f2bdd063ade1c1e83b9f6f65a44bdf0aa"
+  },
+  {
+    "width": 412,
+    "slug": "07-handbrake-warning",
+    "title": "Hậu quả và ba lựa chọn",
+    "path": "screenshots/cashflow/412/07-handbrake-warning.png",
+    "sha256": "f397d591a9df517ac6db437c8f69b882d3b3792a84b67a16de41826f06a4ccc9"
+  },
+  {
+    "width": 412,
+    "slug": "08-held-purchase",
+    "title": "Để dành 48 giờ",
+    "path": "screenshots/cashflow/412/08-held-purchase.png",
+    "sha256": "fc68db491f381797bd8b14e0c898dd4547f9b7766139b1280c55e954581a3cb0"
+  },
+  {
+    "width": 412,
+    "slug": "09-reminder-permission",
+    "title": "Quyền nhắc nợ local",
+    "path": "screenshots/cashflow/412/09-reminder-permission.png",
+    "sha256": "58ef0ddad3d460db4b6ec3b25eeac62a94ace089fc139b8101340371c658119b"
+  },
+  {
+    "width": 412,
+    "slug": "10-purchase-feedback",
+    "title": "Khoản đã mua và phản hồi",
+    "path": "screenshots/cashflow/412/10-purchase-feedback.png",
+    "sha256": "b0121f7ce18fc6eb0da13fea814cff6b977a349d6a161e5b700c10f6fbfb363b"
+  }
+]

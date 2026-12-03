@@ -1,0 +1,154 @@
+[WebServer] (node:3320) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 32 tests using 1 worker
+
+(node:18752) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   1 tests\cashflow-upgrade.spec.ts:21:3 › UPGRADE actual screenshot OCR, call, pocket and presentation at 360 (5.4s)
+(node:3484) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   2 tests\cashflow-upgrade.spec.ts:21:3 › UPGRADE actual screenshot OCR, call, pocket and presentation at 390 (3.3s)
+(node:19644) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   3 tests\cashflow-upgrade.spec.ts:21:3 › UPGRADE actual screenshot OCR, call, pocket and presentation at 412 (2.9s)
+(node:20800) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  4 tests\cashflow-upgrade.spec.ts:75:1 › UPGRADE planned broken purchase gets financial nudge and decisions update real model (1.3s)
+  x   5 tests\cashflow-upgrade.spec.ts:87:1 › UPGRADE merchant hands payment to wallet and returns actual cancelled status (30.1s)
+(node:8508) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  6 tests\cashflow-upgrade.spec.ts:96:1 › UPGRADE refund credits once, returned-fault is not impulse training (1.8s)
+  ok  7 tests\cashflow.spec.ts:33:3 › CASHFLOW actual sample journey and screenshots at 360 (9.0s)
+  ok  8 tests\cashflow.spec.ts:33:3 › CASHFLOW actual sample journey and screenshots at 390 (8.0s)
+  ok  9 tests\cashflow.spec.ts:33:3 › CASHFLOW actual sample journey and screenshots at 412 (8.9s)
+  ok 10 tests\cashflow.spec.ts:138:1 › CASHFLOW failed reads can retry and browser back returns to the wallet (1.5s)
+  ok 11 tests\cashflow.spec.ts:153:1 › CASHFLOW cancel does not spend and stale preview requires refresh (1.6s)
+  x  12 tests\cashflow.spec.ts:173:1 › CASHFLOW forms update the plan, support CRUD and confirm edited chat proposals (7.7s)
+(node:21272) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 13 tests\cashflow.spec.ts:240:1 › CASHFLOW planned and unknown context preserve the dual-condition gate on web (1.7s)
+  ok 14 tests\cashflow.spec.ts:257:1 › CASHFLOW reminder setup and settlement work through UI without duplicate local delivery (2.2s)
+  ok 15 tests\wallet-home-v3.spec.ts:8:3 › UI-CP03 layout, scroll and touch targets at 360 (2.0s)
+  ok 16 tests\wallet-home-v3.spec.ts:8:3 › UI-CP03 layout, scroll and touch targets at 390 (2.3s)
+  ok 17 tests\wallet-home-v3.spec.ts:8:3 › UI-CP03 layout, scroll and touch targets at 412 (2.0s)
+  ok 18 tests\wallet-home-v3.spec.ts:55:1 › UI-CP03 every Home shortcut reaches its demo destination (2.2s)
+  ok 19 tests\wallet-home-v3.spec.ts:82:1 › UI-CP03 local search, Back, and session notifications (2.1s)
+  ok 20 tests\wallet-reconstruction.spec.ts:9:3 › UI-V3 12-screen walkthrough and responsive audit at 360 (6.9s)
+  ok 21 tests\wallet-reconstruction.spec.ts:9:3 › UI-V3 12-screen walkthrough and responsive audit at 390 (6.8s)
+  ok 22 tests\wallet-reconstruction.spec.ts:9:3 › UI-V3 12-screen walkthrough and responsive audit at 412 (6.0s)
+  ok 23 tests\wallet-reconstruction.spec.ts:90:1 › UI-V3 detail and reset failures support safe retry (1.2s)
+  ok 24 tests\wallet-user-kit.spec.ts:7:3 › USER-KIT added panels and responsive layout at 360 (3.3s)
+  ok 25 tests\wallet-user-kit.spec.ts:7:3 › USER-KIT added panels and responsive layout at 390 (3.0s)
+  ok 26 tests\wallet-user-kit.spec.ts:7:3 › USER-KIT added panels and responsive layout at 412 (3.0s)
+  ok 27 tests\wallet-v2.spec.ts:9:1 › V2-P0 profile, recipient search, transfer, history query and filters (4.8s)
+  ok 28 tests\wallet-v2.spec.ts:88:3 › UI-VIEWPORT-360 all components fit and remain interactive (1.4s)
+  ok 29 tests\wallet-v2.spec.ts:88:3 › UI-VIEWPORT-390 all components fit and remain interactive (1.4s)
+  ok 30 tests\wallet-v2.spec.ts:88:3 › UI-VIEWPORT-412 all components fit and remain interactive (1.4s)
+  ok 31 tests\wallet.spec.ts:7:1 › UI-E2E demo transfer, both balances, history detail and reset (3.6s)
+  ok 32 tests\wallet.spec.ts:57:1 › UI-RETRY loading disables transfer and a failed initial read can be retried (869ms)
+
+
+  1) tests\cashflow-upgrade.spec.ts:21:3 › UPGRADE actual screenshot OCR, call, pocket and presentation at 360 
+
+    Error: expect(received).toBeTruthy()
+
+    Received: false
+
+      41 |       expect(proposals.some((row: any) => row.party === 'Minh' && row.amount === 200000 && row.direction === 'in')).toBeTruthy();
+      42 |       expect(proposals.some((row: any) => row.party === 'Lan' && row.amount === 150000 && row.direction === 'out')).toBeTruthy();
+    > 43 |       expect(proposals.every((row: any) => row.imageHash && row.ocrEngine === 'tesseract-local-v1')).toBeTruthy();
+         |                                                                                                      ^
+      44 |       await capture('03-ocr-reviewed-proposals', 'cashflow-proposals');
+      45 |       await button(page, /^Duyệt /).first().click(); await expect(page.getByTestId('cashflow-event-form')).toBeVisible();
+      46 |       await page.getByLabel('Tên khoản thu chi', { exact: true }).fill('Khoản nợ đã kiểm tra từ ảnh');
+        at C:\Users\ADMIN\Documents\PRJ\Momo\output\releases\GoodTiming-main\tests\cashflow-upgrade.spec.ts:43:102
+
+    Error Context: test-results\cashflow-v2\cashflow-upgrade-UPGRADE-a-93c08-ket-and-presentation-at-360\error-context.md
+
+  2) tests\cashflow-upgrade.spec.ts:21:3 › UPGRADE actual screenshot OCR, call, pocket and presentation at 390 
+
+    Error: expect(received).toBeTruthy()
+
+    Received: false
+
+      41 |       expect(proposals.some((row: any) => row.party === 'Minh' && row.amount === 200000 && row.direction === 'in')).toBeTruthy();
+      42 |       expect(proposals.some((row: any) => row.party === 'Lan' && row.amount === 150000 && row.direction === 'out')).toBeTruthy();
+    > 43 |       expect(proposals.every((row: any) => row.imageHash && row.ocrEngine === 'tesseract-local-v1')).toBeTruthy();
+         |                                                                                                      ^
+      44 |       await capture('03-ocr-reviewed-proposals', 'cashflow-proposals');
+      45 |       await button(page, /^Duyệt /).first().click(); await expect(page.getByTestId('cashflow-event-form')).toBeVisible();
+      46 |       await page.getByLabel('Tên khoản thu chi', { exact: true }).fill('Khoản nợ đã kiểm tra từ ảnh');
+        at C:\Users\ADMIN\Documents\PRJ\Momo\output\releases\GoodTiming-main\tests\cashflow-upgrade.spec.ts:43:102
+
+    Error Context: test-results\cashflow-v2\cashflow-upgrade-UPGRADE-a-7bc08-ket-and-presentation-at-390\error-context.md
+
+  3) tests\cashflow-upgrade.spec.ts:21:3 › UPGRADE actual screenshot OCR, call, pocket and presentation at 412 
+
+    Error: expect(received).toBeTruthy()
+
+    Received: false
+
+      41 |       expect(proposals.some((row: any) => row.party === 'Minh' && row.amount === 200000 && row.direction === 'in')).toBeTruthy();
+      42 |       expect(proposals.some((row: any) => row.party === 'Lan' && row.amount === 150000 && row.direction === 'out')).toBeTruthy();
+    > 43 |       expect(proposals.every((row: any) => row.imageHash && row.ocrEngine === 'tesseract-local-v1')).toBeTruthy();
+         |                                                                                                      ^
+      44 |       await capture('03-ocr-reviewed-proposals', 'cashflow-proposals');
+      45 |       await button(page, /^Duyệt /).first().click(); await expect(page.getByTestId('cashflow-event-form')).toBeVisible();
+      46 |       await page.getByLabel('Tên khoản thu chi', { exact: true }).fill('Khoản nợ đã kiểm tra từ ảnh');
+        at C:\Users\ADMIN\Documents\PRJ\Momo\output\releases\GoodTiming-main\tests\cashflow-upgrade.spec.ts:43:102
+
+    Error Context: test-results\cashflow-v2\cashflow-upgrade-UPGRADE-a-cb31b-ket-and-presentation-at-412\error-context.md
+
+  4) tests\cashflow-upgrade.spec.ts:87:1 › UPGRADE merchant hands payment to wallet and returns actual cancelled status 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Thanh toán bằng Ví Mầm', exact: true })
+
+
+      87 | test('UPGRADE merchant hands payment to wallet and returns actual cancelled status', async ({ page, request }) => {
+      88 |   await page.goto('/merchant-demo/?account=A');
+    > 89 |   await button(page, /^Thanh toán bằng Ví Mầm/).click(); await expect(page.getByTestId('merchant-checkout')).toBeVisible();
+         |                                                ^
+      90 |   await expect(page.getByTestId('purchase-checkout')).toBeVisible(); await button(page, 'Bỏ đơn').click();
+      91 |   await expect(page.getByTestId('merchant-checkout')).toContainText('Đã bỏ đơn');
+      92 |   const data = await state(request); expect(data.merchantIntents[0].status).toBe('cancelled'); expect(data.balance).toBe(1000000);
+        at C:\Users\ADMIN\Documents\PRJ\Momo\output\releases\GoodTiming-main\tests\cashflow-upgrade.spec.ts:89:48
+
+    Error Context: test-results\cashflow-v2\cashflow-upgrade-UPGRADE-m-85bb5-rns-actual-cancelled-status\error-context.md
+
+  5) tests\cashflow.spec.ts:173:1 › CASHFLOW forms update the plan, support CRUD and confirm edited chat proposals 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('Đã lưu khoản thu chi. Dự báo đã được cập nhật.', { exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('Đã lưu khoản thu chi. Dự báo đã được cập nhật.', { exact: true }) with timeout 5000ms
+      - waiting for getByText('Đã lưu khoản thu chi. Dự báo đã được cập nhật.', { exact: true })
+
+
+      214 |   await page.getByLabel('Ngày đến hạn (YYYY-MM-DD)', { exact: true }).fill(addDays(originalPlan.today, 1));
+      215 |   await button(page, 'Xác nhận thêm vào lịch').click();
+    > 216 |   await expect(page.getByText('Đã lưu khoản thu chi. Dự báo đã được cập nhật.', { exact: true })).toBeVisible();
+          |                                                                                                   ^
+      217 |   const afterChat = await state(request);
+      218 |   const debt = afterChat.events.find((row: any) => row.title === 'Thu nợ Minh đã duyệt');
+      219 |   expect(debt.amount).toBe(250000);
+        at C:\Users\ADMIN\Documents\PRJ\Momo\output\releases\GoodTiming-main\tests\cashflow.spec.ts:216:99
+
+    Error Context: test-results\cashflow-v2\cashflow-CASHFLOW-forms-up-07ade-nfirm-edited-chat-proposals\error-context.md
+
+  5 failed
+    tests\cashflow-upgrade.spec.ts:21:3 › UPGRADE actual screenshot OCR, call, pocket and presentation at 360 
+    tests\cashflow-upgrade.spec.ts:21:3 › UPGRADE actual screenshot OCR, call, pocket and presentation at 390 
+    tests\cashflow-upgrade.spec.ts:21:3 › UPGRADE actual screenshot OCR, call, pocket and presentation at 412 
+    tests\cashflow-upgrade.spec.ts:87:1 › UPGRADE merchant hands payment to wallet and returns actual cancelled status 
+    tests\cashflow.spec.ts:173:1 › CASHFLOW forms update the plan, support CRUD and confirm edited chat proposals 
+  27 passed (2.5m)

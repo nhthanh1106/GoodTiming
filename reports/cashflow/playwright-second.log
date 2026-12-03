@@ -1,0 +1,67 @@
+[WebServer] (node:4796) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 26 tests using 1 worker
+
+(node:3408) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 tests\cashflow.spec.ts:33:3 › CASHFLOW actual sample journey and screenshots at 360 (9.6s)
+  ok  2 tests\cashflow.spec.ts:33:3 › CASHFLOW actual sample journey and screenshots at 390 (10.2s)
+  ok  3 tests\cashflow.spec.ts:33:3 › CASHFLOW actual sample journey and screenshots at 412 (10.1s)
+  ok  4 tests\cashflow.spec.ts:138:1 › CASHFLOW failed reads can retry and browser back returns to the wallet (1.9s)
+  ok  5 tests\cashflow.spec.ts:153:1 › CASHFLOW cancel does not spend and stale preview requires refresh (2.1s)
+  ok  6 tests\cashflow.spec.ts:173:1 › CASHFLOW forms update the plan, support CRUD and confirm edited chat proposals (4.0s)
+  ok  7 tests\cashflow.spec.ts:240:1 › CASHFLOW planned and unknown context preserve the dual-condition gate on web (2.1s)
+  x   8 tests\cashflow.spec.ts:257:1 › CASHFLOW reminder setup and settlement work through UI without duplicate local delivery (6.9s)
+(node:7740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  9 tests\wallet-home-v3.spec.ts:8:3 › UI-CP03 layout, scroll and touch targets at 360 (1.7s)
+  ok 10 tests\wallet-home-v3.spec.ts:8:3 › UI-CP03 layout, scroll and touch targets at 390 (2.5s)
+  ok 11 tests\wallet-home-v3.spec.ts:8:3 › UI-CP03 layout, scroll and touch targets at 412 (2.2s)
+  ok 12 tests\wallet-home-v3.spec.ts:55:1 › UI-CP03 every Home shortcut reaches its demo destination (3.1s)
+  ok 13 tests\wallet-home-v3.spec.ts:82:1 › UI-CP03 local search, Back, and session notifications (2.6s)
+  ok 14 tests\wallet-reconstruction.spec.ts:9:3 › UI-V3 12-screen walkthrough and responsive audit at 360 (8.4s)
+  ok 15 tests\wallet-reconstruction.spec.ts:9:3 › UI-V3 12-screen walkthrough and responsive audit at 390 (8.5s)
+  ok 16 tests\wallet-reconstruction.spec.ts:9:3 › UI-V3 12-screen walkthrough and responsive audit at 412 (8.2s)
+  ok 17 tests\wallet-reconstruction.spec.ts:90:1 › UI-V3 detail and reset failures support safe retry (1.5s)
+  ok 18 tests\wallet-user-kit.spec.ts:7:3 › USER-KIT added panels and responsive layout at 360 (3.9s)
+  ok 19 tests\wallet-user-kit.spec.ts:7:3 › USER-KIT added panels and responsive layout at 390 (3.6s)
+  ok 20 tests\wallet-user-kit.spec.ts:7:3 › USER-KIT added panels and responsive layout at 412 (4.3s)
+  ok 21 tests\wallet-v2.spec.ts:9:1 › V2-P0 profile, recipient search, transfer, history query and filters (5.9s)
+  ok 22 tests\wallet-v2.spec.ts:88:3 › UI-VIEWPORT-360 all components fit and remain interactive (1.4s)
+  ok 23 tests\wallet-v2.spec.ts:88:3 › UI-VIEWPORT-390 all components fit and remain interactive (1.4s)
+  ok 24 tests\wallet-v2.spec.ts:88:3 › UI-VIEWPORT-412 all components fit and remain interactive (1.5s)
+  ok 25 tests\wallet.spec.ts:7:1 › UI-E2E demo transfer, both balances, history detail and reset (3.7s)
+  ok 26 tests\wallet.spec.ts:57:1 › UI-RETRY loading disables transfer and a failed initial read can be retried (969ms)
+
+
+  1) tests\cashflow.spec.ts:257:1 › CASHFLOW reminder setup and settlement work through UI without duplicate local delivery 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  getByRole('switch', { name: 'Cho phép nhắc khoản này', exact: true })
+    Expected: "true"
+    Received: ""
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" getByRole('switch', { name: 'Cho phép nhắc khoản này', exact: true }) with timeout 5000ms
+      - waiting for getByRole('switch', { name: 'Cho phép nhắc khoản này', exact: true })
+        14 × locator resolved to <div tabindex="0" role="switch" aria-label="Cho phép nhắc khoản này" class="css-g5y9jx r-1loqt21 r-1otgn73 r-1awozwy r-1777fci r-1pl7oy7 r-rwqe4o">…</div>
+           - unexpected value "null"
+
+
+      267 |   await page.getByLabel('Người liên quan', { exact: true }).fill('Chi');
+      268 |   await page.getByRole('switch', { name: 'Cho phép nhắc khoản này', exact: true }).click();
+    > 269 |   await expect(page.getByRole('switch', { name: 'Cho phép nhắc khoản này', exact: true })).toHaveAttribute('aria-checked', 'true');
+          |                                                                                            ^
+      270 |   await button(page, 'Lưu khoản thu chi').click();
+      271 |   await expect(page.getByTestId('cashflow-calendar')).toContainText('Chi trả phần ăn trưa');
+      272 |   await button(page, 'Nhắc nợ').click();
+        at C:\Users\ADMIN\Documents\PRJ\Momo\output\releases\GoodTiming-main\tests\cashflow.spec.ts:269:92
+
+    Error Context: test-results\cashflow\cashflow-CASHFLOW-reminder-23036-ut-duplicate-local-delivery\error-context.md
+
+  1 failed
+    tests\cashflow.spec.ts:257:1 › CASHFLOW reminder setup and settlement work through UI without duplicate local delivery 
+  25 passed (2.0m)

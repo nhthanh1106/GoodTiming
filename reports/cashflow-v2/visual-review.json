@@ -1,0 +1,27 @@
+{
+  "reviewMethod": "Assistant inspection of actual Chromium screenshots; separate from functional test assertions and user acceptance",
+  "viewports": [360, 390, 412],
+  "inventory": "reports/cashflow-v2/screenshot-inventory.json",
+  "contactSheets": ["contact-360.jpg", "contact-390.jpg", "contact-412.jpg"],
+  "screenshotsReviewedInContactSheets": 45,
+  "fullSizeInspection": [
+    "360/02-screenshot-upload.png", "360/05-incoming-salary-call.png",
+    "360/06-salary-call-answered.png", "360/07-protected-pocket.png",
+    "360/08-decision-matrix.png", "360/11-red-brake.png",
+    "360/12-ten-minute-hold.png", "360/13-followup-due.png",
+    "390/14-merchant-wallet-payment.png", "412/08-decision-matrix.png"
+  ],
+  "defectsFixed": [
+    "Quiet danger button previously had red text on a red background; saved Bỏ đơn now has visible red text on a clear background.",
+    "Saved purchases now show newest first and format timestamp dates in Asia/Ho_Chi_Minh instead of slicing a UTC date.",
+    "Unrelated held-purchase followup no longer displaces merchant checkout; a matching held checkout retains its countdown and automatic due refresh.",
+    "Matrix capture scroll position now includes all nine cells above the bottom navigation."
+  ],
+  "observations": [
+    "Incoming call and answered-call controls remain readable at 360px.",
+    "Protected and available balances have distinct labels and preserve the total balance explanation.",
+    "Red checkout consequence and all three decision actions fit above bottom navigation in inspected fresh checkout frames.",
+    "OCR provenance, human review, local-data limitations and synthetic source labels remain visible in the appropriate views."
+  ],
+  "limitations": ["Chromium browser verification, not Android native verification.", "No visual similarity score assigned.", "No user acceptance or real-user model effectiveness claimed."]
+}

@@ -1,0 +1,22 @@
+{
+  "width": 360,
+  "shots": [
+    "00-home-entry",
+    "01-cashflow-calendar",
+    "02-plan-settings",
+    "03-event-details",
+    "04-chat-proposals",
+    "05-proposal-review",
+    "06-purchase-checkout",
+    "07-handbrake-warning",
+    "08-held-purchase",
+    "09-reminder-permission",
+    "10-purchase-feedback"
+  ],
+  "pageErrors": [],
+  "expectedAfterPurchaseBalance": 550000,
+  "actualAfterPurchaseBalance": 550000,
+  "expectedShortage": 350000,
+  "actualShortage": 350000,
+  "mode": "sample-rules"
+}

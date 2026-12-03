@@ -1,0 +1,21 @@
+{
+  "web": {
+    "url": "http://127.0.0.1:48338/",
+    "status": 200
+  },
+  "api": {
+    "url": "http://127.0.0.1:43933/health",
+    "status": 200
+  },
+  "assistant": {
+    "url": "http://127.0.0.1:43933/assistant/A",
+    "status": 200,
+    "balance": 1000000,
+    "budget": 10000,
+    "mode": "sample-rules"
+  },
+  "gallery": {
+    "url": "http://127.0.0.1:48338/cashflow-review/",
+    "status": 200
+  }
+}

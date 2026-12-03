@@ -1,7 +1,75 @@
 {
-  "updatedOn": "2026-12-01",
-  "currentCheckpoint": "RELEASE-MAIN",
+  "updatedOn": "2026-12-03",
+  "currentCheckpoint": "CASHFLOW-UPGRADE-V2",
+  "mainReview": {
+    "status": "PASSED",
+    "approval": "PENDING_USER_REVIEW",
+    "userRequestedPush": true,
+    "targetBranch": "main",
+    "verification": "reports/main-review/verification.json",
+    "review": "reports/main-review/REVIEW.md",
+    "nodePassed": 91,
+    "playwrightPassed": 35,
+    "supplementaryPassed": 10,
+    "buildExitCode": 0,
+    "typecheckExitCode": 0,
+    "specExitCode": 0,
+    "findingsFixed": ["MAIN-001", "MAIN-002"],
+    "baselineTestsUnchanged": true
+  },
   "application": {
+    "status": "PASSED",
+    "approval": "PENDING_USER_REVIEW",
+    "scope": "CASHFLOW-UPGRADE-V2",
+    "previewUrl": "http://127.0.0.1:48338/#cashflow",
+    "galleryUrl": "http://127.0.0.1:48338/cashflow-v2-review/",
+    "baseScreensPreserved": 15,
+    "newAssistantModes": 7,
+    "newScreenshots": 45,
+    "nodePassed": 91,
+    "nodeBaseline": 13,
+    "nodeNew": 78,
+    "playwrightPassed": 33,
+    "playwrightBaseline": 18,
+    "playwrightNew": 15,
+    "supplementaryPassed": 10,
+    "typecheckExitCode": 0,
+    "webBuildExitCode": 0,
+    "independentBrand": "Ví Mầm",
+    "syntheticData": true,
+    "analysisMode": "local-ocr-rules-online-logistic",
+    "persistentDatabase": ".data/cashflow.sqlite",
+    "verification": "reports/cashflow-v2/verification.json",
+    "previewBrowserVerification": "reports/cashflow-v2/preview-browser.json",
+    "backendChange": "Additive assistant modules and atomic journal; original transfer API retained.",
+    "limitations": [
+      "No live MoMo/TikTok/bank/chat connector or real transaction",
+      "Reminders and salary call operate locally inside the app",
+      "OCR + rule parser can misread; ownership/debt truth not verified",
+      "Online model trained from sparse self-report; prediction accuracy not validated",
+      "No production authentication; backend bound to loopback",
+      "600-second browser expiry accelerated using isolated test clock; boundary additionally verified with Node mock clock"
+    ],
+    "merchantUrl": "http://127.0.0.1:48338/merchant-demo/",
+    "playwrightVerification": {
+      "fullRun": 32,
+      "finalFocused": 15,
+      "uniqueCases": 33
+    }
+  },
+  "release": {
+    "status": "PASSED",
+    "repository": "nhthanh1106/GoodTiming",
+    "branch": "main",
+    "sourceCheckpoint": "UI-COPY-CLEANUP",
+    "publicationAuthorized": true,
+    "approvalScope": "User authorized packaging and publishing this version to main",
+    "visualSimilarityScore": null,
+    "verification": "reports/release/verification.json",
+    "package": "Vi-Mam-current-2026-12-01.zip",
+    "baseCommit": "d75dec81141c4cd11e11d562d8b1f80e4910f7bb"
+  },
+  "baselineApplication": {
     "status": "PASSED",
     "approval": "PENDING_USER_REVIEW",
     "scope": "VISIBLE_COPY_CLEANUP",
@@ -21,16 +89,209 @@
     "copyRequirementOverride": "Latest explicit user request supersedes earlier visible DEMO label requirement.",
     "testUpdate": "UI copy locators updated, 18 cases and 131 expect() source calls retained; presence assertions replaced by absence assertions."
   },
-  "release": {
+  "cashflowAssistant": {
     "status": "PASSED",
-    "repository": "nhthanh1106/GoodTiming",
-    "branch": "main",
-    "sourceCheckpoint": "UI-COPY-CLEANUP",
-    "publicationAuthorized": true,
-    "approvalScope": "User authorized packaging and publishing this version to main",
-    "visualSimilarityScore": null,
-    "verification": "reports/release/verification.json",
-    "package": "Vi-Mam-current-2026-12-01.zip",
-    "baseCommit": "d75dec81141c4cd11e11d562d8b1f80e4910f7bb"
+    "approval": "PENDING_USER_REVIEW",
+    "implementationAuthorized": true,
+    "publicationRequestedForThisFeature": false,
+    "plan": "specs/cashflow-assistant/UPGRADE_BRIEF.md",
+    "verification": "reports/cashflow-v2/verification.json",
+    "workingBranch": "codex/plan-cashflow-handbrake",
+    "implementationWorkspace": "C:\\Users\\ADMIN\\Documents\\PRJ\\Momo\\output\\releases\\GoodTiming-main",
+    "previewUrl": "http://127.0.0.1:48338/#cashflow",
+    "merchantUrl": "http://127.0.0.1:48338/merchant-demo/",
+    "galleryUrl": "http://127.0.0.1:48338/cashflow-v2-review/",
+    "nodePassed": 91,
+    "playwrightUniquePassed": 33,
+    "playwrightFullRunPassed": 32,
+    "playwrightFinalFocusedPassed": 15,
+    "supplementaryPassed": 10,
+    "screenshots": 45,
+    "localAI": "Tesseract local OCR + rule parser; per-account online logistic weights",
+    "trainedPersonalization": "ONLINE_UPDATES_IMPLEMENTED_NOT_ACCURACY_VALIDATED",
+    "liveMoMoOrTikTok": "NOT_CONNECTED",
+    "externalMessaging": "NOT_CONNECTED",
+    "protectedFunds": "Atomic allocations in original ledger; no double subtraction",
+    "holdSeconds": 600,
+    "policy": "9-cell matrix; impulse>=70 AND finances thin/broken =>red",
+    "userApprovalInferred": false,
+    "externalCommentsUntouched": true
+  },
+  "videoDelivery": {
+    "status": "PASSED",
+    "approval": "PENDING_USER_REVIEW",
+    "path": "C:\\Users\\ADMIN\\Documents\\PRJ\\Momo\\output\\releases\\GoodTiming-main\\videos\\cashflow-demo\\out\\upgrade\\Vi-Mam-Cashflow-V2.mp4",
+    "scenario": "C:\\Users\\ADMIN\\Documents\\PRJ\\Momo\\output\\releases\\GoodTiming-main\\videos\\cashflow-demo\\UPGRADE_SCENARIO.md",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "durationSeconds": 151.966667,
+    "bytes": 25038528,
+    "sha256": "5599d4854a1b2482762f4c2a52da9fdadffb626858a510af72687e1ee4208071",
+    "audioStreams": 0,
+    "fullVideoDecodePassed": true,
+    "layoutFramesChecked": 58,
+    "layoutFailures": 0,
+    "typecheckExitCode": 0,
+    "actualBrowserCaptureSeconds": 142.96,
+    "sourceIsolation": {
+      "web": "http://127.0.0.1:48344",
+      "api": "http://127.0.0.1:43937",
+      "tempDatabase": true,
+      "userPreviewUntouched": true
+    },
+    "timeCompression": {
+      "seconds": 600,
+      "endpoint": "/__recording/clock",
+      "visibleCaption": true,
+      "continuousTenMinuteObservation": false
+    },
+    "separateScenarioResetDisclosed": true,
+    "reviewScope": "All preview destination frames/contact sheet and representative encoded frames reviewed. Continuous full-video playback not claimed.",
+    "reviewedEncodedFrames": [
+      "01040.jpg",
+      "03243.jpg",
+      "03600.jpg"
+    ],
+    "fullPlaybackReviewed": false,
+    "renderMethod": "Sharp bounded-memory frame compositor + FFmpeg H264",
+    "renderManifest": "out/upgrade/render-manifest.json",
+    "scope": "Dữ liệu mẫu · OCR local · mô hình logistic cá nhân · chưa tích hợp MoMo/TikTok",
+    "sourceRecording": {
+      "path": "public/capture-v2/feature-walkthrough.webm",
+      "sha256": "f0f64659ba87772f67552dfb510518c08dde773db2bbe114eb9d66d26a85139d"
+    },
+    "sourceProps": "content/upgrade-render-props.json",
+    "sourceTimeline": "content/upgrade-capture-timeline.json",
+    "knownLimits": [
+      "Synthetic local data; no official financial or merchant integration",
+      "OCR + parser require human review; online model accuracy not validated",
+      "Ten-minute delay is visibly time-compressed using a test-server clock"
+    ],
+    "externallyPublished": false,
+    "externalCommentsUntouched": true
+  },
+  "previousCashflowAssistant": {
+    "status": "PASSED",
+    "approval": "PENDING_USER_REVIEW",
+    "implementationAuthorized": true,
+    "publicationRequestedForThisFeature": false,
+    "plan": "specs/cashflow-assistant/SHIP_PLAN.md",
+    "verification": "reports/cashflow/verification.json",
+    "liveAI": "NOT_CONNECTED",
+    "externalMessaging": "NOT_CONNECTED",
+    "trainedPersonalization": "NOT_IMPLEMENTED",
+    "workingBranch": "codex/plan-cashflow-handbrake"
+  },
+  "previousVideoDelivery": {
+    "status": "PASSED",
+    "approval": "PENDING_USER_REVIEW",
+    "path": "C:\\Users\\ADMIN\\Documents\\PRJ\\Momo\\output\\releases\\GoodTiming-main\\videos\\cashflow-demo\\out\\Vi-Mam-Lich-Dong-Tien-Phanh-Tay.mp4",
+    "scenario": "C:\\Users\\ADMIN\\Documents\\PRJ\\Momo\\output\\releases\\GoodTiming-main\\videos\\cashflow-demo\\SCENARIO.md",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "durationSeconds": 115.666667,
+    "bytes": 7666047,
+    "sha256": "8efb948dcef31e54689823460013c87ad1e6511407429ec037163b6a8b202510",
+    "audioStreams": 0,
+    "fullVideoDecodePassed": true,
+    "layoutFramesChecked": 46,
+    "layoutFailures": 0,
+    "typecheckExitCode": 0,
+    "actualBrowserCaptureSeconds": 106.64,
+    "sourceIsolation": "Temporary database; existing user preview untouched",
+    "reviewedEncodedFrames": [
+      "out/encoded-review/01055.jpg",
+      "out/encoded-review/02342.jpg",
+      "out/encoded-review/03233.jpg"
+    ],
+    "reviewScope": "Representative encoded frames and full decode; continuous full playback not claimed.",
+    "scope": "Synthetic data, rule-based extraction and scores, local reminders; no live financial integration.",
+    "drivePublication": {
+      "status": "UPLOADED_PUBLIC_ACCESS_PENDING",
+      "fileId": "1EnxNY8wPhhS9xDxrs7PfLR95oUDXjmYi",
+      "url": "https://drive.google.com/file/d/1EnxNY8wPhhS9xDxrs7PfLR95oUDXjmYi/view?usp=drivesdk",
+      "publicAccessVerified": false,
+      "evidence": "videos\\cashflow-demo\\out\\drive-publication.json"
+    }
+  },
+  "checkpoints": [
+    {
+      "id": "CASHFLOW-UPGRADE-V2",
+      "title": "Cashflow upgrade v2 and silent introduction video",
+      "status": "PASSED",
+      "approval": "PENDING_USER_REVIEW",
+      "result": "reports/cashflow-v2/verification.json",
+      "videoEvidence": "C:\\Users\\ADMIN\\Documents\\PRJ\\Momo\\output\\releases\\GoodTiming-main\\videos\\cashflow-demo\\out\\upgrade\\Vi-Mam-Cashflow-V2.mp4"
+    }
+  ],
+  "latestMediaDelivery": {
+    "createdAt": "2026-12-03T10:17:06+07:00",
+    "status": "READY_FOR_REVIEW",
+    "approval": "PENDING_USER_REVIEW",
+    "skill": {
+      "name": "make-product-launch-film",
+      "id": "6b10d30ea7e0819186f7c7ca6ae3a0a0",
+      "version": 2
+    },
+    "title": "Ví Mầm · Trước kỳ lương",
+    "mp4": "videos/cashflow-demo/launch-film/out/Vi-Mam-Truoc-Ky-Luong.mp4",
+    "mp4Sha256": "5ef510af387ae33779279c863d5f2233d205558381bb3409981224060d94a5c2",
+    "editBundle": "videos/cashflow-demo/launch-film/out/Vi-Mam-Bo-Dung.zip",
+    "editBundleSha256": "11dddd42198e2e4cb9497e328d6e8a32158cc095028fed2b4b83d7a532602353",
+    "timeline": "videos/cashflow-demo/launch-film/timeline.json",
+    "qa": "videos/cashflow-demo/launch-film/out/final-qa/verification.json",
+    "playbackUrl": "http://127.0.0.1:48345/out/",
+    "durationSeconds": 104.0,
+    "size": [
+      1920,
+      1080
+    ],
+    "fps": 30,
+    "audio": {
+      "integrated_lufs": -18.84,
+      "true_peak_dbtp": -3.7,
+      "loudness_range_lu": 3.2,
+      "silence_below_minus_50_db_for_at_least_1s": []
+    },
+    "source": "Real Chromium app recording with synthetic account, plus matching DPR2 stills.",
+    "brandChoice": "Existing independent Ví Mầm identity from the app.",
+    "music": "Original synthesized instrumental, 120 BPM, no voice-over.",
+    "claims": [
+      {
+        "claim": "Wallet has 1,000,000 VND and daily budget 10,000 VND.",
+        "evidence": "capture/take.json budget-shown and final-wallet"
+      },
+      {
+        "claim": "Rent 900,000 VND is due 2026-12-06.",
+        "evidence": "capture/stills/05-rent-detail.png"
+      },
+      {
+        "claim": "450,000 VND purchase would produce 350,000 VND rent shortfall.",
+        "evidence": "capture/take.json red-warning and capture/stills/07-warning.png"
+      },
+      {
+        "claim": "Holding does not debit; cancellation returns cancelled status without debit.",
+        "evidence": "capture/take.json held-before-expiry and final-wallet"
+      }
+    ],
+    "limitations": [
+      "The ten-minute wait is compressed using the isolated recording server clock, disclosed on screen.",
+      "Demonstrates local synthetic data and a local sample merchant.",
+      "Inspection covers full decode, every scene still, key interaction motion frames, and measured audio. Continuous human audiovisual playback is not claimed."
+    ],
+    "browserPlayback": {
+      "url": "http://127.0.0.1:48345/out/",
+      "ended": true,
+      "duration": 104,
+      "currentTime": 104,
+      "totalVideoFrames": 3120,
+      "droppedVideoFrames": 14,
+      "wallSeconds": 104.499,
+      "rangeRequestStatus": 206,
+      "pageErrors": []
+    },
+    "browserPlaybackEvidence": "videos/cashflow-demo/launch-film/out/playback-qa/result.json"
   }
 }

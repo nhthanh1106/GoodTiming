@@ -39,6 +39,8 @@ type HomeProps = {
   retry: () => void;
   select: (id: string) => void;
   openNotice: (transfer: Transfer) => void;
+  assistant: () => void;
+  assistantEntry?: ReactNode;
   panel: HomePanel | null;
   setPanel: (value: HomePanel | null) => void;
 };
@@ -94,7 +96,7 @@ export function dismissHomePanel() {
 }
 
 export function WebHome({ account, accounts, notices, busy, error, transfer, history,
-  profile, reset, retry, select, openNotice, panel, setPanel }: HomeProps) {
+  profile, reset, retry, select, openNotice, panel, setPanel, assistant, assistantEntry }: HomeProps) {
   const [query, setQuery] = useState('');
   const [serviceInfo, setServiceInfo] = useState<(typeof futureServices)[number]>();
   const unavailable = busy || !!error || !account;
@@ -104,6 +106,7 @@ export function WebHome({ account, accounts, notices, busy, error, transfer, his
     { label: 'Lịch sử giao dịch', run: history, disabled: unavailable },
     { label: 'Hồ sơ tài khoản', run: profile, disabled: unavailable },
     { label: 'Đặt lại dữ liệu', run: reset, disabled: unavailable },
+    { label: 'Trợ lý dòng tiền', run: assistant, disabled: unavailable },
   ];
   const term = fold(query);
   const results = actions.filter(action => fold(action.label).includes(term));
@@ -172,7 +175,7 @@ export function WebHome({ account, accounts, notices, busy, error, transfer, his
         <View style={s.discoveryGrid}>
           {actions.map((action, i) => <View style={s.discoveryCell} key={action.label}>
             <Control label={action.label} onPress={action.run} disabled={action.disabled}
-              icon={['↗', '◷', '◎', '↺'][i]} tile bare />
+              icon={['↗', '◷', '◎', '↺', '▥'][i]} tile bare />
           </View>)}
         </View>
       </Section>
@@ -249,6 +252,7 @@ export function WebHome({ account, accounts, notices, busy, error, transfer, his
       <Pressable accessibilityRole="button" accessibilityLabel="Tổng quan giao dịch" disabled={unavailable} onPress={history}
         style={s.balanceLink}><WebIcon name="chart" size={20} /><Text style={s.balanceLinkText}>Theo dõi khoản gửi trong ví</Text><Text style={s.link}>›</Text></Pressable>
     </View>
+    {assistantEntry}
     {busy && <LoadingState />}
     {!!error && <><ErrorState text={error} /><Control label="Thử lại" onPress={retry} disabled={busy} /></>}
     <Section title="Dịch vụ" id="home-service-grid">

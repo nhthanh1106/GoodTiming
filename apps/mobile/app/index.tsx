@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { randomUUID } from 'expo-crypto';
 import { AppState, BackHandler, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -15,12 +15,14 @@ import { ActivityScreen, AmountScreen, ConfirmScreen, ProfileScreen, RecipientSc
   ResetScreen, ScreenHeader } from '../src/web-screens';
 import { web as webTokens } from '../src/theme/web';
 import { WebPresentation } from '../src/web-presentation';
+import { CashflowAssistant } from '../src/cashflow-assistant';
+import { AssistantEntry } from '../src/assistant-entry';
 
-type Page = 'home' | 'recipient' | 'amount' | 'confirm' | 'result' | 'history' | 'detail' | 'profile' | 'reset';
+type Page = 'home' | 'recipient' | 'amount' | 'confirm' | 'result' | 'history' | 'detail' | 'profile' | 'reset' | 'assistant';
 const titles: Record<Page, string> = {
   home: 'Tổng quan', recipient: 'Chọn người nhận', amount: 'Nhập số tiền', confirm: 'Xác nhận chuyển tiền',
   result: 'Chuyển tiền thành công', history: 'Lịch sử giao dịch', detail: 'Chi tiết giao dịch',
-  profile: 'Hồ sơ tài khoản', reset: 'Đặt lại dữ liệu',
+  profile: 'Hồ sơ tài khoản', reset: 'Đặt lại dữ liệu', assistant: 'Trợ lý dòng tiền',
 };
 const filters: { id: Direction; label: string }[] = [
   { id: 'all', label: 'Tất cả' }, { id: 'sent', label: 'Đã gửi' }, { id: 'received', label: 'Đã nhận' },
@@ -28,9 +30,16 @@ const filters: { id: Direction; label: string }[] = [
 const errorText = (error: unknown) => error instanceof Error ? error.message : 'Ví Mầm gặp lỗi.';
 
 export default function Wallet() {
-  const [page, setPage] = useState<Page>('home');
+  const [merchantIntentId] = useState(() => typeof window === 'undefined' ? undefined : new URLSearchParams(window.location.search).get('merchant') || undefined);
+  const [page, setPage] = useState<Page>(() => typeof window !== 'undefined' && (window.location.hash === '#cashflow' || new URLSearchParams(window.location.search).has('merchant')) ? 'assistant' : 'home');
   const [accounts, setAccounts] = useState<Account[]>([]);
-  const [selected, setSelected] = useState('A');
+  const [selected, setSelected] = useState(() => {
+    if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('merchant')) {
+      return new URLSearchParams(window.location.search).get('account') === 'B' ? 'B' : 'A';
+    }
+    if (typeof window === 'undefined' || window.location.hash !== '#cashflow') return 'A';
+    try { return window.sessionStorage.getItem('viMamAssistantAccount') === 'B' ? 'B' : 'A'; } catch { return 'A'; }
+  });
   const [recipient, setRecipient] = useState('');
   const [recipientQuery, setRecipientQuery] = useState('');
   const [amount, setAmount] = useState('');
@@ -47,6 +56,7 @@ export default function Wallet() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const locked = useRef(false);
+  const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
 
   const account = accounts.find(row => row.id === selected);
   const web = Platform.OS === 'web';
@@ -68,6 +78,26 @@ export default function Wallet() {
   async function refreshAccounts() { setAccounts(await api.accounts()); }
   useEffect(() => { void run(refreshAccounts); }, []);
   useEffect(() => {
+    if (!web) return;
+    function restoreAssistant() {
+      if (window.location.hash === '#cashflow') {
+        const restored = window.history.state?.viMamAssistantAccount;
+        if (restored === 'A' || restored === 'B') setSelected(restored);
+        setPage('assistant');
+      } else {
+        setHomePanel(readHomePanel());
+        setPage(current => current === 'assistant' ? 'home' : current);
+      }
+    }
+    const scrollTop = () => scrollRef.current?.scrollTo({ y: 0, animated: false });
+    window.addEventListener('popstate', restoreAssistant);
+    window.addEventListener('vi-mam:assistant-view', scrollTop);
+    return () => {
+      window.removeEventListener('popstate', restoreAssistant);
+      window.removeEventListener('vi-mam:assistant-view', scrollTop);
+    };
+  }, [web]);
+  useEffect(() => {
     const subscription = AppState.addEventListener('change', state => {
       if (state === 'active' && page === 'home') void run(refreshAccounts);
     });
@@ -76,6 +106,12 @@ export default function Wallet() {
 
   function navigate(next: Page) {
     if (locked.current) return;
+    if (web && next === 'assistant' && page !== 'assistant') {
+      try { window.sessionStorage.setItem('viMamAssistantAccount', selected); } catch { /* Storage can be unavailable. */ }
+      window.history.pushState({ ...window.history.state, viMamAssistant: true, viMamAssistantAccount: selected }, '', '#cashflow');
+    } else if (web && page === 'assistant' && next !== 'assistant') {
+      window.history.replaceState({ ...window.history.state, viMamAssistant: false }, '', window.location.pathname + window.location.search);
+    }
     if (webHome && next !== 'home') {
       leaveHomePanel();
       setHomePanel(null);
@@ -122,6 +158,7 @@ export default function Wallet() {
       case 'confirm': navigate('amount'); break;
       case 'detail': openHistory(); break;
       case 'reset': navigate(resetOrigin); break;
+      case 'assistant': home(); break;
       default: home();
     }
     return true;
@@ -214,10 +251,10 @@ export default function Wallet() {
   return <SafeAreaView testID={web ? 'wallet-shell' : undefined} style={[s.safe, web && s.webHome]}>
     {web && <WebPresentation />}
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={[s.safe, web && s.webHome]}>
-      {webHome ? <HomeHeader panel={homePanel} /> : web ? <ScreenHeader title={titles[page]}
+      {web && page === 'assistant' ? null : webHome ? <HomeHeader panel={homePanel} /> : web ? <ScreenHeader title={titles[page]}
         back={page === 'confirm' || page === 'detail' || page === 'reset' ? back : undefined} />
         : <View style={s.headerWrap}><AppHeader /></View>}
-      <ScrollView key={webHome ? page + ':' + (homePanel ?? 'overview') : page} testID={webHome ? 'home-scroll' : web ? 'screen-scroll' : undefined}
+      <ScrollView ref={scrollRef} key={webHome ? page + ':' + (homePanel ?? 'overview') : page} testID={webHome ? 'home-scroll' : web ? 'screen-scroll' : undefined}
         keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag"
         contentContainerStyle={[s.scroll, web && s.homeScroll]}>
         <View style={[s.frame, web && s.homeFrame, web && docked && s.docked]}>
@@ -227,7 +264,12 @@ export default function Wallet() {
             busy={busy} error={error} transfer={beginTransfer} history={() => openHistory(true)}
             profile={() => navigate('profile')} reset={() => startReset('home')}
             retry={() => void run(refreshAccounts)} select={setSelected}
+            assistant={() => navigate('assistant')}
+            assistantEntry={<AssistantEntry accountId={selected} balance={account?.balance}
+              disabled={busy || !account || !!error} open={() => navigate('assistant')} />}
             openNotice={notice => { setRecord(notice); navigate('result'); }} />}
+          {web && page === 'assistant' && <CashflowAssistant key={selected} accountId={selected} merchantIntentId={merchantIntentId}
+            onClose={home} onBalanceChange={() => void run(refreshAccounts)} />}
           {web && page === 'recipient' && <RecipientScreen query={recipientQuery} update={setRecipientQuery}
             choices={visibleRecipients} pick={selectRecipient} back={back} />}
           {web && page === 'amount' && <AmountScreen recipient={name(recipient)} amount={amount} note={note}

@@ -1,0 +1,25 @@
+
+[WebServer] (node:12492) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 15 tests using 1 worker
+
+
+(node:21008) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/15] tests\cashflow-upgrade.spec.ts:22:3 › UPGRADE actual screenshot OCR, call, pocket and presentation at 360
+[2/15] tests\cashflow-upgrade.spec.ts:22:3 › UPGRADE actual screenshot OCR, call, pocket and presentation at 390
+[3/15] tests\cashflow-upgrade.spec.ts:22:3 › UPGRADE actual screenshot OCR, call, pocket and presentation at 412
+[4/15] tests\cashflow-upgrade.spec.ts:98:1 › UPGRADE planned broken purchase gets financial nudge and decisions update real model
+[5/15] tests\cashflow-upgrade.spec.ts:110:1 › UPGRADE merchant hands payment to wallet and returns actual cancelled status
+[6/15] tests\cashflow-upgrade.spec.ts:119:1 › UPGRADE refund credits once, returned-fault is not impulse training
+[7/15] tests\cashflow-upgrade.spec.ts:130:1 › UPGRADE reloaded held merchant checkout automatically asks again at actual due time
+[8/15] tests\cashflow.spec.ts:35:3 › CASHFLOW actual sample journey and screenshots at 360
+[9/15] tests\cashflow.spec.ts:35:3 › CASHFLOW actual sample journey and screenshots at 390
+[10/15] tests\cashflow.spec.ts:35:3 › CASHFLOW actual sample journey and screenshots at 412
+[11/15] tests\cashflow.spec.ts:141:1 › CASHFLOW failed reads can retry and browser back returns to the wallet
+[12/15] tests\cashflow.spec.ts:156:1 › CASHFLOW cancel does not spend and stale preview requires refresh
+[13/15] tests\cashflow.spec.ts:176:1 › CASHFLOW forms update the plan, support CRUD and confirm edited chat proposals
+[14/15] tests\cashflow.spec.ts:243:1 › CASHFLOW planned and unknown context preserve the dual-condition gate on web
+[15/15] tests\cashflow.spec.ts:260:1 › CASHFLOW reminder setup and settlement work through UI without duplicate local delivery
+  15 passed (1.7m)
