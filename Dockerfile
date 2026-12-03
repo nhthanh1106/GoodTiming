@@ -27,5 +27,7 @@ RUN npm install --omit=dev --no-audit --no-fund -w @momo-demo/backend
 COPY scripts/serve-prod.mjs scripts/serve-prod.mjs
 COPY --from=build /app/apps/backend/dist apps/backend/dist
 COPY --from=build /app/apps/mobile/dist apps/mobile/dist
+# ledger.js reads ../../../specs/database-schema.sql at startup -> /app/specs/...
+COPY --from=build /app/specs/database-schema.sql specs/database-schema.sql
 EXPOSE 8080
 CMD ["node", "scripts/serve-prod.mjs"]
