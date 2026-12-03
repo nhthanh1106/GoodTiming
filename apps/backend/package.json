@@ -1,1 +1,1 @@
-{"name":"@momo-demo/backend","private":true,"type":"module","scripts":{"dev":"node --env-file-if-exists=../../.env dist/index.js","typecheck":"tsc --noEmit","build":"tsc"},"dependencies":{"@fastify/cors":"^11.0.0","fastify":"5.12.8","sharp":"0.35.5","tesseract.js":"7.0.0"}}
+{"name":"@momo-demo/backend","private":true,"type":"module","scripts":{"dev":"node --env-file-if-exists=../../.env dist/index.js","typecheck":"tsc --noEmit","build":"tsc"},"dependencies":{"@fastify/cors":"^11.0.0","@fastify/static":"^8.3.0","fastify":"5.12.8","sharp":"0.35.5","tesseract.js":"7.0.0"}}

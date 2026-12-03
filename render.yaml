@@ -1,0 +1,15 @@
+# Render Blueprint — deploys the Docker image as one web service on a free Render domain.
+# Deploy: push to GitHub, then Render → New → Blueprint → pick this repo → Apply.
+# You get https://<name>.onrender.com to paste into your document.
+services:
+  - type: web
+    name: goodtiming
+    runtime: docker
+    plan: free           # free domain, no card; spins down when idle (first hit ~50s)
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    # Free demo: SQLite is in-container (resets on redeploy). Fine for judging.
+    # For persistent data + always-on, switch plan to "starter" and add:
+    #   envVars: [{ key: WALLET_DB_PATH, value: /data/wallet.sqlite }]
+    #   disk: { name: data, mountPath: /data, sizeGB: 1 }
