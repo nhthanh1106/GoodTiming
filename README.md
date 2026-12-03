@@ -40,7 +40,7 @@ pwsh -NoProfile -File scripts/run-visual-overhaul.ps1
 Nếu dùng ZIP, giải nén rồi mở PowerShell tại thư mục có `package.json`, chạy hai lệnh cuối.
 
 - Web tại http://127.0.0.1:48338/
-- Gallery trước/sau tại http://127.0.0.1:48338/visual-review/
+- Gallery MoMo hiện tại tại http://127.0.0.1:48338/visual-review/
 - API local tại http://127.0.0.1:43933/health
 
 Giữ tiến trình PowerShell khi dùng. Preview tạo SQLite tạm cho mỗi phiên server.
@@ -79,6 +79,6 @@ node reports/cashflow/probes.mjs
 - `specs/database-schema.sql` là schema cần thiết khi backend chạy.
 - `tests` chứa test nền và server preview.
 - `screenshots/ui-copy-cleanup` chứa ảnh của bản hiện tại.
-- `screenshots/ui-overhaul` chứa gallery ứng dụng trước/sau, không chứa ảnh tham chiếu bên ngoài.
+- `screenshots/ui-overhaul/index.html` hiển thị gallery MoMo hiện tại; ảnh trước/sau cũ đã gỡ khỏi phiên bản hiện tại.
 
 Các font Display được giữ nguyên kèm SIL OFL tại `apps/mobile/public/fonts/OFL_LICENSE.txt`. Minh họa và icon trong app được dựng bằng SVG. APK, decompiled source, UI Kit đầu vào, ảnh tham chiếu tài khoản và PDF nghiên cứu thuộc kho nghiên cứu local, không nằm trong bản phát hành này.

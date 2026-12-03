@@ -1,3 +1,9 @@
+# Dọn ảnh giao diện cũ — 03/12/2026
+
+Đã gỡ 92 PNG giao diện/preview cũ khỏi snapshot Git, giữ 188 ảnh MoMo hiện tại và kiểm tra toàn bộ SHA-256 khớp manifest. Đã dựng lại 3 contact sheet từ ảnh mới và đổi gallery trước/sau thành gallery MoMo. ZIP ảnh cũ lưu ngoài repo tại output/archives/momo-old-ui-2026-12-03.zip. Đã chuẩn bị commit local; người dùng tự push bằng git push origin main. Không cần force.
+
+---
+
 # Bàn giao nhận diện Ví MoMo — 03/12/2026
 
 Đổi tên hiển thị và metadata thành Ví MoMo; palette hồng, package demo riêng. Source và ảnh browser mới được đưa vào main theo yêu cầu. 91 Node, 35 Playwright và 18 ca nền sau dọn chữ cuối đều đạt; build/typecheck exit 0. Báo cáo `reports/momo-rebrand/REVIEW.md`; ảnh và hash trong `reports/momo-rebrand/verification.json`. Storage cũ giữ tương thích; dữ liệu vẫn local/mẫu. Các phần Ví Mầm dưới đây là lịch sử.

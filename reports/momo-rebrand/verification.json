@@ -766,7 +766,6 @@
   "screenshotsCount": 188,
   "limitations": [
     "Local synthetic data; no official MoMo integration.",
-    "ui-overhaul before/after and old report artifacts retained as historical evidence.",
     "Existing browser storage identifiers retained for compatibility."
   ],
   "sources": [
@@ -804,5 +803,12 @@
       "limitation": "Style inspired by MoMo; no official integration or exact-match claim.",
       "verificationMethod": "Source scan; Chromium screenshots at three widths; 35 tests plus final 18 baseline tests."
     }
-  ]
+  ],
+  "oldImagesCleanup": {
+    "status": "PASSED",
+    "removedOldImages": 92,
+    "currentImagesHashVerified": 188,
+    "rebuiltContactSheets": 3,
+    "localArchiveOutsideRepository": true
+  }
 }

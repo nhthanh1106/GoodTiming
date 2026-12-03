@@ -60,3 +60,8 @@ Kiểm chứng kỹ thuật PASSED theo final-qa/verification.json. Bản phim R
 ## MOMO-REBRAND — 03/12/2026
 
 PASSED kỹ thuật: 91 Node, 35 Playwright, lượt cuối 18 baseline, build/typecheck exit 0. Source hiển thị không còn tên Mầm; ảnh mới có hash tại reports/momo-rebrand/verification.json. Người dùng yêu cầu push main; nghiệm thu giao diện PENDING_USER_REVIEW.
+
+
+## OLD-UI-IMAGES-CLEANUP — 03/12/2026
+
+PASSED: gỡ 92 PNG cũ, kiểm tra hash 188 ảnh hiện tại, dựng lại 3 contact sheet và cập nhật gallery. PENDING_USER_PUSH theo yêu cầu.

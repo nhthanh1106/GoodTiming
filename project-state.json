@@ -309,5 +309,13 @@
     "typecheckExitCode": 0,
     "publicationRequested": true,
     "approval": "PENDING_USER_REVIEW"
+  },
+  "oldImagesCleanup": {
+    "status": "PASSED",
+    "removedOldImages": 92,
+    "currentImagesHashVerified": 188,
+    "newContactSheets": 3,
+    "publication": "PENDING_USER_PUSH",
+    "verification": "reports/momo-rebrand/verification.json"
   }
 }
