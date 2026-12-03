@@ -12,7 +12,7 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
   }
   if (!response.ok) {
     const error = await response.json().catch(() => null);
-    throw new Error(error?.message ?? 'Ví Mầm gặp lỗi. Hãy thử lại.');
+    throw new Error(error?.message ?? 'Ví MoMo gặp lỗi. Hãy thử lại.');
   }
   return response.json();
 }

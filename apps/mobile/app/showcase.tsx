@@ -24,7 +24,7 @@ export default function Showcase() {
           <Text>{status}</Text>
           <LoadingState />
           <EmptyState text="Chưa có kết quả phù hợp." />
-          <ErrorState text="Ví Mầm gặp lỗi. Hãy thử lại." />
+          <ErrorState text="Ví MoMo gặp lỗi. Hãy thử lại." />
         </Panel>
       </View>
     </ScrollView>

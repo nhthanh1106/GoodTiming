@@ -1,16 +1,16 @@
 {
   "expo": {
-    "name": "Ví Mầm",
-    "slug": "vi-mam-demo",
-    "scheme": "vimamdemo",
+    "name": "Ví MoMo",
+    "slug": "momo-prototype-demo",
+    "scheme": "momoprotodemo",
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "android": {
-      "package": "vn.vimam.demo"
+      "package": "vn.momoproto.demo"
     },
     "ios": {
-      "bundleIdentifier": "vn.vimam.demo"
+      "bundleIdentifier": "vn.momoproto.demo"
     },
     "web": {
       "bundler": "metro",

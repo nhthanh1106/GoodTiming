@@ -17,13 +17,13 @@ export function ScreenHeader({ title, back }: { title: string; back?: Action }) 
   const profile = title.includes('Hồ sơ');
   const reset = title.includes('Đặt lại');
   const success = title.includes('thành công');
-  const tone = history ? '#E8F2FF' : profile ? '#F2E9FF' : reset ? '#FFF0E6' : success ? '#E6F7F0' : '#EEE8FF';
+  const tone = history ? '#E8F2FF' : profile ? '#FFE9F4' : reset ? '#FFF0E6' : success ? '#E6F7F0' : '#FFE8F3';
   const icon: IconName = history ? 'history' : profile ? 'user' : reset ? 'refresh' : success ? 'shield' : 'send';
   return <View style={[s.header, { backgroundColor: tone }]} testID="wallet-screen-header"><View style={s.headerInner}>
     <View style={s.headerOrb} aria-hidden />
     <View style={s.headerRow}>
       {back ? <Pressable accessibilityRole="button" accessibilityLabel="Quay lại" onPress={back} style={s.backIcon}>
-        <Text aria-hidden style={s.backGlyph}>‹</Text></Pressable> : <Text style={s.brand}>ví mầm<Text style={s.brandDot}>●</Text></Text>}
+        <Text aria-hidden style={s.backGlyph}>‹</Text></Pressable> : <Text style={s.brand}>ví MoMo<Text style={s.brandDot}>●</Text></Text>}
     </View>
     <View style={s.headerTitleRow}>
       <View style={s.headerCopy}>
@@ -282,7 +282,7 @@ export function ProfileScreen({ account, accounts, select, reset, busy }: {
     <View style={s.profileIdentity} testID="profile-identity">
       <View style={s.profileIdentityTop}>
         <View aria-hidden style={s.profileAvatar}><Text style={s.profileAvatarLetter}>
-          {(account?.name ?? 'Ví Mầm').split(/\s+/).map(word => word[0]).slice(-2).join('')}
+          {(account?.name ?? 'Ví MoMo').split(/\s+/).map(word => word[0]).slice(-2).join('')}
         </Text></View>
         <View style={s.profileIdentityCopy}>
           <Text style={s.profileIdentityKicker}>TÀI KHOẢN ĐANG DÙNG</Text>
@@ -302,13 +302,13 @@ export function ProfileScreen({ account, accounts, select, reset, busy }: {
       <View aria-hidden style={s.profileInfoIcon}><WebIcon name="shield" size={30} color="#308FCA" /></View>
       <View style={s.itemCopy}>
         <Text style={s.profileInfoTitle}>Thông tin tài khoản</Text>
-        <Text style={s.profileInfoText}>Quản lý tài khoản và giao dịch của Ví Mầm</Text>
+        <Text style={s.profileInfoText}>Quản lý tài khoản và giao dịch của Ví MoMo</Text>
       </View>
     </View>
     <View style={s.profileUtilityGroup}>
       <Text style={s.profileGroupHeading}>Tiện ích tài khoản</Text>
       <View style={s.profileUtilityRow}>
-        <View style={s.profileUtility}><View style={[s.profileUtilityIcon, { backgroundColor: '#EFE7FD' }]}><WebIcon name="user" size={28} color={c.primary} /></View>
+        <View style={s.profileUtility}><View style={[s.profileUtilityIcon, { backgroundColor: '#FDE7F2' }]}><WebIcon name="user" size={28} color={c.primary} /></View>
           <Text style={s.profileUtilityLabel}>Thông tin{'\n'}tài khoản</Text></View>
         <View style={s.profileUtility}><View style={[s.profileUtilityIcon, { backgroundColor: '#FFF0DF' }]}><WebIcon name="wallet" size={28} color="#D78237" /></View>
           <Text style={s.profileUtilityLabel}>Số dư{'\n'}ví</Text></View>
@@ -343,7 +343,7 @@ export function ResetScreen({ cancel, confirm, busy, feedback }: {
       <View style={s.warningList}>
         <View style={s.warningRow}><View style={s.warningRowIcon}><WebIcon name="history" color="#D37943" size={25} /></View><View style={s.itemCopy}><Text style={s.bold}>Xóa lịch sử giao dịch</Text>
           <Text style={s.muted}>Các giao dịch sẽ được xóa.</Text></View></View>
-        <View style={s.warningRow}><View style={[s.warningRowIcon, { backgroundColor: '#EFE7FD' }]}><WebIcon name="wallet" size={25} color={c.primary} /></View>
+        <View style={s.warningRow}><View style={[s.warningRowIcon, { backgroundColor: '#FDE7F2' }]}><WebIcon name="wallet" size={25} color={c.primary} /></View>
           <Text style={[s.muted, s.itemCopy]}>Khôi phục số dư ban đầu cho hai tài khoản.</Text></View>
       </View>
       {feedback}
@@ -360,7 +360,7 @@ function SuccessArt() {
     <circle cx="74" cy="46" r="38" fill="#D5F4E6" /><circle cx="74" cy="46" r="28" fill="#29AD85" />
     <path d="m61 46 9 9 18-20" stroke="white" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
     <path d="m25 21 4 6m89 40 5 5M28 71l6-2m76-52 4-5" stroke="#F8BB56" strokeWidth="5" strokeLinecap="round" />
-    <circle cx="21" cy="47" r="4" fill="#A88AE0" /><circle cx="124" cy="34" r="4" fill="#FF9799" />
+    <circle cx="21" cy="47" r="4" fill="#E08AB5" /><circle cx="124" cy="34" r="4" fill="#FF9799" />
     <path d="m42 8 2 5m57 67 2 5" stroke="#29AD85" strokeWidth="3" strokeLinecap="round" />
   </svg></View>;
 }
@@ -369,9 +369,9 @@ function ResetArt() {
   return <View aria-hidden style={s.resetArt}><svg viewBox="0 0 180 126" width="180" height="126" fill="none">
     <ellipse cx="90" cy="110" rx="65" ry="9" fill="#F3DECB" /><circle cx="91" cy="58" r="52" fill="#FFE7CC" />
     <rect x="56" y="18" width="65" height="88" rx="11" fill="white" stroke="#EBD2BB" strokeWidth="2" />
-    <rect x="69" y="35" width="39" height="7" rx="3" fill="#D6C4EF" /><path d="M70 55h35M70 66h26" stroke="#E5DAEE" strokeWidth="5" strokeLinecap="round" />
-    <circle cx="121" cy="87" r="25" fill="#8D5BDD" /><path d="M109 87a12 12 0 1 0 5-10m-1-5v8h-8" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-    <circle cx="35" cy="54" r="4" fill="#FFB262" /><path d="m139 28 5 5m0-5-5 5" stroke="#D79BDB" strokeWidth="3" strokeLinecap="round" />
+    <rect x="69" y="35" width="39" height="7" rx="3" fill="#EFC4DA" /><path d="M70 55h35M70 66h26" stroke="#EEDAE4" strokeWidth="5" strokeLinecap="round" />
+    <circle cx="121" cy="87" r="25" fill="#DD5B9C" /><path d="M109 87a12 12 0 1 0 5-10m-1-5v8h-8" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+    <circle cx="35" cy="54" r="4" fill="#FFB262" /><path d="m139 28 5 5m0-5-5 5" stroke="#DB9BBB" strokeWidth="3" strokeLinecap="round" />
   </svg></View>;
 }
 
@@ -383,7 +383,7 @@ const s = StyleSheet.create({
   headerRow: { minHeight: 50, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   headerTitleRow: { flexDirection: 'row', gap: 12, alignItems: 'center', paddingTop: 5 },
   headerCopy: { flex: 1, minWidth: 0, gap: 4 },
-  headerKicker: { color: '#78698C', fontSize: 10, lineHeight: 15, fontWeight: '700', letterSpacing: 1.1 },
+  headerKicker: { color: '#8C697B', fontSize: 10, lineHeight: 15, fontWeight: '700', letterSpacing: 1.1 },
   headerSymbol: { width: 48, height: 48, borderRadius: 17, backgroundColor: '#FFFFFFBF',
     alignItems: 'center', justifyContent: 'center', transform: [{ rotate: '-7deg' }] },
   backIcon: { width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center', backgroundColor: '#FFFFFFB8' },
@@ -399,25 +399,25 @@ const s = StyleSheet.create({
   dock: { gap: 9, marginTop: 2, paddingBottom: 8 },
   progressRow: { flexDirection: 'row', alignItems: 'center', gap: 15, paddingVertical: 2 },
   progressTrack: { flex: 1, flexDirection: 'row', gap: 5 },
-  progressSegment: { flex: 1, height: 4, borderRadius: 4, backgroundColor: '#E7DFF3' },
+  progressSegment: { flex: 1, height: 4, borderRadius: 4, backgroundColor: '#F3DFE9' },
   progressActive: { backgroundColor: c.primary },
   step: { fontSize: 11, lineHeight: 16, fontWeight: '700', letterSpacing: 1, color: c.primary },
   button: { minHeight: 52, borderRadius: 26, borderWidth: 1, paddingHorizontal: 16, paddingVertical: 10,
     justifyContent: 'center', alignItems: 'center' },
-  primary: { backgroundColor: c.primary, borderColor: c.primary, boxShadow: '0 5px 14px #7139CF24' },
-  secondary: { backgroundColor: c.white, borderColor: '#DED4EE' },
+  primary: { backgroundColor: c.primary, borderColor: c.primary, boxShadow: '0 5px 14px #A5006424' },
+  secondary: { backgroundColor: c.white, borderColor: '#EED4E1' },
   clear: { backgroundColor: 'transparent', borderColor: 'transparent', paddingHorizontal: 0 },
   danger: { backgroundColor: c.danger, borderColor: c.danger },
   buttonText: { color: c.primary, fontWeight: '700', fontSize: 16, lineHeight: 22, textAlign: 'center' },
   white: { color: c.white }, dim: { opacity: 0.5 },
   input: { minHeight: 52, paddingHorizontal: 16, paddingVertical: 12, borderRadius: 15, backgroundColor: c.white,
-    borderWidth: 1, borderColor: '#E5DDF0', color: c.ink, fontSize: 16, lineHeight: 24, width: '100%', minWidth: 0 },
+    borderWidth: 1, borderColor: '#F0DDE6', color: c.ink, fontSize: 16, lineHeight: 24, width: '100%', minWidth: 0 },
   numeric: { fontSize: 42, lineHeight: 55, fontWeight: '700', textAlign: 'center', color: c.primary,
     minHeight: 72, borderWidth: 0, borderRadius: 0, backgroundColor: 'transparent', paddingVertical: 4, paddingHorizontal: 4 },
-  avatar: { width: 46, height: 46, borderRadius: 23, backgroundColor: '#EDE3FB', alignItems: 'center', justifyContent: 'center' },
+  avatar: { width: 46, height: 46, borderRadius: 23, backgroundColor: '#FBE3EF', alignItems: 'center', justifyContent: 'center' },
   avatarLabel: { fontWeight: '700', fontSize: 16, color: c.primary },
   item: { minHeight: 76, paddingHorizontal: 10, paddingVertical: 12, gap: 12, flexDirection: 'row', alignItems: 'center',
-    borderBottomWidth: 1, borderColor: '#F0EBF5', backgroundColor: c.white, borderRadius: 12 },
+    borderBottomWidth: 1, borderColor: '#F5EBF0', backgroundColor: c.white, borderRadius: 12 },
   itemCopy: { flex: 1, minWidth: 0, gap: 4 },
   bold: { color: c.ink, fontSize: 16, lineHeight: 23, fontWeight: '600', flexShrink: 1 },
   label: { color: c.ink, fontSize: 17, lineHeight: 24, fontWeight: '700' },
@@ -427,43 +427,43 @@ const s = StyleSheet.create({
   pad: { padding: 18 }, selected: { backgroundColor: c.selected },
   recipient: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 4, paddingVertical: 3 },
   composer: { backgroundColor: c.white, borderRadius: 22, padding: 18, gap: 18 },
-  amountEntry: { alignItems: 'center', gap: 7, paddingTop: 14, paddingBottom: 20, borderBottomWidth: 1, borderColor: '#F0EBF6' },
-  amountHint: { color: '#91849E', fontSize: 12, lineHeight: 18 },
-  suggestionGroup: { gap: 13, backgroundColor: '#F1EAFE', padding: 16, borderRadius: 20 },
+  amountEntry: { alignItems: 'center', gap: 7, paddingTop: 14, paddingBottom: 20, borderBottomWidth: 1, borderColor: '#F6EBF0' },
+  amountHint: { color: '#9E8491', fontSize: 12, lineHeight: 18 },
+  suggestionGroup: { gap: 13, backgroundColor: '#FEEAF4', padding: 16, borderRadius: 20 },
   directory: { gap: 7, backgroundColor: c.white, padding: 16, borderRadius: 20 },
   recipientShortcut: { minHeight: 82, flexDirection: 'row', gap: 12, alignItems: 'center', borderRadius: 16,
-    paddingHorizontal: 14, backgroundColor: c.white, boxShadow: '0 3px 12px #7139CF0C' },
+    paddingHorizontal: 14, backgroundColor: c.white, boxShadow: '0 3px 12px #A500640C' },
   shortcutAvatar: { width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center', backgroundColor: '#FDE7DA' },
   shortcutBadge: { marginLeft: 'auto', width: 32, height: 32, borderRadius: 16, backgroundColor: c.selected, alignItems: 'center', justifyContent: 'center' },
   recipientNote: { flexDirection: 'row', alignItems: 'center', gap: 13, padding: 15, borderRadius: 18, backgroundColor: '#EAF4FF' },
   noteIcon: { width: 43, height: 43, borderRadius: 15, backgroundColor: c.white, alignItems: 'center', justifyContent: 'center' },
   noteTitle: { color: '#327CA8', fontSize: 14, lineHeight: 21, fontWeight: '600' },
   sourceBand: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: c.white, padding: 17, borderRadius: 18,
-    borderWidth: 1.5, borderColor: '#BEA4E9' },
+    borderWidth: 1.5, borderColor: '#E9A4C7' },
   sourceWallet: { width: 50, height: 50, borderRadius: 17, backgroundColor: c.selected, alignItems: 'center', justifyContent: 'center' },
   sourceCheck: { width: 23, height: 23, borderRadius: 12, backgroundColor: c.primary, alignItems: 'center', justifyContent: 'center' },
   sourceCheckText: { color: c.white, fontSize: 14, fontWeight: '700' },
-  counter: { alignSelf: 'flex-end', color: '#91849E', fontSize: 12, lineHeight: 16, marginTop: -3 },
-  summary: { padding: 23, backgroundColor: '#EDE6FB', borderRadius: 22, gap: 8, alignItems: 'center' },
+  counter: { alignSelf: 'flex-end', color: '#9E8491', fontSize: 12, lineHeight: 16, marginTop: -3 },
+  summary: { padding: 23, backgroundColor: '#FBE6F0', borderRadius: 22, gap: 8, alignItems: 'center' },
   big: { fontSize: 36, lineHeight: 46, fontWeight: '700', color: c.ink, letterSpacing: -0.7 },
   fact: { flexDirection: 'row', justifyContent: 'space-between', gap: 16, paddingHorizontal: 17,
-    paddingVertical: 15, borderBottomWidth: 1, borderColor: '#F0ECF5', alignItems: 'flex-start' },
+    paddingVertical: 15, borderBottomWidth: 1, borderColor: '#F5ECF0', alignItems: 'flex-start' },
   factValue: { color: c.ink, fontSize: 14, lineHeight: 20, fontWeight: '600', textAlign: 'right', flexShrink: 1, maxWidth: '65%' },
   confirmNote: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
   confirmNoteText: { color: '#608679', fontSize: 12, lineHeight: 18, flexShrink: 1 },
   filterPanel: { gap: 12 },
-  filterTabs: { flexDirection: 'row', gap: 6, backgroundColor: '#EBE7F3', borderRadius: 26, padding: 4 },
+  filterTabs: { flexDirection: 'row', gap: 6, backgroundColor: '#F3E7ED', borderRadius: 26, padding: 4 },
   filterTab: { flex: 1, minHeight: c.touch, alignItems: 'center', justifyContent: 'center', borderRadius: 23 },
   activityLabel: { gap: 6, flexWrap: 'wrap', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingTop: 6 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: { minHeight: c.touch, justifyContent: 'center', borderRadius: 24, paddingHorizontal: 15, backgroundColor: '#F3EDFC' },
+  chip: { minHeight: c.touch, justifyContent: 'center', borderRadius: 24, paddingHorizontal: 15, backgroundColor: '#FCEDF4' },
   chipText: { color: c.primary, fontSize: 14, lineHeight: 20, fontWeight: '600' },
   success: { backgroundColor: '#EBF8F2', alignItems: 'center', paddingTop: 10, paddingBottom: 24, gap: 7 },
   successArt: { alignSelf: 'center', marginBottom: 2 },
   recordMark: { backgroundColor: '#FFFFFFCC', width: 56, height: 56, borderRadius: 18, alignItems: 'center', justifyContent: 'center', marginBottom: 5 },
   recordStatus: { color: '#279979', fontSize: 12, lineHeight: 18, marginTop: 4 },
   receipt: { backgroundColor: c.white, borderRadius: 16, overflow: 'hidden', paddingBottom: 7 },
-  receiptEdge: { height: 4, borderBottomWidth: 3, borderStyle: 'dotted', borderColor: '#E6DDF2', marginTop: 8, marginHorizontal: 8 },
+  receiptEdge: { height: 4, borderBottomWidth: 3, borderStyle: 'dotted', borderColor: '#F2DDE8', marginTop: 8, marginHorizontal: 8 },
   warning: { gap: 17, backgroundColor: c.white, borderRadius: 24, padding: 20 },
   warningList: { gap: 17, paddingTop: 4 },
   warningRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
@@ -481,30 +481,30 @@ const s = StyleSheet.create({
   historyIncoming: { color: '#1B9C79' },
   historyScope: { flexDirection: 'row', alignItems: 'center', gap: 7, paddingTop: 2 },
   historyScopeText: { flex: 1, fontSize: 12, lineHeight: 18, color: c.muted },
-  historyCount: { fontSize: 12, lineHeight: 18, fontWeight: '600', color: c.primary, backgroundColor: '#F1EAFE', paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8 },
+  historyCount: { fontSize: 12, lineHeight: 18, fontWeight: '600', color: c.primary, backgroundColor: '#FEEAF4', paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8 },
   historyList: { backgroundColor: c.white, borderRadius: 18, overflow: 'hidden' },
   historyMonth: { backgroundColor: '#ECF2FC', paddingVertical: 11, paddingHorizontal: 15 },
   historyMonthLabel: { fontSize: 14, lineHeight: 20, fontWeight: '600', color: '#6282A5' },
   historyRow: { minHeight: 94, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 13, paddingVertical: 17, gap: 10,
-    borderBottomWidth: 1, borderColor: '#F0EBF5' },
+    borderBottomWidth: 1, borderColor: '#F5EBF0' },
   historyDirection: { width: 40, height: 40, borderRadius: 15, backgroundColor: '#FFF0DF', alignItems: 'center', justifyContent: 'center' },
   historyDirectionIncoming: { backgroundColor: '#E4F6EF' },
   historyRowCopy: { flex: 1, minWidth: 0, gap: 5 },
   historyRowName: { color: c.ink, fontSize: 15, lineHeight: 22, fontWeight: '600' },
   historyRowValue: { maxWidth: '42%', minWidth: 0, alignItems: 'flex-end', gap: 5 },
   historyAmount: { color: c.ink, fontSize: 15, lineHeight: 22, fontWeight: '700' },
-  historyDemoCaption: { color: '#8F839D', fontSize: 11, lineHeight: 16 },
+  historyDemoCaption: { color: '#9D8390', fontSize: 11, lineHeight: 16 },
   profileIdentity: { backgroundColor: c.white, borderRadius: 23, overflow: 'hidden' },
   profileIdentityTop: { flexDirection: 'row', padding: 19, alignItems: 'center', gap: 15 },
-  profileAvatar: { width: 64, height: 64, borderRadius: 25, backgroundColor: '#E5D5FA', alignItems: 'center', justifyContent: 'center', borderWidth: 4, borderColor: '#F4ECFF' },
+  profileAvatar: { width: 64, height: 64, borderRadius: 25, backgroundColor: '#FAD5E8', alignItems: 'center', justifyContent: 'center', borderWidth: 4, borderColor: '#FFECF6' },
   profileAvatarLetter: { fontSize: 23, lineHeight: 31, fontWeight: '700', color: c.primary },
   profileIdentityCopy: { flex: 1, minWidth: 0, gap: 5 },
-  profileIdentityKicker: { fontSize: 10, lineHeight: 14, fontWeight: '700', letterSpacing: 0.8, color: '#9888AB' },
+  profileIdentityKicker: { fontSize: 10, lineHeight: 14, fontWeight: '700', letterSpacing: 0.8, color: '#AB889A' },
   profileIdentityName: { fontSize: 23, fontWeight: '700', color: c.ink, lineHeight: 31, letterSpacing: -0.5 },
   profileIdentityCode: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  profileCodeValue: { color: c.primary, fontWeight: '700', fontSize: 13, lineHeight: 18, paddingHorizontal: 8, borderRadius: 5, backgroundColor: '#F2EBFB' },
+  profileCodeValue: { color: c.primary, fontWeight: '700', fontSize: 13, lineHeight: 18, paddingHorizontal: 8, borderRadius: 5, backgroundColor: '#FBEBF3' },
   profileBalanceStrip: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap',
-    gap: 7, backgroundColor: '#EEE5FC', paddingHorizontal: 19, paddingVertical: 14 },
+    gap: 7, backgroundColor: '#FCE5F0', paddingHorizontal: 19, paddingVertical: 14 },
   profileBalanceValue: { color: c.primary, fontSize: 20, lineHeight: 27, fontWeight: '700' },
   profileInfoStrip: { flexDirection: 'row', gap: 12, alignItems: 'center', padding: 16, borderRadius: 19, backgroundColor: '#E6F3FE' },
   profileInfoIcon: { width: 44, height: 46, borderRadius: 15, backgroundColor: '#FFFFFFBA', justifyContent: 'center', alignItems: 'center' },

@@ -11,7 +11,7 @@ const address = await app.listen({
   host: process.env.WALLET_HOST ?? '127.0.0.1',
   port: Number(process.env.WALLET_PORT ?? 3781),
 });
-console.log('Ví Mầm DEMO API listening on ' + address);
+console.log('Ví MoMo DEMO API listening on ' + address);
 for (const signal of ['SIGINT', 'SIGTERM'] as const) {
   process.once(signal, async () => { await app.close(); });
 }

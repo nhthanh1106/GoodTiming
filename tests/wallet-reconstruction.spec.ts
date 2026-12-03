@@ -46,7 +46,7 @@ for (const width of [360, 390, 412]) {
       await click('Tất cả dịch vụ');
       await snap('02-services', 'Khám phá dịch vụ', ['Chuyển tiền', 'Dịch vụ chưa hỗ trợ', 'Nạp điện thoại']);
       await click('Thanh toán hóa đơn, Chưa hỗ trợ');
-      await expect(text('Ví Mầm chưa hỗ trợ thanh toán hóa đơn.')).toBeVisible();
+      await expect(text('Ví MoMo chưa hỗ trợ thanh toán hóa đơn.')).toBeVisible();
       await click('Đóng thông tin');
       await click('Đóng');
       await click('Tìm tính năng');

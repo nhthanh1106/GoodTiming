@@ -148,7 +148,7 @@ export function CashflowAssistant({ accountId, onClose, onBalanceChange, merchan
   return <View style={s.root} testID="cashflow-assistant">
     <View style={s.topbar}>
       <Pressable accessibilityRole="button" accessibilityLabel="Về tổng quan" onPress={onClose} style={s.back}>
-        <Text style={s.backArrow}>‹</Text><Text style={s.backLabel}>Ví Mầm</Text>
+        <Text style={s.backArrow}>‹</Text><Text style={s.backLabel}>Ví MoMo</Text>
       </Pressable>
       <View style={s.topBrand}><View style={s.onlineDot} /><Text style={s.topCaption}>TRỢ LÝ DÒNG TIỀN</Text></View>
     </View>
@@ -176,7 +176,7 @@ export function CashflowAssistant({ accountId, onClose, onBalanceChange, merchan
       <SalaryCallPanel call={data.salaryCalls.find(value => ['ringing', 'answered'].includes(value.status))} busy={busy}
         action={(id, action) => { if (action === 'answer') go('calendar'); void perform(() => assistantApi.salaryAction(accountId, id, action), action === 'answer' ? 'Đã nghe cuộc gọi. Chọn các khoản cố định để giữ riêng bên dưới.' : 'Đã lưu lựa chọn cuộc gọi.'); }} />
       {merchantIntentId && (() => { const intent = data.merchantIntents.find(value => value.id === merchantIntentId); return intent && <View style={s.info} testID="merchant-checkout">
-        <Text style={s.infoTitle}>Thanh toán từ cửa hàng mẫu</Text><Text style={s.caption}>{intent.title} · {money(intent.amount)} · {intent.status === 'paid' ? 'Đã thanh toán' : intent.status === 'held' ? 'Đã để dành' : intent.status === 'cancelled' ? 'Đã bỏ đơn' : intent.status === 'refunded' ? 'Đã hoàn tiền' : 'Chờ quyết định trong Ví Mầm'}</Text>
+        <Text style={s.infoTitle}>Thanh toán từ cửa hàng mẫu</Text><Text style={s.caption}>{intent.title} · {money(intent.amount)} · {intent.status === 'paid' ? 'Đã thanh toán' : intent.status === 'held' ? 'Đã để dành' : intent.status === 'cancelled' ? 'Đã bỏ đơn' : intent.status === 'refunded' ? 'Đã hoàn tiền' : 'Chờ quyết định trong Ví MoMo'}</Text>
         {intent.status !== 'pending' && <Action label="Quay lại cửa hàng mẫu" secondary onPress={() => { const url = new URL(intent.resultUrl ?? intent.returnUrl, window.location.href); if (url.origin === window.location.origin && url.pathname.startsWith('/merchant-demo')) window.location.assign(url.href); }} />}
       </View>; })()}
       {mode !== 'saved' && data.purchases.filter(value => value.status === 'held' && (mode === 'checkout' ? value.id === purchase?.id : value.reviewDue)).slice(0, 1).map(value => <HoldFollowup key={value.id} purchase={value} serverNow={data.serverNow} revisit={() => revisit(value)} refresh={() => void load()} busy={busy} />)}
@@ -266,7 +266,7 @@ export function CashflowAssistant({ accountId, onClose, onBalanceChange, merchan
         toggle={value => void perform(() => assistantApi.edit(accountId, value.id, { autoRemind: !value.autoRemind }), 'Đã cập nhật quyền nhắc cho khoản này.')}
         run={() => void perform(() => assistantApi.reminders(accountId), 'Đã xử lý các khoản đến hạn qua kênh local. Không gửi tin ra bên ngoài.')} />}
       <View style={s.footer}><View style={s.footerDot} /><Text style={s.footerText}>Dữ liệu mẫu · xử lý trên máy này</Text></View>
-      <Text style={s.footerDetail}>Ví Mầm chưa kết nối dữ liệu MoMo, cửa hàng hay tài khoản chat bên ngoài.</Text>
+      <Text style={s.footerDetail}>Bản mẫu này chưa kết nối dữ liệu MoMo, cửa hàng hay tài khoản chat bên ngoài.</Text>
     </>}
   </View>;
 }
@@ -311,10 +311,10 @@ function BalanceChart({ days, reserve }: { days: ForecastDay[]; reserve: number 
   const y = (value: number) => 81 - (value - min) / Math.max(1, max - min) * 66;
   const points = values.map((value, index) => `${x(index)},${y(value)}`).join(' ');
   return <View style={s.chart} accessibilityLabel="Biểu đồ số dư dự báo"><svg width="100%" height="106" viewBox="0 0 320 106" aria-hidden="true">
-    <defs><linearGradient id="mamCashArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#B595ED" stopOpacity=".32" /><stop offset="100%" stopColor="#F7F3FF" stopOpacity=".1" /></linearGradient></defs>
-    <line x1="8" x2="312" y1={y(reserve)} y2={y(reserve)} stroke="#D1C7E1" strokeDasharray="4 4" />
+    <defs><linearGradient id="mamCashArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#ED95C1" stopOpacity=".32" /><stop offset="100%" stopColor="#FFF3F9" stopOpacity=".1" /></linearGradient></defs>
+    <line x1="8" x2="312" y1={y(reserve)} y2={y(reserve)} stroke="#E1C7D4" strokeDasharray="4 4" />
     <polygon points={`8,84 ${points} 312,84`} fill="url(#mamCashArea)" />
-    <polyline points={points} fill="none" stroke="#8A54D4" strokeWidth="2.5" strokeLinejoin="round" />
+    <polyline points={points} fill="none" stroke="#D45494" strokeWidth="2.5" strokeLinejoin="round" />
     {values.map((value, index) => <circle key={index} cx={x(index)} cy={y(value)} r="3" fill={value < 0 ? c.danger : c.primary} />)}
     <text x="8" y="103" fill={c.muted} fontSize="11">{prettyDate(days[0].date)}</text><text x="312" y="103" fill={c.muted} fontSize="11" textAnchor="end">{prettyDate(days[days.length - 1].date)}</text>
   </svg></View>;
@@ -483,7 +483,7 @@ function Checkout({ data, purchase, busy, preview, decide, change }: { data: Ass
         <View style={s.comparisonRow}><Text style={s.caption}>Số dư còn lại</Text><Text style={s.compareAfter}>{money(a.balance - purchase.amount)}</Text></View>
         {a.reasons.map((reason, index) => <Text key={index} style={s.reason}>· {reason}</Text>)}
         <Text style={s.fine}>Vỡ kế hoạch được tính từ dự báo và lịch đầu kỳ phiên bản {a.monthPlanRevision}. Bốc đồng dùng mô hình logistic cá nhân v{a.modelVersion}, học từ lựa chọn và phản hồi; không phải xác suất hối hận đã được kiểm định.</Text>
-        <Text style={s.fine}>Khoản mua được ghi nhận bằng số dư Ví Mầm, không đặt hàng tại cửa hàng thật.</Text>
+        <Text style={s.fine}>Khoản mua được ghi nhận bằng số dư Ví MoMo, không đặt hàng tại cửa hàng thật.</Text>
       </View>
       <Action label="Sửa khoản mua" quiet disabled={busy} onPress={change} />
     </View>;
@@ -604,20 +604,20 @@ const s = StyleSheet.create({
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: 10 }, title: { fontSize: 27, fontWeight: '700', letterSpacing: -.7, lineHeight: 33, color: c.ink },
   subtitle: { fontSize: 13, lineHeight: 19, color: c.muted, marginTop: 4 },
   iconButton: { minWidth: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center', backgroundColor: c.white, borderRadius: 15, borderWidth: 1, borderColor: c.border },
-  tabs: { flexDirection: 'row', padding: 4, backgroundColor: '#EDE8F4', borderRadius: 17, gap: 2 },
+  tabs: { flexDirection: 'row', padding: 4, backgroundColor: '#F4E8EE', borderRadius: 17, gap: 2 },
   tab: { flex: 1, minWidth: 0, minHeight: 60, alignItems: 'center', justifyContent: 'center', gap: 5, paddingVertical: 6, borderRadius: 13 },
-  tabActive: { backgroundColor: c.white, boxShadow: '0 2px 6px #4A2C7410' }, tabLabel: { fontSize: 11, fontWeight: '600', color: c.muted }, tabActiveLabel: { color: c.primary },
+  tabActive: { backgroundColor: c.white, boxShadow: '0 2px 6px #742C5010' }, tabLabel: { fontSize: 11, fontWeight: '600', color: c.muted }, tabActiveLabel: { color: c.primary },
   loading: { minHeight: 30, flexDirection: 'row', gap: 8, alignItems: 'center', justifyContent: 'center' },
   caption: { fontSize: 13, lineHeight: 20, color: c.muted, flexShrink: 1 }, fine: { fontSize: 11, lineHeight: 17, color: c.muted },
   error: { padding: 14, gap: 9, backgroundColor: c.dangerBg, borderRadius: 16, borderWidth: 1, borderColor: '#F2C5CD' },
   errorTitle: { fontSize: 15, fontWeight: '700', color: c.danger }, errorText: { fontSize: 13, lineHeight: 20, color: '#953748' },
   success: { backgroundColor: '#E8F7EF', borderRadius: 14, padding: 13, flexDirection: 'row', alignItems: 'center', gap: 9 },
   successText: { fontSize: 13, lineHeight: 20, color: '#226F51', flex: 1 },
-  budgetHero: { backgroundColor: '#6531BC', padding: 20, borderRadius: 23, gap: 8, overflow: 'hidden' },
-  heroEyebrow: { fontSize: 10, letterSpacing: 1.2, fontWeight: '600', color: '#E3D7FA' }, budgetValue: { fontSize: 39, lineHeight: 49, letterSpacing: -1.2, color: c.white, fontWeight: '700' },
-  heroOrb: { width: 60, height: 60, borderRadius: 22, backgroundColor: '#8155C6', alignItems: 'center', justifyContent: 'center', transform: [{ rotate: '-8deg' }] },
-  heroBody: { fontSize: 12, lineHeight: 19, color: '#DED1F4', maxWidth: 270 }, heroDivider: { height: 1, backgroundColor: '#A584D955', marginVertical: 7 },
-  heroSmall: { fontSize: 11, lineHeight: 17, color: '#E4D8F6' }, heroMetric: { fontSize: 18, fontWeight: '600', color: c.white, marginTop: 2 },
+  budgetHero: { backgroundColor: '#BC3177', padding: 20, borderRadius: 23, gap: 8, overflow: 'hidden' },
+  heroEyebrow: { fontSize: 10, letterSpacing: 1.2, fontWeight: '600', color: '#FAD7E8' }, budgetValue: { fontSize: 39, lineHeight: 49, letterSpacing: -1.2, color: c.white, fontWeight: '700' },
+  heroOrb: { width: 60, height: 60, borderRadius: 22, backgroundColor: '#C6558E', alignItems: 'center', justifyContent: 'center', transform: [{ rotate: '-8deg' }] },
+  heroBody: { fontSize: 12, lineHeight: 19, color: '#F4D1E2', maxWidth: 270 }, heroDivider: { height: 1, backgroundColor: '#D984AF55', marginVertical: 7 },
+  heroSmall: { fontSize: 11, lineHeight: 17, color: '#F6D8E7' }, heroMetric: { fontSize: 18, fontWeight: '600', color: c.white, marginTop: 2 },
   heroPayday: { alignItems: 'flex-end', flexShrink: 1 }, paydayNumber: { fontSize: 24, color: c.lime, fontWeight: '700' },
   warning: { flexDirection: 'row', gap: 11, padding: 14, borderRadius: 16, backgroundColor: '#FFF0E9', borderWidth: 1, borderColor: '#F6D7C8' },
   warningTitle: { fontSize: 15, lineHeight: 22, fontWeight: '700', color: '#AB5035' }, warningBody: { fontSize: 12, lineHeight: 19, color: '#98614F', marginTop: 3 },
@@ -628,53 +628,53 @@ const s = StyleSheet.create({
   sectionHeading: { flexDirection: 'row', gap: 8, alignItems: 'center', justifyContent: 'space-between' }, sectionTitle: { fontSize: 17, lineHeight: 24, fontWeight: '700', color: c.ink, flexShrink: 1 },
   chip: { fontSize: 11, color: c.primary, backgroundColor: c.selected, borderRadius: 8, paddingVertical: 4, paddingHorizontal: 8, overflow: 'hidden' },
   chart: { width: '100%', minWidth: 0, marginTop: 2 }, chartLegend: { flexDirection: 'row', alignItems: 'center', gap: 5 }, legendDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: c.primary },
-  legendDash: { width: 15, height: 2, backgroundColor: '#D1C7E1', marginLeft: 12 }, smallTag: { fontSize: 10, lineHeight: 16, color: c.muted, flexShrink: 1 },
-  agendaDay: { paddingTop: 8, paddingBottom: 5, gap: 4, borderTopWidth: 1, borderTopColor: '#F0EDF5' },
-  dayHeading: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 31 }, dayDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: '#C1ACDF' },
+  legendDash: { width: 15, height: 2, backgroundColor: '#E1C7D4', marginLeft: 12 }, smallTag: { fontSize: 10, lineHeight: 16, color: c.muted, flexShrink: 1 },
+  agendaDay: { paddingTop: 8, paddingBottom: 5, gap: 4, borderTopWidth: 1, borderTopColor: '#F5EDF1' },
+  dayHeading: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 31 }, dayDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: '#DFACC6' },
   dayLabel: { fontSize: 12, color: c.muted, flex: 1 }, dayBalance: { fontSize: 12, fontWeight: '600', color: c.ink },
   eventRow: { minHeight: 65, paddingVertical: 9, flexDirection: 'row', alignItems: 'center', gap: 9 }, eventIcon: { width: 36, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   eventTitle: { fontSize: 14, fontWeight: '600', lineHeight: 20, color: c.ink, flexShrink: 1 }, eventMeta: { fontSize: 10, lineHeight: 16, color: c.muted, marginTop: 2 },
   eventAmount: { fontSize: 12, fontWeight: '600', color: c.ink, flexShrink: 0 }, income: { color: c.green }, settled: { opacity: .55 },
-  noEvent: { fontSize: 11, color: '#9C96A6', paddingLeft: 12, paddingBottom: 5 }, dayDeficit: { fontSize: 11, color: c.danger, paddingLeft: 12, paddingBottom: 5 },
+  noEvent: { fontSize: 11, color: '#A6969E', paddingLeft: 12, paddingBottom: 5 }, dayDeficit: { fontSize: 11, color: c.danger, paddingLeft: 12, paddingBottom: 5 },
   outsideRow: { flexDirection: 'row', gap: 8, alignItems: 'center', minHeight: 64, paddingVertical: 9, borderTopWidth: 1, borderTopColor: c.border },
   empty: { fontSize: 13, lineHeight: 21, color: c.muted, paddingVertical: 10 }, info: { borderRadius: 15, padding: 14, backgroundColor: c.blue, gap: 6 },
   infoTitle: { fontSize: 14, fontWeight: '600', lineHeight: 21, color: '#3D5B86' },
-  proposal: { gap: 8, paddingTop: 12, borderTopWidth: 1, borderTopColor: c.border }, quote: { backgroundColor: '#F7F5FA', borderRadius: 11, borderLeftWidth: 3, borderLeftColor: '#C1A6E8', padding: 11 },
-  quoteText: { fontSize: 12, lineHeight: 19, color: '#665577' },
+  proposal: { gap: 8, paddingTop: 12, borderTopWidth: 1, borderTopColor: c.border }, quote: { backgroundColor: '#FAF5F8', borderRadius: 11, borderLeftWidth: 3, borderLeftColor: '#E8A6C7', padding: 11 },
+  quoteText: { fontSize: 12, lineHeight: 19, color: '#775566' },
   action: { minHeight: 48, borderRadius: 13, paddingHorizontal: 14, paddingVertical: 11, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: c.primary, minWidth: 0 },
-  actionSecondary: { backgroundColor: c.white, borderWidth: 1, borderColor: '#D8C6EF' }, actionQuiet: { backgroundColor: 'transparent', paddingHorizontal: 10 }, actionDanger: { backgroundColor: c.danger },
+  actionSecondary: { backgroundColor: c.white, borderWidth: 1, borderColor: '#EFC6DB' }, actionQuiet: { backgroundColor: 'transparent', paddingHorizontal: 10 }, actionDanger: { backgroundColor: c.danger },
   actionLabel: { color: c.white, fontSize: 14, fontWeight: '600', lineHeight: 21, textAlign: 'center', flexShrink: 1 }, actionSecondaryLabel: { color: c.primary }, dim: { opacity: .5 }, dangerText: { color: c.danger },
-  field: { gap: 6 }, fieldLabel: { fontSize: 12, lineHeight: 18, fontWeight: '600', color: '#51485E' }, input: { minHeight: 51, borderWidth: 1, borderColor: '#DFD9E9', borderRadius: 12, paddingHorizontal: 13, paddingVertical: 12, fontSize: 15, lineHeight: 22, color: c.ink, backgroundColor: '#FDFCFF', minWidth: 0 },
+  field: { gap: 6 }, fieldLabel: { fontSize: 12, lineHeight: 18, fontWeight: '600', color: '#5E4853' }, input: { minHeight: 51, borderWidth: 1, borderColor: '#E9D9E1', borderRadius: 12, paddingHorizontal: 13, paddingVertical: 12, fontSize: 15, lineHeight: 22, color: c.ink, backgroundColor: '#FFFCFE', minWidth: 0 },
   textarea: { minHeight: 130, textAlignVertical: 'top' }, toggleRow: { minHeight: 58, flexDirection: 'row', alignItems: 'center', gap: 13, paddingVertical: 5 }, toggleLabel: { fontSize: 13, fontWeight: '600', lineHeight: 20, color: c.ink },
   switchHit: { width: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center' },
-  switchTrack: { width: 40, height: 24, borderRadius: 12, backgroundColor: '#D7D2E1', padding: 3, justifyContent: 'center' }, switchTrackOn: { backgroundColor: c.primary },
-  switchThumb: { width: 18, height: 18, borderRadius: 9, backgroundColor: c.white, boxShadow: '0 1px 3px #38245125' }, switchThumbOn: { transform: [{ translateX: 16 }] },
+  switchTrack: { width: 40, height: 24, borderRadius: 12, backgroundColor: '#E1D2DA', padding: 3, justifyContent: 'center' }, switchTrackOn: { backgroundColor: c.primary },
+  switchThumb: { width: 18, height: 18, borderRadius: 9, backgroundColor: c.white, boxShadow: '0 1px 3px #51243B25' }, switchThumbOn: { transform: [{ translateX: 16 }] },
   choices: { flexDirection: 'row', flexWrap: 'wrap', gap: 7 }, choice: { minHeight: 48, borderRadius: 12, paddingHorizontal: 13, paddingVertical: 11, justifyContent: 'center', alignItems: 'center', borderWidth: 1, borderColor: c.border, backgroundColor: c.white, flexGrow: 1 },
-  choiceActive: { borderColor: '#AB86DF', backgroundColor: c.selected }, choiceLabel: { fontSize: 12, lineHeight: 18, color: c.muted, textAlign: 'center' }, choiceActiveLabel: { color: c.primary, fontWeight: '600' },
+  choiceActive: { borderColor: '#DF86B2', backgroundColor: c.selected }, choiceLabel: { fontSize: 12, lineHeight: 18, color: c.muted, textAlign: 'center' }, choiceActiveLabel: { color: c.primary, fontWeight: '600' },
   formIntro: { flexDirection: 'row', alignItems: 'center', gap: 10 }, formIntroTitle: { fontSize: 21, lineHeight: 27, fontWeight: '700', color: c.ink, flex: 1 }, formError: { fontSize: 12, lineHeight: 19, color: c.danger },
   largeAmount: { fontSize: 32, lineHeight: 42, fontWeight: '700', color: c.primary }, eventActions: { gap: 10 }, chatIntro: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 6, paddingVertical: 8 },
-  splitFields: { flexDirection: 'row', gap: 12 }, checkoutWrap: { gap: 14 }, shopIntro: { backgroundColor: '#EEE6FC', borderRadius: 20, padding: 19, flexDirection: 'row', alignItems: 'center', gap: 6 },
-  shopEyebrow: { fontSize: 9, letterSpacing: .9, fontWeight: '700', color: '#8965BC' }, shopTitle: { fontSize: 22, lineHeight: 29, fontWeight: '700', letterSpacing: -.4, color: '#4D2D7B', marginTop: 6 },
+  splitFields: { flexDirection: 'row', gap: 12 }, checkoutWrap: { gap: 14 }, shopIntro: { backgroundColor: '#FCE6F1', borderRadius: 20, padding: 19, flexDirection: 'row', alignItems: 'center', gap: 6 },
+  shopEyebrow: { fontSize: 9, letterSpacing: .9, fontWeight: '700', color: '#BC6591' }, shopTitle: { fontSize: 22, lineHeight: 29, fontWeight: '700', letterSpacing: -.4, color: '#7B2D54', marginTop: 6 },
   receiptCompact: { backgroundColor: c.white, flexDirection: 'row', alignItems: 'center', borderRadius: 16, padding: 15, gap: 12 },
-  receiptEyebrow: { fontSize: 8, lineHeight: 13, color: '#9787AA', fontWeight: '600', letterSpacing: .5 },
+  receiptEyebrow: { fontSize: 8, lineHeight: 13, color: '#AA8798', fontWeight: '600', letterSpacing: .5 },
   purchaseTitleCompact: { fontSize: 14, fontWeight: '600', color: c.ink, lineHeight: 20, marginTop: 4 },
   purchaseAmountCompact: { fontSize: 22, lineHeight: 30, fontWeight: '700', letterSpacing: -.6, color: c.ink },
   scores: { flexDirection: 'row', gap: 10 }, score: { backgroundColor: c.white, flex: 1, minWidth: 0, padding: 13, borderRadius: 15, gap: 10 },
   scoreLabel: { fontSize: 11, fontWeight: '600', color: c.muted, flex: 1 }, scoreValue: { fontSize: 24, lineHeight: 31, fontWeight: '700' }, scoreDenominator: { fontSize: 10, fontWeight: '400', color: c.muted },
-  scoreTrack: { height: 5, borderRadius: 3, backgroundColor: '#F0EBF6', overflow: 'hidden' }, scoreFill: { height: 5, borderRadius: 3 },
+  scoreTrack: { height: 5, borderRadius: 3, backgroundColor: '#F6EBF0', overflow: 'hidden' }, scoreFill: { height: 5, borderRadius: 3 },
   brake: { backgroundColor: '#FFF0F2', borderRadius: 20, padding: 16, gap: 10, borderWidth: 1, borderColor: '#ECC0C8' }, brakeBadge: { flexDirection: 'row', gap: 8, alignItems: 'center' },
   brakeLabel: { fontSize: 10, color: c.danger, fontWeight: '700', letterSpacing: .8 },
   consequence: { color: '#983648', fontSize: 18, lineHeight: 27, fontWeight: '600' }, brakeNote: { color: '#9C6D78', fontSize: 11, lineHeight: 18 }, calmPanel: { backgroundColor: '#E8F7EF', borderRadius: 16, padding: 16, gap: 8 },
-  comparisonRow: { flexDirection: 'row', gap: 7, alignItems: 'center', flexWrap: 'wrap', justifyContent: 'space-between', paddingVertical: 3 }, compareBefore: { fontSize: 13, color: '#9B94A8', textDecorationLine: 'line-through' }, compareAfter: { fontSize: 14, fontWeight: '600', color: c.ink },
+  comparisonRow: { flexDirection: 'row', gap: 7, alignItems: 'center', flexWrap: 'wrap', justifyContent: 'space-between', paddingVertical: 3 }, compareBefore: { fontSize: 13, color: '#A8949E', textDecorationLine: 'line-through' }, compareAfter: { fontSize: 14, fontWeight: '600', color: c.ink },
   reason: { fontSize: 12, lineHeight: 19, color: c.muted }, decisionActions: { gap: 9 }, savedIntro: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 5, paddingVertical: 9 },
   savedItem: { backgroundColor: c.white, padding: 16, borderRadius: 19, gap: 11, marginBottom: 12 }, savedTitleRow: { flexDirection: 'row', gap: 9, alignItems: 'center' },
   statusDot: { width: 6, height: 6, borderRadius: 3 }, savedStatus: { color: c.muted, fontSize: 11, flex: 1 }, savedAmount: { color: c.ink, fontSize: 14, fontWeight: '700' },
-  holdNote: { flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 10, padding: 10, backgroundColor: '#F4EDFD' }, holdText: { flex: 1, fontSize: 12, lineHeight: 19, color: '#77509C' },
-  feedbackForm: { gap: 10, borderTopWidth: 1, borderTopColor: c.border, paddingTop: 14 }, feedbackRecord: { flexDirection: 'row', gap: 7, borderRadius: 10, backgroundColor: '#F6F2FB', padding: 10 },
-  feedbackRecordText: { fontSize: 11, lineHeight: 18, color: '#736087', flex: 1 }, reminderIntro: { flexDirection: 'row', gap: 13, alignItems: 'center', padding: 8 },
+  holdNote: { flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 10, padding: 10, backgroundColor: '#FDEDF5' }, holdText: { flex: 1, fontSize: 12, lineHeight: 19, color: '#9C5076' },
+  feedbackForm: { gap: 10, borderTopWidth: 1, borderTopColor: c.border, paddingTop: 14 }, feedbackRecord: { flexDirection: 'row', gap: 7, borderRadius: 10, backgroundColor: '#FBF2F6', padding: 10 },
+  feedbackRecordText: { fontSize: 11, lineHeight: 18, color: '#876074', flex: 1 }, reminderIntro: { flexDirection: 'row', gap: 13, alignItems: 'center', padding: 8 },
   localNote: { flexDirection: 'row', gap: 7, padding: 11, backgroundColor: c.blue, borderRadius: 11 }, localNoteText: { fontSize: 11, lineHeight: 18, color: '#527EA3', flex: 1 },
   debtItem: { borderTopWidth: 1, borderTopColor: c.border, paddingTop: 13, paddingBottom: 5, gap: 5 }, reminderRecord: { paddingTop: 12, borderTopWidth: 1, borderTopColor: c.border, gap: 6 },
-  scenario: { padding: 12, borderWidth: 1, borderColor: '#DED5EA', borderRadius: 17, gap: 10 },
-  footer: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, marginTop: 8 }, footerDot: { width: 5, height: 5, borderRadius: 3, backgroundColor: '#A391B4' },
-  footerText: { color: '#978AA4', fontSize: 10, lineHeight: 16 }, footerDetail: { fontSize: 10, color: '#A49AAE', lineHeight: 16, textAlign: 'center', marginTop: -8 },
+  scenario: { padding: 12, borderWidth: 1, borderColor: '#EAD5E0', borderRadius: 17, gap: 10 },
+  footer: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, marginTop: 8 }, footerDot: { width: 5, height: 5, borderRadius: 3, backgroundColor: '#B491A2' },
+  footerText: { color: '#A48A97', fontSize: 10, lineHeight: 16 }, footerDetail: { fontSize: 10, color: '#AE9AA4', lineHeight: 16, textAlign: 'center', marginTop: -8 },
 });

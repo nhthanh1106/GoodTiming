@@ -1,3 +1,9 @@
+# Bàn giao nhận diện Ví MoMo — 03/12/2026
+
+Đổi tên hiển thị và metadata thành Ví MoMo; palette hồng, package demo riêng. Source và ảnh browser mới được đưa vào main theo yêu cầu. 91 Node, 35 Playwright và 18 ca nền sau dọn chữ cuối đều đạt; build/typecheck exit 0. Báo cáo `reports/momo-rebrand/REVIEW.md`; ảnh và hash trong `reports/momo-rebrand/verification.json`. Storage cũ giữ tương thích; dữ liệu vẫn local/mẫu. Các phần Ví Mầm dưới đây là lịch sử.
+
+---
+
 # Bàn giao nâng cấp hai tính năng — 03/12/2026
 
 Source hiện tại: C:\Users\ADMIN\Documents\PRJ\Momo\output\releases\GoodTiming-main. Web http://127.0.0.1:48338/#cashflow; cửa hàng mẫu http://127.0.0.1:48338/merchant-demo/; gallery45 ảnh http://127.0.0.1:48338/cashflow-v2-review/.

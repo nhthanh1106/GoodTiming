@@ -24,7 +24,7 @@ export function Panel({ children }: PropsWithChildren) {
 
 export function AppHeader() {
   return <View style={styles.header}>
-    <View style={styles.brand}><View style={styles.mark}><Text style={styles.markText}>M</Text></View><Text style={styles.brandText}>Ví Mầm</Text></View>
+    <View style={styles.brand}><View style={styles.mark}><Text style={styles.markText}>M</Text></View><Text style={styles.brandText}>Ví MoMo</Text></View>
   </View>;
 }
 

@@ -70,7 +70,7 @@ const web = createServer(async (request, response) => {
     response.writeHead(404).end();
   }
 });
-web.listen(webPort, '127.0.0.1', () => console.log('Ví Mầm web: http://127.0.0.1:' + webPort + '/#cashflow'));
+web.listen(webPort, '127.0.0.1', () => console.log('Ví MoMo web: http://127.0.0.1:' + webPort + '/#cashflow'));
 for (const signal of ['SIGTERM', 'SIGINT']) {
   process.once(signal, async () => {
     web.close();

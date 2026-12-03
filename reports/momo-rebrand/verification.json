@@ -1,0 +1,808 @@
+{
+  "status": "PASSED",
+  "date": "2026-12-03",
+  "brand": "Ví MoMo",
+  "primary": "#A50064",
+  "nodePassed": 91,
+  "browserFullPassed": 35,
+  "browserFinalBaselinePassed": 18,
+  "buildExitCode": 0,
+  "typecheckExitCode": 0,
+  "visibleOldBrandReferencesInSource": 0,
+  "screenshots": [
+    {
+      "path": "screenshots/cashflow/360/00-home-entry.png",
+      "sha256": "4bc5366acc5610f992219f98d6973681e67733e77552918ed27edf85335dbf0d"
+    },
+    {
+      "path": "screenshots/cashflow/360/01-cashflow-calendar.png",
+      "sha256": "c908fa857e35b09e5f178416aef5feef45eafd3700f44488f16b5aaf32db4036"
+    },
+    {
+      "path": "screenshots/cashflow/360/02-plan-settings.png",
+      "sha256": "9b8ad6a74b28058ac1a0dc8970965aada36080ca157e28c067f1f4d4205e53a1"
+    },
+    {
+      "path": "screenshots/cashflow/360/03-event-details.png",
+      "sha256": "9897a085503f0be218d3c7add2e8f529a1c50b25e77c35d2bf00343d5151362b"
+    },
+    {
+      "path": "screenshots/cashflow/360/04-chat-proposals.png",
+      "sha256": "b037d14901bc931a21d5d3f56fee542ac5b57ae479279fd9f7098e9d8f54fa7c"
+    },
+    {
+      "path": "screenshots/cashflow/360/05-proposal-review.png",
+      "sha256": "6614fca8300ec5060bdc3d254c2d09c09bbe17eec77f4fe8fb673f61da145987"
+    },
+    {
+      "path": "screenshots/cashflow/360/06-purchase-checkout.png",
+      "sha256": "8429065d26d8595b3c2b0931b838fe3bce4edd9de75b0bb3a312b50629aa107a"
+    },
+    {
+      "path": "screenshots/cashflow/360/07-handbrake-warning.png",
+      "sha256": "4b5d1f85207a42055cf8de07626924c24f95c85c35bec9552679506d402399c0"
+    },
+    {
+      "path": "screenshots/cashflow/360/08-held-purchase.png",
+      "sha256": "23baccf949da78fd5b7e7ae7194cd7bd7da5e14d49cade338b7a8f503d1ef5ba"
+    },
+    {
+      "path": "screenshots/cashflow/360/09-reminder-permission.png",
+      "sha256": "5ce171097fdceec2be50142518c63fa2f948fe51876ad81c056f5e8e4bbd068b"
+    },
+    {
+      "path": "screenshots/cashflow/360/10-purchase-feedback.png",
+      "sha256": "2d684430c134d626ca3f01cee4a7b5fe4658f161d7a62a084d98baa9ec2661ee"
+    },
+    {
+      "path": "screenshots/cashflow/390/00-home-entry.png",
+      "sha256": "b54cb02f10101dc08727b186859d2994b655a8fa52837b04ba87be52f87f820e"
+    },
+    {
+      "path": "screenshots/cashflow/390/01-cashflow-calendar.png",
+      "sha256": "3f88ea82f273a6bc01f841d6c9c450784e6949c9333e38fec8c3329f6f7dd845"
+    },
+    {
+      "path": "screenshots/cashflow/390/02-plan-settings.png",
+      "sha256": "4ad02614fd13c8ce4da1d69aeb148cf2775dfc0e41b54156515a656a8cffa318"
+    },
+    {
+      "path": "screenshots/cashflow/390/03-event-details.png",
+      "sha256": "0f7bae35d636fa49b09c03623160416942c09394520b25eb3a6cdd42db5fceea"
+    },
+    {
+      "path": "screenshots/cashflow/390/04-chat-proposals.png",
+      "sha256": "3fa37395c31df86e69dfd1a01f76b409c7df92535204252cc7ed43e7ee4e3294"
+    },
+    {
+      "path": "screenshots/cashflow/390/05-proposal-review.png",
+      "sha256": "975b57f369afba6e2c688d616273089f41a9702bc78e2d4160e2d8c5b813f7b1"
+    },
+    {
+      "path": "screenshots/cashflow/390/06-purchase-checkout.png",
+      "sha256": "1a9243600e133ee8bc35cf82452bbf0f644050e03f85ffeff921571bdd8672f8"
+    },
+    {
+      "path": "screenshots/cashflow/390/07-handbrake-warning.png",
+      "sha256": "afa70c1274fd6a2ffd1cc229b0a10e0daf480330319cc0fd9faa0b3af6d6bcac"
+    },
+    {
+      "path": "screenshots/cashflow/390/08-held-purchase.png",
+      "sha256": "9d58670cc13ed4f6cbd1e322e787d75217d4b77b842fe77ba09ed0a1ce2f8cd3"
+    },
+    {
+      "path": "screenshots/cashflow/390/09-reminder-permission.png",
+      "sha256": "7916365cbc17fbb5ab12eaa43b9fa2b9d8b0e25ee4b896e42bbfcc5be8a198f8"
+    },
+    {
+      "path": "screenshots/cashflow/390/10-purchase-feedback.png",
+      "sha256": "a7dcf1fc62717fdb0ad65f736fe7bf7751df7cb5b930b8866b6079a646f9fe6c"
+    },
+    {
+      "path": "screenshots/cashflow/412/00-home-entry.png",
+      "sha256": "1dbeb46b233bfd342a6bcba093053a6928c6ba65793f7bc2fac50484d596521b"
+    },
+    {
+      "path": "screenshots/cashflow/412/01-cashflow-calendar.png",
+      "sha256": "038ccdfeb00741f770e479dff5f1f8e7a9ce73b136c98a31c83fbee2b0587bb4"
+    },
+    {
+      "path": "screenshots/cashflow/412/02-plan-settings.png",
+      "sha256": "b563d10e11602de46a246e5a829fda450eee94eb79f107ca91f8fdfa46db7b15"
+    },
+    {
+      "path": "screenshots/cashflow/412/03-event-details.png",
+      "sha256": "acf604851897856a9d937f1b8aa7000d4ad0eae8f69c8696074cbdff0cf53757"
+    },
+    {
+      "path": "screenshots/cashflow/412/04-chat-proposals.png",
+      "sha256": "db18442d9998371388e5f8b8ba41f8e91c2cfd5e78452aa8676513d274f2ba89"
+    },
+    {
+      "path": "screenshots/cashflow/412/05-proposal-review.png",
+      "sha256": "ac7f91f480b78f5abd3c28e4876548ed5bb8a04b64abe28a2c2ef59d90a5d5c4"
+    },
+    {
+      "path": "screenshots/cashflow/412/06-purchase-checkout.png",
+      "sha256": "434750d652a17d2045ed544a13b25a171d74cc90cbc7236fef0bbd7f6439b6b3"
+    },
+    {
+      "path": "screenshots/cashflow/412/07-handbrake-warning.png",
+      "sha256": "f4b80b759ba936bb78c9fe7183ddef7c69af58d136199db311a12cf44a368d51"
+    },
+    {
+      "path": "screenshots/cashflow/412/08-held-purchase.png",
+      "sha256": "77da97a415078d805d7f17ba3428e95358d31aa73e8cb9b74aea21f1481383a8"
+    },
+    {
+      "path": "screenshots/cashflow/412/09-reminder-permission.png",
+      "sha256": "1a113a8f6980bbaf6af4308db54441c7b848b8ede75481160fc46df3eeb237c4"
+    },
+    {
+      "path": "screenshots/cashflow/412/10-purchase-feedback.png",
+      "sha256": "2fd4a254320dc7e89d196cd202428a304394ac90e962a68c8b71b02dd3bbfb94"
+    },
+    {
+      "path": "screenshots/cashflow-v2/360/01-cashflow-calendar.png",
+      "sha256": "c908fa857e35b09e5f178416aef5feef45eafd3700f44488f16b5aaf32db4036"
+    },
+    {
+      "path": "screenshots/cashflow-v2/360/02-screenshot-upload.png",
+      "sha256": "e0947e5144911101ae360f760701a938b9a6b866580d2306835f45adb0f3cdc0"
+    },
+    {
+      "path": "screenshots/cashflow-v2/360/03-ocr-reviewed-proposals.png",
+      "sha256": "7717fe1bb3db2c514cf8a470f232a0018db4c428a60659ab3c7fb3891dc0e2c1"
+    },
+    {
+      "path": "screenshots/cashflow-v2/360/04-debt-review.png",
+      "sha256": "78202a20061ce245bcb160fbc9b0d9cd27a5d5ea8764e85c43559f8bfa4c090c"
+    },
+    {
+      "path": "screenshots/cashflow-v2/360/05-incoming-salary-call.png",
+      "sha256": "106b2db5723d02152691c89c9842458ff819aa31a6bed2ef29b8a5f45e574e11"
+    },
+    {
+      "path": "screenshots/cashflow-v2/360/06-salary-call-answered.png",
+      "sha256": "c52be22c6afb5016a249d2536e31660dece6daea80263cec51da36e735967049"
+    },
+    {
+      "path": "screenshots/cashflow-v2/360/07-protected-pocket.png",
+      "sha256": "c86a744d2354d457664607831c25e7c0465799d5dfaf9bc00241f9485d621196"
+    },
+    {
+      "path": "screenshots/cashflow-v2/360/08-decision-matrix.png",
+      "sha256": "72fc69b34a24edd2d8eb735938d7e0d2eb79a53b303a3beabbb98b2251a40160"
+    },
+    {
+      "path": "screenshots/cashflow-v2/360/09-gentle-financial-nudge.png",
+      "sha256": "599d21f7d8a1ed3dfe17724fcfe7d396c0131cd1f875582fe9fbbf329ec24081"
+    },
+    {
+      "path": "screenshots/cashflow-v2/360/10-personal-learning.png",
+      "sha256": "3bcd97b09efc4c1312545c1120731a98f1c74376aa48d7a72aee5544ce3ac0f1"
+    },
+    {
+      "path": "screenshots/cashflow-v2/360/11-red-brake.png",
+      "sha256": "fa3a4018bb6e1a840ce94baf90cd1f4754a2c60a40db12b190411a1647d89faf"
+    },
+    {
+      "path": "screenshots/cashflow-v2/360/12-ten-minute-hold.png",
+      "sha256": "cb123579f1fed0b8c79bf2a044bc984bd656815a9d22545c9ffff955521a3fdd"
+    },
+    {
+      "path": "screenshots/cashflow-v2/360/13-followup-due.png",
+      "sha256": "49c78eef226525a82af02638b30dec8ff153908dc52d2bdeff22df30fbea8849"
+    },
+    {
+      "path": "screenshots/cashflow-v2/360/14-merchant-wallet-payment.png",
+      "sha256": "20ea7d1890b2d14f71132377a0c09ad62e7fd719861645f83d9c10869151039d"
+    },
+    {
+      "path": "screenshots/cashflow-v2/360/15-merchant-return.png",
+      "sha256": "e1be7f1a857bb11b9244a450a153b76755ad043b9531e35fbe4408a28a741a21"
+    },
+    {
+      "path": "screenshots/cashflow-v2/390/01-cashflow-calendar.png",
+      "sha256": "3f88ea82f273a6bc01f841d6c9c450784e6949c9333e38fec8c3329f6f7dd845"
+    },
+    {
+      "path": "screenshots/cashflow-v2/390/02-screenshot-upload.png",
+      "sha256": "4f6f4c2f8fb299677de5cbb6027eddcb7361d6d3c474d0e820fe789c70b391b1"
+    },
+    {
+      "path": "screenshots/cashflow-v2/390/03-ocr-reviewed-proposals.png",
+      "sha256": "be578325cceeb8ecc67f49e6f1f5be77a22bee1f3386d652ecab70da7a30a55c"
+    },
+    {
+      "path": "screenshots/cashflow-v2/390/04-debt-review.png",
+      "sha256": "0a11a0a12e5adeaea73a4366b502f324d3a64e4bf01f68c9422eeab116e71c8d"
+    },
+    {
+      "path": "screenshots/cashflow-v2/390/05-incoming-salary-call.png",
+      "sha256": "149cb7bddea1d78050fb2f15dc3404224d56be2e1908bd8f4c4517519f37178e"
+    },
+    {
+      "path": "screenshots/cashflow-v2/390/06-salary-call-answered.png",
+      "sha256": "2b27f5284d5434c65834aac525fed71f29e6bd0bc4e0251c25e4cb2dfe002368"
+    },
+    {
+      "path": "screenshots/cashflow-v2/390/07-protected-pocket.png",
+      "sha256": "ba06b2a046df7a9a3943c53864b0e596e656ce34d9882675851e811a5b836b8e"
+    },
+    {
+      "path": "screenshots/cashflow-v2/390/08-decision-matrix.png",
+      "sha256": "ee2a117be6afbef635094a57491da262ce6413146cccf64ffe627d73398302b8"
+    },
+    {
+      "path": "screenshots/cashflow-v2/390/09-gentle-financial-nudge.png",
+      "sha256": "91cabc3ccd5e17e32f34c14503dd80683f3e9e14cb1dbc0751a59a412e46792e"
+    },
+    {
+      "path": "screenshots/cashflow-v2/390/10-personal-learning.png",
+      "sha256": "0bdc45c025eee144f0a2d901094bb9d86543159048891530f32f79bb93ab68a9"
+    },
+    {
+      "path": "screenshots/cashflow-v2/390/11-red-brake.png",
+      "sha256": "d349704ad93c6a70701d71d2a2b0f293d83653252f89d386ac33206f0d48f5d3"
+    },
+    {
+      "path": "screenshots/cashflow-v2/390/12-ten-minute-hold.png",
+      "sha256": "a20408bdb557fc380d96104ba0a85dae8620ba1a1e9f95874e02f651afb9b529"
+    },
+    {
+      "path": "screenshots/cashflow-v2/390/13-followup-due.png",
+      "sha256": "3b583fb36207deeca9aaa0a8b095e49c4f6eb82ab271bf393bfda599391fd338"
+    },
+    {
+      "path": "screenshots/cashflow-v2/390/14-merchant-wallet-payment.png",
+      "sha256": "2a62e14bbde31cbe0cdcd945df487265fb9b254334d43f9131641abaa70f319b"
+    },
+    {
+      "path": "screenshots/cashflow-v2/390/15-merchant-return.png",
+      "sha256": "c2b6ec315c7a05713ddf4bcf8fcf81d14ee3df15c64acfc63272b598afde0632"
+    },
+    {
+      "path": "screenshots/cashflow-v2/412/01-cashflow-calendar.png",
+      "sha256": "038ccdfeb00741f770e479dff5f1f8e7a9ce73b136c98a31c83fbee2b0587bb4"
+    },
+    {
+      "path": "screenshots/cashflow-v2/412/02-screenshot-upload.png",
+      "sha256": "95a94ac060b7628d143abaf91d1a19a3146f3ec326a820911a51413bed67d74f"
+    },
+    {
+      "path": "screenshots/cashflow-v2/412/03-ocr-reviewed-proposals.png",
+      "sha256": "32bc376677082ef899446fbd93f607a94f90590c90490e8237a0919c24de9395"
+    },
+    {
+      "path": "screenshots/cashflow-v2/412/04-debt-review.png",
+      "sha256": "f830a29403b7b148a33f4196740ebc2d8bd6d4e5e0fa1dabfdae79f2c68b4885"
+    },
+    {
+      "path": "screenshots/cashflow-v2/412/05-incoming-salary-call.png",
+      "sha256": "c28e7000416ff65cb3f9083cca058daf37568d78b9cfcc6a18374329bb6e8d40"
+    },
+    {
+      "path": "screenshots/cashflow-v2/412/06-salary-call-answered.png",
+      "sha256": "8f4bc57a0c8d34e78c82561af81ff304bd4d012d1cf476068607d4552e294804"
+    },
+    {
+      "path": "screenshots/cashflow-v2/412/07-protected-pocket.png",
+      "sha256": "0a035347603391f2ab7c8a15edc5e1d6582bceb0bca3b1b9850fc8b3217cde95"
+    },
+    {
+      "path": "screenshots/cashflow-v2/412/08-decision-matrix.png",
+      "sha256": "3593f6e59f2b4859c9d8c26b63414f9c7e96dbaecc639233c44eaeb665b843b0"
+    },
+    {
+      "path": "screenshots/cashflow-v2/412/09-gentle-financial-nudge.png",
+      "sha256": "874704b6c96a2c9679c8cde243d815017982919a1b5e24421df2cd6eb99df0d6"
+    },
+    {
+      "path": "screenshots/cashflow-v2/412/10-personal-learning.png",
+      "sha256": "9ab2be9e48dfc44eb7302add3d087fc8fcc3a426a17f20cc7fdae1dc95f88743"
+    },
+    {
+      "path": "screenshots/cashflow-v2/412/11-red-brake.png",
+      "sha256": "b8d58bd0c219523d45eea68743b4b832ec71e74f77a9ba0bf916dbc471de2d05"
+    },
+    {
+      "path": "screenshots/cashflow-v2/412/12-ten-minute-hold.png",
+      "sha256": "722882ba9b2a1c908ba035b1a9e05ea91d8d403a4447eb7cc65a1c492a29096c"
+    },
+    {
+      "path": "screenshots/cashflow-v2/412/13-followup-due.png",
+      "sha256": "34b57a09c998c3e79341df0820f88ef19e12487f90929822f40520845ff5a70c"
+    },
+    {
+      "path": "screenshots/cashflow-v2/412/14-merchant-wallet-payment.png",
+      "sha256": "3b73cd0f3ac588e00587a86116092dd49eed403716fffde7168e06bd179ff6cc"
+    },
+    {
+      "path": "screenshots/cashflow-v2/412/15-merchant-return.png",
+      "sha256": "c1ceedf48a7eab987b62698b06a702999346b0d75db5b8e42d42c480f7b14610"
+    },
+    {
+      "path": "screenshots/ui-v3/360/01-home.png",
+      "sha256": "4bc5366acc5610f992219f98d6973681e67733e77552918ed27edf85335dbf0d"
+    },
+    {
+      "path": "screenshots/ui-v3/360/02-services.png",
+      "sha256": "2d295e82c38ca82cac0c5fde124e8977ce147712775f8eea1d0122e2d0181881"
+    },
+    {
+      "path": "screenshots/ui-v3/360/03-search.png",
+      "sha256": "eee66c531c9de01020f92f04734f3ec77c95bcdb4206d860aeccd88b0800a6ed"
+    },
+    {
+      "path": "screenshots/ui-v3/360/04-recipient.png",
+      "sha256": "f3ee68fb0dbd99da0f7d3bf044937db9321cc0bd5d4bd119dec5ffa6e557d9ef"
+    },
+    {
+      "path": "screenshots/ui-v3/360/05-amount.png",
+      "sha256": "7aa4c7494f67786fb7eb9ddf35ac4cfff44804cb28d84f049f48f8ba18c0791d"
+    },
+    {
+      "path": "screenshots/ui-v3/360/06-confirm.png",
+      "sha256": "9dee3e198700846f04a75b02a23c1c2be4b0ce1b43c84a878cf8b7b8e027ce09"
+    },
+    {
+      "path": "screenshots/ui-v3/360/07-result.png",
+      "sha256": "10310200b88a835b7f2b8084cf84237aa266397aa69cfbf636e2176791858841"
+    },
+    {
+      "path": "screenshots/ui-v3/360/08-history.png",
+      "sha256": "c7ccb05f94ab9ddc27df08b4aadeaafcd65d1d48786f63b8670486088e9a0ae5"
+    },
+    {
+      "path": "screenshots/ui-v3/360/09-detail.png",
+      "sha256": "eb969e6c40d1e493b5d882c9029afd5d7cfbe95cfbdb2bf863394d29d21438b3"
+    },
+    {
+      "path": "screenshots/ui-v3/360/10-profile.png",
+      "sha256": "c1b909ccfa1276cfec72bfec8f4294190f13098c254c6588ad23f0711975cd8e"
+    },
+    {
+      "path": "screenshots/ui-v3/360/11-notifications.png",
+      "sha256": "f9ded93dda282caa15ba3d4f9c69df29d6477c650812caf9784be287a87e12d9"
+    },
+    {
+      "path": "screenshots/ui-v3/360/12-reset.png",
+      "sha256": "027c90cca5626f5702c19940e8726f4720c8e37e64f8b7e583595c3e010d4f57"
+    },
+    {
+      "path": "screenshots/ui-v3/390/01-home.png",
+      "sha256": "b54cb02f10101dc08727b186859d2994b655a8fa52837b04ba87be52f87f820e"
+    },
+    {
+      "path": "screenshots/ui-v3/390/02-services.png",
+      "sha256": "288335d8dda3077be76d591749069b71913aeecd1b8979fc84b62fc5bf3091d6"
+    },
+    {
+      "path": "screenshots/ui-v3/390/03-search.png",
+      "sha256": "a00e4ca9e2db27c045eea139512a254c6db4b452818f4de0d799001df22452d6"
+    },
+    {
+      "path": "screenshots/ui-v3/390/04-recipient.png",
+      "sha256": "9f9ecc0de87c516dace7bbbc1a7a9086d205e3459c945cdcda7dab67061401a8"
+    },
+    {
+      "path": "screenshots/ui-v3/390/05-amount.png",
+      "sha256": "31fbbc2547e7f63e89375debdc04e03a1550b0ff9f20b5c09bcb0f17dd972e8d"
+    },
+    {
+      "path": "screenshots/ui-v3/390/06-confirm.png",
+      "sha256": "257680994b9da22b601f6ada86934ce4537226231bc324e5d2b18ae039377f3b"
+    },
+    {
+      "path": "screenshots/ui-v3/390/07-result.png",
+      "sha256": "1d162ebcf37485e04e85fdfc0e2a082730585a7cf00270a6630474f8c09f969f"
+    },
+    {
+      "path": "screenshots/ui-v3/390/08-history.png",
+      "sha256": "10da0b359f04f613582b687f37c055c6781473ef509ff017a6cfbb8864f70641"
+    },
+    {
+      "path": "screenshots/ui-v3/390/09-detail.png",
+      "sha256": "dbc4c424e1f2752c6567aeceba18eaaa9ba9fb54faf020de4872f792c5a05ddc"
+    },
+    {
+      "path": "screenshots/ui-v3/390/10-profile.png",
+      "sha256": "1bde50dd3ee1e9807ed5f04958fc095ca883da44527cc569d39dd39ca0b1c7f7"
+    },
+    {
+      "path": "screenshots/ui-v3/390/11-notifications.png",
+      "sha256": "44ce66ce819983f55edb7e1d5e63949df715c0b5561718ea3bc8bc24f885f156"
+    },
+    {
+      "path": "screenshots/ui-v3/390/12-reset.png",
+      "sha256": "e5b0ec12590a36f744e965cb63b8951018dbf788e5be3cd5c4c1afc99be989dc"
+    },
+    {
+      "path": "screenshots/ui-v3/412/01-home.png",
+      "sha256": "1dbeb46b233bfd342a6bcba093053a6928c6ba65793f7bc2fac50484d596521b"
+    },
+    {
+      "path": "screenshots/ui-v3/412/02-services.png",
+      "sha256": "3299cdf0bec3096303aef15971955f480e4b90553e7874a18504e005bea46f63"
+    },
+    {
+      "path": "screenshots/ui-v3/412/03-search.png",
+      "sha256": "7d3e333baf7f686f7e63c701f90d8038156236af6a24a2962443718fd43b7d37"
+    },
+    {
+      "path": "screenshots/ui-v3/412/04-recipient.png",
+      "sha256": "4961c3c530637922c2b8876aaa0a23229da5961594aaf082b3a9bd75c5f05cf9"
+    },
+    {
+      "path": "screenshots/ui-v3/412/05-amount.png",
+      "sha256": "c069be5aefe6a25ed0095c70cc4e4dc9f22393a6d7d863393ef995da72246c02"
+    },
+    {
+      "path": "screenshots/ui-v3/412/06-confirm.png",
+      "sha256": "d221aa1be963bcf67b3994674908b2b8aeb29d5d43afe12066409c08afe87f2a"
+    },
+    {
+      "path": "screenshots/ui-v3/412/07-result.png",
+      "sha256": "551cd757cb1c481bc7b8d902f965538ea21d3755811d3599dd04e85e60d3a78f"
+    },
+    {
+      "path": "screenshots/ui-v3/412/08-history.png",
+      "sha256": "01b7a213fdd33c04c826d6586caf25f4929a5d41b7345d95f96bc2bab11ce574"
+    },
+    {
+      "path": "screenshots/ui-v3/412/09-detail.png",
+      "sha256": "6e38b305f72f5ab0cb5a197032c3ebbe239e0e1af56366f793b7b22eb278da04"
+    },
+    {
+      "path": "screenshots/ui-v3/412/10-profile.png",
+      "sha256": "0ab83c5f654d35de303ba16494bc314b495c99647148fb9f8fbe9c14d4f8da0a"
+    },
+    {
+      "path": "screenshots/ui-v3/412/11-notifications.png",
+      "sha256": "69163594c31d8747b673636c16df90a46a191659e56bfa1a3bf7aa37bc4887e6"
+    },
+    {
+      "path": "screenshots/ui-v3/412/12-reset.png",
+      "sha256": "71e921b176ac0c2cf5dd381beebf594bbd0ce746fa7891060f20d453a1190cc2"
+    },
+    {
+      "path": "screenshots/ui-user-kit/360/13-perks.png",
+      "sha256": "0536f3cba0bee5be89157b582d7d2ca17f4f36103de33f5dcb3171c254c49fe1"
+    },
+    {
+      "path": "screenshots/ui-user-kit/360/14-code.png",
+      "sha256": "62cadae1ccb2bfdcd54e0c851d28c2ed49a0a577a7c118fbd9e258e4e7a8c836"
+    },
+    {
+      "path": "screenshots/ui-user-kit/360/15-bill.png",
+      "sha256": "839b8504d9b6001a41bbab0c830c84a8f7a038b368acacc353066af051bb65d4"
+    },
+    {
+      "path": "screenshots/ui-user-kit/390/13-perks.png",
+      "sha256": "f59692d0277d521b677c59f344ff566a4f35e0f48ce2a986b444fc7a8bc37d96"
+    },
+    {
+      "path": "screenshots/ui-user-kit/390/14-code.png",
+      "sha256": "2aeb7669643ee9e3367552e3310aff1de81abb9115e409e46fc00af1414792fc"
+    },
+    {
+      "path": "screenshots/ui-user-kit/390/15-bill.png",
+      "sha256": "746564714e539e91cf981b39fc2ad0482f2902a776970e847ff399bd277b8db7"
+    },
+    {
+      "path": "screenshots/ui-user-kit/412/13-perks.png",
+      "sha256": "661309818237feb923f2bc651ab640f2cca9647a8b7d09ed33b381990f4f7399"
+    },
+    {
+      "path": "screenshots/ui-user-kit/412/14-code.png",
+      "sha256": "2dddd17b8a30b6eb636cc0223eb2798204b5c14f011eb80343b9ef85340bd46d"
+    },
+    {
+      "path": "screenshots/ui-user-kit/412/15-bill.png",
+      "sha256": "aef7a824fdb5ddc328c0988e91b07be2d8dc861e5d2b3936a92fa2a8e087e602"
+    },
+    {
+      "path": "screenshots/ui-cp03/v3-home-360.png",
+      "sha256": "4bc5366acc5610f992219f98d6973681e67733e77552918ed27edf85335dbf0d"
+    },
+    {
+      "path": "screenshots/ui-cp03/v3-home-390-full.png",
+      "sha256": "fdfac28c97568a900d5e362a29b87a79c26584c07551b92cdf9c137825ff11a5"
+    },
+    {
+      "path": "screenshots/ui-cp03/v3-home-390.png",
+      "sha256": "b54cb02f10101dc08727b186859d2994b655a8fa52837b04ba87be52f87f820e"
+    },
+    {
+      "path": "screenshots/ui-cp03/v3-home-412.png",
+      "sha256": "1dbeb46b233bfd342a6bcba093053a6928c6ba65793f7bc2fac50484d596521b"
+    },
+    {
+      "path": "screenshots/cp10/showcase-360.png",
+      "sha256": "10b0df413de2839dd0231f3bc4eaf633307d34b8892bddefc933588a066f3723"
+    },
+    {
+      "path": "screenshots/cp10/showcase-390.png",
+      "sha256": "546a581346a15efb0093bda67f40f993217b5018bd5ce3365e56045fb12c6927"
+    },
+    {
+      "path": "screenshots/cp10/showcase-412.png",
+      "sha256": "cd1de5920592a3b0f180bc3aeb09192b1c264ecb6f05a7e8872a2cd0f55eaa7f"
+    },
+    {
+      "path": "screenshots/cp11/01-home.png",
+      "sha256": "46522b6eb6b768b411980a1ce3787a08abaf1601a84261cb73f055cd62c0f4e4"
+    },
+    {
+      "path": "screenshots/cp11/02-profile.png",
+      "sha256": "1606956ba326ac1db36f270645a2763e906f28ce7cb8577c7c3cb17e00e55648"
+    },
+    {
+      "path": "screenshots/cp11/03-recipient.png",
+      "sha256": "fb304593c444956a58a20f666fbfa8867462ba95a910a2f788a42fa885d66503"
+    },
+    {
+      "path": "screenshots/cp11/04-amount.png",
+      "sha256": "27eb7147d46667b2565b899a14bc9430839e737e74304be4e3284f008c2a1c2a"
+    },
+    {
+      "path": "screenshots/cp11/05-confirm.png",
+      "sha256": "4ca1a80cc49c5c4228b324c0a40cc2ba2c46503283ff2d2d38e93e04ab11bb7d"
+    },
+    {
+      "path": "screenshots/cp11/06-result.png",
+      "sha256": "339f6badee8cfd21e40e2dd26cf2428c4a836afbb23dde4cfcf3aea327bcafe2"
+    },
+    {
+      "path": "screenshots/cp11/07-history.png",
+      "sha256": "4c312b834dd72f7e52e58fb460185d107c1b2b224cd3d131c3cf788b6a7ef24a"
+    },
+    {
+      "path": "screenshots/cp11/08-detail.png",
+      "sha256": "df95152097653c84f4ce1b336145c79054d90db821c0caeb183cf754324208db"
+    },
+    {
+      "path": "screenshots/cp11/09-reset.png",
+      "sha256": "d3c6cec8b04a6badb4c640eccc39ba8708de31daabecad7ab3e3d657a847635f"
+    },
+    {
+      "path": "screenshots/cp11/regression-v1/wallet-confirm.png",
+      "sha256": "34a4025b03e7cb8f5061f1dab643f5b62c511500b0c6845de04c00dc52c51cc4"
+    },
+    {
+      "path": "screenshots/cp11/regression-v1/wallet-history.png",
+      "sha256": "484c5ea57826e21ef327ea3d7e88ac33cab021e5b034656756a88dd7b11d3ab4"
+    },
+    {
+      "path": "screenshots/cp11/regression-v1/wallet-home.png",
+      "sha256": "46522b6eb6b768b411980a1ce3787a08abaf1601a84261cb73f055cd62c0f4e4"
+    },
+    {
+      "path": "screenshots/cp11/regression-v1/wallet-result.png",
+      "sha256": "4fa1e049837d79e8d64a8e1685c956cbc30e31321ef5ba399525a613748a577f"
+    },
+    {
+      "path": "screenshots/ui-copy-cleanup/360/01-home.png",
+      "sha256": "4bc5366acc5610f992219f98d6973681e67733e77552918ed27edf85335dbf0d"
+    },
+    {
+      "path": "screenshots/ui-copy-cleanup/360/02-services.png",
+      "sha256": "2d295e82c38ca82cac0c5fde124e8977ce147712775f8eea1d0122e2d0181881"
+    },
+    {
+      "path": "screenshots/ui-copy-cleanup/360/03-search.png",
+      "sha256": "eee66c531c9de01020f92f04734f3ec77c95bcdb4206d860aeccd88b0800a6ed"
+    },
+    {
+      "path": "screenshots/ui-copy-cleanup/360/04-recipient.png",
+      "sha256": "f3ee68fb0dbd99da0f7d3bf044937db9321cc0bd5d4bd119dec5ffa6e557d9ef"
+    },
+    {
+      "path": "screenshots/ui-copy-cleanup/360/05-amount.png",
+      "sha256": "7aa4c7494f67786fb7eb9ddf35ac4cfff44804cb28d84f049f48f8ba18c0791d"
+    },
+    {
+      "path": "screenshots/ui-copy-cleanup/360/06-confirm.png",
+      "sha256": "9dee3e198700846f04a75b02a23c1c2be4b0ce1b43c84a878cf8b7b8e027ce09"
+    },
+    {
+      "path": "screenshots/ui-copy-cleanup/360/07-result.png",
+      "sha256": "10310200b88a835b7f2b8084cf84237aa266397aa69cfbf636e2176791858841"
+    },
+    {
+      "path": "screenshots/ui-copy-cleanup/360/08-history.png",
+      "sha256": "c7ccb05f94ab9ddc27df08b4aadeaafcd65d1d48786f63b8670486088e9a0ae5"
+    },
+    {
+      "path": "screenshots/ui-copy-cleanup/360/09-detail.png",
+      "sha256": "eb969e6c40d1e493b5d882c9029afd5d7cfbe95cfbdb2bf863394d29d21438b3"
+    },
+    {
+      "path": "screenshots/ui-copy-cleanup/360/10-profile.png",
+      "sha256": "c1b909ccfa1276cfec72bfec8f4294190f13098c254c6588ad23f0711975cd8e"
+    },
+    {
+      "path": "screenshots/ui-copy-cleanup/360/11-notifications.png",
+      "sha256": "f9ded93dda282caa15ba3d4f9c69df29d6477c650812caf9784be287a87e12d9"
+    },
+    {
+      "path": "screenshots/ui-copy-cleanup/360/12-reset.png",
+      "sha256": "027c90cca5626f5702c19940e8726f4720c8e37e64f8b7e583595c3e010d4f57"
+    },
+    {
+      "path": "screenshots/ui-copy-cleanup/360/13-perks.png",
+      "sha256": "0536f3cba0bee5be89157b582d7d2ca17f4f36103de33f5dcb3171c254c49fe1"
+    },
+    {
+      "path": "screenshots/ui-copy-cleanup/360/14-code.png",
+      "sha256": "62cadae1ccb2bfdcd54e0c851d28c2ed49a0a577a7c118fbd9e258e4e7a8c836"
+    },
+    {
+      "path": "screenshots/ui-copy-cleanup/360/15-bill.png",
+      "sha256": "839b8504d9b6001a41bbab0c830c84a8f7a038b368acacc353066af051bb65d4"
+    },
+    {
+      "path": "screenshots/ui-copy-cleanup/390/01-home.png",
+      "sha256": "b54cb02f10101dc08727b186859d2994b655a8fa52837b04ba87be52f87f820e"
+    },
+    {
+      "path": "screenshots/ui-copy-cleanup/390/02-services.png",
+      "sha256": "288335d8dda3077be76d591749069b71913aeecd1b8979fc84b62fc5bf3091d6"
+    },
+    {
+      "path": "screenshots/ui-copy-cleanup/390/03-search.png",
+      "sha256": "a00e4ca9e2db27c045eea139512a254c6db4b452818f4de0d799001df22452d6"
+    },
+    {
+      "path": "screenshots/ui-copy-cleanup/390/04-recipient.png",
+      "sha256": "9f9ecc0de87c516dace7bbbc1a7a9086d205e3459c945cdcda7dab67061401a8"
+    },
+    {
+      "path": "screenshots/ui-copy-cleanup/390/05-amount.png",
+      "sha256": "31fbbc2547e7f63e89375debdc04e03a1550b0ff9f20b5c09bcb0f17dd972e8d"
+    },
+    {
+      "path": "screenshots/ui-copy-cleanup/390/06-confirm.png",
+      "sha256": "257680994b9da22b601f6ada86934ce4537226231bc324e5d2b18ae039377f3b"
+    },
+    {
+      "path": "screenshots/ui-copy-cleanup/390/07-result.png",
+      "sha256": "1d162ebcf37485e04e85fdfc0e2a082730585a7cf00270a6630474f8c09f969f"
+    },
+    {
+      "path": "screenshots/ui-copy-cleanup/390/08-history.png",
+      "sha256": "10da0b359f04f613582b687f37c055c6781473ef509ff017a6cfbb8864f70641"
+    },
+    {
+      "path": "screenshots/ui-copy-cleanup/390/09-detail.png",
+      "sha256": "dbc4c424e1f2752c6567aeceba18eaaa9ba9fb54faf020de4872f792c5a05ddc"
+    },
+    {
+      "path": "screenshots/ui-copy-cleanup/390/10-profile.png",
+      "sha256": "1bde50dd3ee1e9807ed5f04958fc095ca883da44527cc569d39dd39ca0b1c7f7"
+    },
+    {
+      "path": "screenshots/ui-copy-cleanup/390/11-notifications.png",
+      "sha256": "44ce66ce819983f55edb7e1d5e63949df715c0b5561718ea3bc8bc24f885f156"
+    },
+    {
+      "path": "screenshots/ui-copy-cleanup/390/12-reset.png",
+      "sha256": "e5b0ec12590a36f744e965cb63b8951018dbf788e5be3cd5c4c1afc99be989dc"
+    },
+    {
+      "path": "screenshots/ui-copy-cleanup/390/13-perks.png",
+      "sha256": "f59692d0277d521b677c59f344ff566a4f35e0f48ce2a986b444fc7a8bc37d96"
+    },
+    {
+      "path": "screenshots/ui-copy-cleanup/390/14-code.png",
+      "sha256": "2aeb7669643ee9e3367552e3310aff1de81abb9115e409e46fc00af1414792fc"
+    },
+    {
+      "path": "screenshots/ui-copy-cleanup/390/15-bill.png",
+      "sha256": "746564714e539e91cf981b39fc2ad0482f2902a776970e847ff399bd277b8db7"
+    },
+    {
+      "path": "screenshots/ui-copy-cleanup/412/01-home.png",
+      "sha256": "1dbeb46b233bfd342a6bcba093053a6928c6ba65793f7bc2fac50484d596521b"
+    },
+    {
+      "path": "screenshots/ui-copy-cleanup/412/02-services.png",
+      "sha256": "3299cdf0bec3096303aef15971955f480e4b90553e7874a18504e005bea46f63"
+    },
+    {
+      "path": "screenshots/ui-copy-cleanup/412/03-search.png",
+      "sha256": "7d3e333baf7f686f7e63c701f90d8038156236af6a24a2962443718fd43b7d37"
+    },
+    {
+      "path": "screenshots/ui-copy-cleanup/412/04-recipient.png",
+      "sha256": "4961c3c530637922c2b8876aaa0a23229da5961594aaf082b3a9bd75c5f05cf9"
+    },
+    {
+      "path": "screenshots/ui-copy-cleanup/412/05-amount.png",
+      "sha256": "c069be5aefe6a25ed0095c70cc4e4dc9f22393a6d7d863393ef995da72246c02"
+    },
+    {
+      "path": "screenshots/ui-copy-cleanup/412/06-confirm.png",
+      "sha256": "d221aa1be963bcf67b3994674908b2b8aeb29d5d43afe12066409c08afe87f2a"
+    },
+    {
+      "path": "screenshots/ui-copy-cleanup/412/07-result.png",
+      "sha256": "551cd757cb1c481bc7b8d902f965538ea21d3755811d3599dd04e85e60d3a78f"
+    },
+    {
+      "path": "screenshots/ui-copy-cleanup/412/08-history.png",
+      "sha256": "01b7a213fdd33c04c826d6586caf25f4929a5d41b7345d95f96bc2bab11ce574"
+    },
+    {
+      "path": "screenshots/ui-copy-cleanup/412/09-detail.png",
+      "sha256": "6e38b305f72f5ab0cb5a197032c3ebbe239e0e1af56366f793b7b22eb278da04"
+    },
+    {
+      "path": "screenshots/ui-copy-cleanup/412/10-profile.png",
+      "sha256": "0ab83c5f654d35de303ba16494bc314b495c99647148fb9f8fbe9c14d4f8da0a"
+    },
+    {
+      "path": "screenshots/ui-copy-cleanup/412/11-notifications.png",
+      "sha256": "69163594c31d8747b673636c16df90a46a191659e56bfa1a3bf7aa37bc4887e6"
+    },
+    {
+      "path": "screenshots/ui-copy-cleanup/412/12-reset.png",
+      "sha256": "71e921b176ac0c2cf5dd381beebf594bbd0ce746fa7891060f20d453a1190cc2"
+    },
+    {
+      "path": "screenshots/ui-copy-cleanup/412/13-perks.png",
+      "sha256": "661309818237feb923f2bc651ab640f2cca9647a8b7d09ed33b381990f4f7399"
+    },
+    {
+      "path": "screenshots/ui-copy-cleanup/412/14-code.png",
+      "sha256": "2dddd17b8a30b6eb636cc0223eb2798204b5c14f011eb80343b9ef85340bd46d"
+    },
+    {
+      "path": "screenshots/ui-copy-cleanup/412/15-bill.png",
+      "sha256": "aef7a824fdb5ddc328c0988e91b07be2d8dc861e5d2b3936a92fa2a8e087e602"
+    }
+  ],
+  "screenshotsCount": 188,
+  "limitations": [
+    "Local synthetic data; no official MoMo integration.",
+    "ui-overhaul before/after and old report artifacts retained as historical evidence.",
+    "Existing browser storage identifiers retained for compatibility."
+  ],
+  "sources": [
+    {
+      "path": "apps/mobile/src/theme/web.ts",
+      "sha256": "fff475ff8a84d4be97b46e2bf3a462210cf2f57176dec0701939b8dde3902042"
+    },
+    {
+      "path": "apps/mobile/src/web-home.tsx",
+      "sha256": "0ffa82f4330d572c70dec926f64cf54d4f7ffe9b03d35cf00ca8dc601e914339"
+    },
+    {
+      "path": "apps/mobile/app.json",
+      "sha256": "3e277bd77561464ac95d0f1a8e6352d56badd1145859750cfb2572342cb2a85f"
+    },
+    {
+      "path": "apps/mobile/src/web-extras.tsx",
+      "sha256": "da6aa39a0508a15489ccb5b1ff71e814d81bcf02e905e1ea60e12a826e89464a"
+    }
+  ],
+  "findings": [
+    {
+      "id": "BRAND-001",
+      "label": "ARTIFACT_FACT",
+      "claim": "Visible branding changed to Ví MoMo; primary palette #A50064; regenerated browser screenshots use the new source.",
+      "source": [
+        "apps/mobile/src/theme/web.ts",
+        "apps/mobile/src/web-home.tsx",
+        "apps/mobile/app.json",
+        "apps/mobile/src/web-extras.tsx"
+      ],
+      "artifactHash": "fff475ff8a84d4be97b46e2bf3a462210cf2f57176dec0701939b8dde3902042",
+      "location": "apps/mobile/src/theme/web.ts:3",
+      "confidence": "HIGH",
+      "limitation": "Style inspired by MoMo; no official integration or exact-match claim.",
+      "verificationMethod": "Source scan; Chromium screenshots at three widths; 35 tests plus final 18 baseline tests."
+    }
+  ]
+}

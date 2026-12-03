@@ -57,8 +57,8 @@ for (const width of [360, 390, 412]) {
       await expect(page.getByRole('button', { name: 'Tiếp tục hóa đơn' })).toBeDisabled();
       await page.getByLabel('Mã khách hàng').fill('BAD');
       await click('Tiếp tục hóa đơn');
-      await expect(page.getByRole('alert')).toContainText('MAM0001');
-      await page.getByLabel('Mã khách hàng').fill('MAM0001');
+      await expect(page.getByRole('alert')).toContainText('MOMO0001');
+      await page.getByLabel('Mã khách hàng').fill('MOMO0001');
       await click('Tiếp tục hóa đơn');
       await expect(page.getByText('250.000 ₫', { exact: true })).toBeVisible();
       await click('Hoàn tất hóa đơn');

@@ -25,7 +25,7 @@ test('UI-E2E demo transfer, both balances, history detail and reset', async ({ p
   await page.getByRole('button', { name: 'Tiếp tục' }).click();
   await expect(page.getByRole('alert')).toContainText('lớn hơn 0');
   await page.getByLabel('Số tiền (VND)').fill('100000');
-  await page.getByLabel('Lời nhắn').fill('Gửi thử ví Mầm');
+  await page.getByLabel('Lời nhắn').fill('Gửi thử ví MoMo');
   await page.getByRole('button', { name: 'Tiếp tục' }).click();
   await expect(page.getByRole('heading', { name: 'Xác nhận chuyển tiền' })).toBeVisible();
   await page.screenshot({ path: screenshots + '/wallet-confirm.png', fullPage: true });
@@ -39,7 +39,7 @@ test('UI-E2E demo transfer, both balances, history detail and reset', async ({ p
   await page.screenshot({ path: screenshots + '/wallet-history.png', fullPage: true });
   await page.getByRole('button', { name: /Đến Bình Trần/ }).click();
   await expect(page.getByRole('heading', { name: 'Chi tiết giao dịch' })).toBeVisible();
-  await expect(page.getByText('Gửi thử ví Mầm')).toBeVisible();
+  await expect(page.getByText('Gửi thử ví MoMo')).toBeVisible();
   await page.getByRole('button', { name: 'Tổng quan', exact: true }).click();
   await expect(page.getByLabel('Số dư 900.000 ₫')).toBeVisible();
   await page.getByRole('button', { name: /Bình Trần.*Chọn tài khoản/ }).click();

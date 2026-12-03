@@ -83,7 +83,7 @@ for (const width of [360, 390, 412]) {
       const clock = await request.post(api + '/__recording/clock', { data: { advanceSeconds: 600 } }); expect(clock.ok()).toBeTruthy();
       await page.reload(); await button(page, 'Khoản đã lưu').click(); await expect(page.getByTestId('hold-followup')).toContainText('Đã đủ 10 phút');
       await capture('13-followup-due', 'hold-followup');
-      await page.goto(baseURL! + '/merchant-demo/?account=A'); await button(page, /^Thanh toán bằng Ví Mầm/).click();
+      await page.goto(baseURL! + '/merchant-demo/?account=A'); await button(page, /^Thanh toán bằng Ví MoMo/).click();
       await expect(page.getByTestId('merchant-checkout')).toBeVisible(); await capture('14-merchant-wallet-payment', 'merchant-checkout');
       await button(page, 'Bỏ đơn').click(); await button(page, 'Quay lại cửa hàng mẫu').click(); await expect(page.locator('#result')).toContainText(/đã bỏ đơn/i);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
@@ -109,7 +109,7 @@ test('UPGRADE planned broken purchase gets financial nudge and decisions update 
 
 test('UPGRADE merchant hands payment to wallet and returns actual cancelled status', async ({ page, request }) => {
   await page.goto('/merchant-demo/?account=A');
-  await button(page, /^Thanh toán bằng Ví Mầm/).click(); await expect(page.getByTestId('merchant-checkout')).toBeVisible();
+  await button(page, /^Thanh toán bằng Ví MoMo/).click(); await expect(page.getByTestId('merchant-checkout')).toBeVisible();
   await expect(page.getByTestId('purchase-checkout')).toBeVisible(); await button(page, 'Bỏ đơn').click();
   await expect(page.getByTestId('merchant-checkout')).toContainText('Đã bỏ đơn');
   const data = await state(request); expect(data.merchantIntents[0].status).toBe('cancelled'); expect(data.balance).toBe(1000000);
@@ -129,7 +129,7 @@ test('UPGRADE refund credits once, returned-fault is not impulse training', asyn
 
 test('UPGRADE reloaded held merchant checkout automatically asks again at actual due time', async ({ page, request }) => {
   await page.clock.install();
-  await page.goto('/merchant-demo/?account=A'); await button(page, /^Thanh toán bằng Ví Mầm/).click();
+  await page.goto('/merchant-demo/?account=A'); await button(page, /^Thanh toán bằng Ví MoMo/).click();
   await expect(page.getByTestId('merchant-checkout')).toBeVisible();
   await button(page, 'Để dành 10 phút rồi hỏi lại').click(); await expect(page.getByTestId('saved-purchases')).toBeVisible();
   await page.reload(); await expect(page.getByTestId('purchase-checkout')).toBeVisible();

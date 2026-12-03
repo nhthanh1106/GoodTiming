@@ -15,14 +15,14 @@ const panelTitles = { search: 'Tìm tính năng', notices: 'Thông báo', servic
 const panelHints = {
   search: 'Nhập tên công cụ bạn muốn mở.',
   notices: 'Cập nhật hoạt động tài khoản của bạn.',
-  services: 'Các tiện ích trong Ví Mầm.',
-  perks: 'Khám phá quà nhỏ trong trải nghiệm Ví Mầm.',
+  services: 'Các tiện ích trong Ví MoMo.',
+  perks: 'Khám phá quà nhỏ trong trải nghiệm Ví MoMo.',
   code: 'Mã cá nhân của tài khoản đang chọn.',
   bill: 'Tra cứu thông tin hóa đơn điện.',
 };
 const futureServices = [
-  { name: 'Thanh toán hóa đơn', detail: 'Ví Mầm chưa hỗ trợ thanh toán hóa đơn.' },
-  { name: 'Nạp điện thoại', detail: 'Ví Mầm chưa hỗ trợ nạp tiền điện thoại.' },
+  { name: 'Thanh toán hóa đơn', detail: 'Ví MoMo chưa hỗ trợ thanh toán hóa đơn.' },
+  { name: 'Nạp điện thoại', detail: 'Ví MoMo chưa hỗ trợ nạp tiền điện thoại.' },
 ];
 
 type Action = { label: string; run: () => void; disabled?: boolean };
@@ -48,8 +48,8 @@ type HomeProps = {
 export function HomeHeader({ panel }: { panel: HomePanel | null }) {
   return <View style={s.header} testID="home-header"><View style={s.headerInner}>
     <View style={s.brandRow}>
-      <View style={s.logoRow}><View style={s.brandMark}><Text style={s.brandLeaf}>m</Text></View>
-        <Text style={s.brand}>Ví Mầm</Text></View>
+      <View style={s.logoRow}><View style={s.brandMark}><Text style={s.brandLeaf}>{'mo\nmo'}</Text></View>
+        <Text style={s.brand}>Ví MoMo</Text></View>
     </View>
     <Text accessibilityRole="header" style={s.title}>{panel ? panelTitles[panel] : 'Tổng quan'}</Text>
   </View></View>;
@@ -272,11 +272,11 @@ export function WebHome({ account, accounts, notices, busy, error, transfer, his
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.rail}>
         <FeedCard title="Theo dõi từng khoản gửi" copy="Xem nhanh hoạt động của bạn" icon="chart" tone={palette.blue} />
         <FeedCard title="Quà nhỏ cho ngày mới" copy="Phiếu và điểm trải nghiệm" icon="gift" tone={palette.peach} />
-        <FeedCard title="Nhớ lịch hóa đơn" copy="Tra cứu với mã MAM0001" icon="bill" tone={palette.lilac} />
+        <FeedCard title="Nhớ lịch hóa đơn" copy="Tra cứu với mã MOMO0001" icon="bill" tone={palette.lilac} />
       </ScrollView>
       <Control label="Khám phá tiện ích" onPress={() => showPanel('services')} arrow bare />
     </FeedSection>
-    <FeedSection title="Mầm gợi ý hôm nay" subtitle="Bắt đầu từ những thao tác nhỏ" icon="gift">
+    <FeedSection title="MoMo gợi ý hôm nay" subtitle="Bắt đầu từ những thao tác nhỏ" icon="gift">
       <View style={s.story}>
         <View style={s.storyCopy}><Text style={s.storyTag}>KẾT NỐI MỖI NGÀY</Text>
           <Text style={s.storyTitle}>Gửi một lời cảm ơn</Text><Text style={s.caption}>Thêm lời nhắn khi chuyển tiền.</Text></View>
@@ -287,7 +287,7 @@ export function WebHome({ account, accounts, notices, busy, error, transfer, his
     <FeedSection title="Góc quản lý cá nhân" subtitle="Thông tin và hoạt động của bạn" icon="user">
       <View style={s.row}>
         <View style={[s.metricTile, { backgroundColor: palette.selected }]}><WebIcon name="user" /><Text style={s.featureTitle}>2 tài khoản</Text><Text style={s.caption}>Đổi vai người gửi và người nhận</Text></View>
-        <View style={[s.metricTile, { backgroundColor: palette.blue }]}><WebIcon name="shield" /><Text style={s.featureTitle}>Thông tin ví</Text><Text style={s.caption}>Quản lý tài khoản trong Ví Mầm</Text></View>
+        <View style={[s.metricTile, { backgroundColor: palette.blue }]}><WebIcon name="shield" /><Text style={s.featureTitle}>Thông tin ví</Text><Text style={s.caption}>Quản lý tài khoản trong Ví MoMo</Text></View>
       </View>
       <Control label="Mở quản lý tài khoản" onPress={profile} disabled={unavailable} arrow bare />
     </FeedSection>
@@ -362,32 +362,32 @@ function Control({ label, displayLabel, detail, onPress, disabled, selected, pri
 
 export const homeBackground = palette.page;
 const s = StyleSheet.create({
-  header: { alignItems: 'center', backgroundColor: '#F0E7FC' },
+  header: { alignItems: 'center', backgroundColor: '#FCE7F2' },
   headerInner: { width: '100%', maxWidth: palette.width, paddingHorizontal: 18, paddingTop: 8, paddingBottom: 8, gap: 3 },
   brandRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   logoRow: { flexDirection: 'row', alignItems: 'center', gap: 7 },
-  brandMark: { width: 29, height: 29, borderRadius: 10, backgroundColor: palette.primary, alignItems: 'center', justifyContent: 'center', transform: [{ rotate: '-7deg' }] },
-  brandLeaf: { color: '#FFFFFF', fontWeight: '800', fontSize: 24, lineHeight: 28 },
+  brandMark: { width: 40, height: 40, borderRadius: 10, backgroundColor: palette.primary, alignItems: 'center', justifyContent: 'center' },
+  brandLeaf: { color: '#FFFFFF', fontWeight: '800', fontSize: 15, lineHeight: 15, textAlign: 'center', letterSpacing: 1 },
   brand: { fontSize: 23, fontWeight: '800', color: palette.dark, letterSpacing: -.7 },
   badge: { borderRadius: 20, backgroundColor: '#FFFFFFE8', paddingVertical: 5, paddingHorizontal: 11, color: palette.primary, fontWeight: '800', fontSize: 12, letterSpacing: .7 },
   title: { fontSize: 16, lineHeight: 21, fontWeight: '700', color: palette.ink, letterSpacing: -.3 },
-  footer: { alignItems: 'center', borderTopWidth: 1, borderColor: '#EBE7F0', backgroundColor: palette.white },
+  footer: { alignItems: 'center', borderTopWidth: 1, borderColor: '#F0E7EC', backgroundColor: palette.white },
   footerInner: { width: '100%', maxWidth: palette.width, flexDirection: 'row', paddingVertical: 5, paddingHorizontal: 5, alignItems: 'flex-end' },
   navItem: { flex: 1, minWidth: 0, minHeight: 62, justifyContent: 'center', alignItems: 'center', gap: 5, borderTopWidth: 3, borderColor: 'transparent' },
   navSelected: { borderTopColor: palette.primary },
   navLabel: { fontSize: 11, lineHeight: 15, color: palette.muted, fontWeight: '500' },
   navActiveLabel: { color: palette.primary, fontWeight: '700' },
   navCenter: { marginTop: -23, minHeight: 82, borderTopWidth: 0 },
-  navOrb: { width: 56, height: 56, backgroundColor: palette.primary, borderRadius: 28, alignItems: 'center', justifyContent: 'center', borderWidth: 5, borderColor: '#F8F4FF', boxShadow: '0 3px 10px #7139CF30' },
+  navOrb: { width: 56, height: 56, backgroundColor: palette.primary, borderRadius: 28, alignItems: 'center', justifyContent: 'center', borderWidth: 5, borderColor: '#FFF4FA', boxShadow: '0 3px 10px #CF398430' },
   navCenterLabel: { color: palette.primary },
-  searchEntry: { flex: 1, minWidth: 0, minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 9, paddingHorizontal: 15, backgroundColor: palette.white, borderWidth: 1, borderColor: '#E8E2F0', borderRadius: 26 },
+  searchEntry: { flex: 1, minWidth: 0, minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 9, paddingHorizontal: 15, backgroundColor: palette.white, borderWidth: 1, borderColor: '#F0E2E9', borderRadius: 26 },
   searchText: { fontSize: 14, lineHeight: 20, color: palette.muted, flexShrink: 1 },
-  bellEntry: { width: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center', borderRadius: 24, backgroundColor: palette.white, borderWidth: 1, borderColor: '#E8E2F0' },
+  bellEntry: { width: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center', borderRadius: 24, backgroundColor: palette.white, borderWidth: 1, borderColor: '#F0E2E9' },
   unread: { backgroundColor: palette.coral, borderRadius: 9, position: 'absolute', top: 0, right: 0, paddingHorizontal: 4 },
   unreadText: { fontSize: 10, color: palette.white },
   miniBanner: { flexDirection: 'row', alignItems: 'center', backgroundColor: palette.selected, borderRadius: 18, paddingLeft: 15, minHeight: 94, overflow: 'hidden' },
   bannerCopy: { flex: 1, minWidth: 0, paddingVertical: 2 },
-  bannerEyebrow: { color: '#8256A8', fontSize: 9, fontWeight: '700', letterSpacing: .7, lineHeight: 14 },
+  bannerEyebrow: { color: '#A8567F', fontSize: 9, fontWeight: '700', letterSpacing: .7, lineHeight: 14 },
   miniBannerText: { color: palette.dark, fontSize: 18, fontWeight: '700', lineHeight: 24, letterSpacing: -.4 },
   bannerArt: { width: 97, alignItems: 'center', justifyContent: 'center', marginRight: -3 },
   quickFour: { flexDirection: 'row', gap: 0, paddingVertical: 2 },
@@ -396,11 +396,11 @@ const s = StyleSheet.create({
   serviceIcon: { width: 47, height: 47, borderRadius: 16, justifyContent: 'center', alignItems: 'center' },
   serviceLabel: { textAlign: 'center', fontSize: 13, lineHeight: 18, color: palette.ink, fontWeight: '500' },
   serviceGrid: { flexDirection: 'row', flexWrap: 'wrap', backgroundColor: palette.white, borderRadius: 18, paddingHorizontal: 0, paddingVertical: 2 },
-  accountPanel: { backgroundColor: palette.white, borderRadius: 18, padding: 10, borderWidth: 1, borderColor: '#EEE8F6' },
+  accountPanel: { backgroundColor: palette.white, borderRadius: 18, padding: 10, borderWidth: 1, borderColor: '#F6E8EF' },
   balanceColumns: { flexDirection: 'row', gap: 10, paddingHorizontal: 7, paddingVertical: 4, alignItems: 'center' },
   balanceSeparator: { width: 1, alignSelf: 'stretch', backgroundColor: palette.border, marginVertical: 5 },
   accountShortcut: { width: '30%', minHeight: 62, alignItems: 'center', justifyContent: 'center', gap: 4 },
-  balanceLink: { minHeight: 48, paddingHorizontal: 10, borderRadius: 10, backgroundColor: '#F2ECFC', flexDirection: 'row', gap: 8, alignItems: 'center' },
+  balanceLink: { minHeight: 48, paddingHorizontal: 10, borderRadius: 10, backgroundColor: '#FCECF4', flexDirection: 'row', gap: 8, alignItems: 'center' },
   balanceLinkText: { flex: 1, color: palette.primary, fontSize: 13, lineHeight: 19, fontWeight: '600' },
   recomIcons: { flexDirection: 'row', justifyContent: 'space-around', backgroundColor: palette.white, borderRadius: 18 },
   feedSection: { backgroundColor: palette.white, borderRadius: 20, padding: 16, gap: 14, marginTop: 4 },
@@ -413,7 +413,7 @@ const s = StyleSheet.create({
   story: { backgroundColor: '#FFF0EA', borderRadius: 16, padding: 15, flexDirection: 'row', alignItems: 'center', gap: 8 },
   storyCopy: { flex: 1, minWidth: 0, gap: 6 },
   storyTag: { fontSize: 10, color: '#B35D51', fontWeight: '700', letterSpacing: .8 },
-  storyTitle: { color: '#8F465B', fontSize: 25, fontWeight: '700', lineHeight: 32, fontFamily: 'MamDisplay', letterSpacing: -.5 },
+  storyTitle: { color: '#8F465B', fontSize: 25, fontWeight: '700', lineHeight: 32, fontFamily: 'MoMoDisplay', letterSpacing: -.5 },
   storyArt: { width: 77, height: 95, alignItems: 'center', justifyContent: 'center' },
   metricTile: { flex: 1, padding: 14, borderRadius: 14, gap: 8 },
   row: { flexDirection: 'row', gap: 8, alignItems: 'stretch' },
@@ -434,7 +434,7 @@ const s = StyleSheet.create({
   noticeRail: { backgroundColor: palette.white, borderRadius: 16, padding: 5 },
   discoveryGrid: { flexDirection: 'row', flexWrap: 'wrap', padding: 10, backgroundColor: palette.white, borderRadius: 18 },
   discoveryCell: { width: '50%', paddingVertical: 8 },
-  discoveryIntro: { flexDirection: 'row', alignItems: 'center', padding: 16, backgroundColor: '#EBE6FF', borderRadius: 20, overflow: 'hidden' },
+  discoveryIntro: { flexDirection: 'row', alignItems: 'center', padding: 16, backgroundColor: '#FFE6F2', borderRadius: 20, overflow: 'hidden' },
   discoveryTitle: { color: palette.dark, fontSize: 24, lineHeight: 31, fontWeight: '700', letterSpacing: -.5 },
   searchIntro: { paddingTop: 12, paddingBottom: 12, gap: 5 },
   searchIntroTitle: { color: palette.ink, fontSize: 26, lineHeight: 34, fontWeight: '700', letterSpacing: -.5 },
@@ -454,7 +454,7 @@ const s = StyleSheet.create({
   icon: { minWidth: 40, height: 40, borderRadius: 14, paddingHorizontal: 4, alignItems: 'center', justifyContent: 'center', backgroundColor: palette.selected },
   iconLabel: { fontSize: 24, lineHeight: 28, fontWeight: '700', color: palette.primary },
   panel: { gap: 14 },
-  overlay: { flex: 1, backgroundColor: '#28233780', justifyContent: 'flex-end', alignItems: 'center' },
+  overlay: { flex: 1, backgroundColor: '#37232D80', justifyContent: 'flex-end', alignItems: 'center' },
   sheet: { width: '100%', maxWidth: palette.width, backgroundColor: palette.white, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 24, gap: 16 },
   dim: { opacity: .5 },
   input: { minHeight: 52, borderRadius: 16, paddingHorizontal: 15, borderWidth: 1, borderColor: palette.border, backgroundColor: palette.white, color: palette.ink, fontSize: 16, lineHeight: 24 },

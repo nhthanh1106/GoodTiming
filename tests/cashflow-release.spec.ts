@@ -27,7 +27,7 @@ test('Release merchant uses the configured API directly without request forwardi
   expect(await response.json()).toEqual({ apiBaseUrl: api });
   await page.goto('/merchant-demo/?account=A');
   const sent = page.waitForRequest(req => req.method() === 'POST' && req.url() === api + '/assistant/A/merchant/intents');
-  await page.getByRole('button', { name: /^Thanh toán bằng Ví Mầm/ }).click();
+  await page.getByRole('button', { name: /^Thanh toán bằng Ví MoMo/ }).click();
   await sent;
   await expect(page.getByTestId('merchant-checkout')).toBeVisible();
   await page.getByRole('button', { name: 'Bỏ đơn', exact: true }).click();

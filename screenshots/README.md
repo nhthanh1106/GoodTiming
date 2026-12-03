@@ -1,3 +1,7 @@
+# Ảnh giao diện Ví MoMo hiện tại
+
+188 ảnh được chụp lại/đồng bộ từ source nhận diện hồng ngày 03/12/2026. Xem `reports/momo-rebrand/verification.json` để đối chiếu hash. `ui-overhaul/before` và `after` là lịch sử giao diện cũ.
+
 # Ảnh chụp các màn hình Ví Mầm
 
 Source của giao diện và tính năng đã được đưa lên `main` trong commit `5c7d8bd`. Thư mục này bổ sung ảnh kiểm tra trực quan còn thiếu của các màn hình và checkpoint trước đó.

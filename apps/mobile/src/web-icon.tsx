@@ -31,12 +31,12 @@ export function WebIcon({ name, size = 24, color = web.primary }: { name: IconNa
 }
 
 const serviceColors: Record<IconName, [string, string]> = {
-  home: ['#E89A24', '#FFF1CD'], gift: ['#DF4B99', '#FFE7F1'], scan: ['#8754D6', '#EFE5FF'],
+  home: ['#E89A24', '#FFF1CD'], gift: ['#DF4B99', '#FFE7F1'], scan: ['#D65495', '#FFE5F2'],
   history: ['#169D8A', '#DBF6EF'], user: ['#5D80D3', '#EAF0FF'], send: ['#F05A62', '#FFE7E7'],
-  receive: ['#199AC9', '#DDF4FF'], wallet: ['#8857D8', '#F0E6FF'], bill: ['#19AAA7', '#DCF8F1'],
-  phone: ['#199BC9', '#DFF5FE'], search: ['#7872CE', '#ECEAFF'], bell: ['#E69A28', '#FFF2D3'],
-  grid: ['#9692AC', '#F0EEF6'], shield: ['#3C91CE', '#E2F4FF'], ticket: ['#D66BA4', '#FFEAF7'],
-  chart: ['#388ECC', '#E1F2FF'], refresh: ['#E98C37', '#FFF0DB'], help: ['#7C6CCD', '#EFE9FF'],
+  receive: ['#199AC9', '#DDF4FF'], wallet: ['#D85798', '#FFE6F2'], bill: ['#19AAA7', '#DCF8F1'],
+  phone: ['#199BC9', '#DFF5FE'], search: ['#7872CE', '#FFEAF4'], bell: ['#E69A28', '#FFF2D3'],
+  grid: ['#AC929F', '#F6EEF2'], shield: ['#3C91CE', '#E2F4FF'], ticket: ['#D66BA4', '#FFEAF7'],
+  chart: ['#388ECC', '#E1F2FF'], refresh: ['#E98C37', '#FFF0DB'], help: ['#CD6C9D', '#FFE9F4'],
 };
 
 /** Original two-tone service glyphs, independent from the reference app assets. */

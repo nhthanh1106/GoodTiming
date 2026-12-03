@@ -55,3 +55,8 @@ Kiểm chứng kỹ thuật đã đạt; chờ người dùng nghiệm thu (PEND
 ## PRODUCT-LAUNCH-FILM · 03/12/2026
 
 Kiểm chứng kỹ thuật PASSED theo final-qa/verification.json. Bản phim READY_FOR_REVIEW, nghiệm thu PENDING_USER_REVIEW. 104 giây, Full HD, 30 fps, nhạc AAC stereo. Timeline và media trong Vi-Mam-Bo-Dung.zip đã đối chiếu SHA-256 sau giải nén.
+
+
+## MOMO-REBRAND — 03/12/2026
+
+PASSED kỹ thuật: 91 Node, 35 Playwright, lượt cuối 18 baseline, build/typecheck exit 0. Source hiển thị không còn tên Mầm; ảnh mới có hash tại reports/momo-rebrand/verification.json. Người dùng yêu cầu push main; nghiệm thu giao diện PENDING_USER_REVIEW.

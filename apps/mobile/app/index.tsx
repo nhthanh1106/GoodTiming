@@ -27,7 +27,7 @@ const titles: Record<Page, string> = {
 const filters: { id: Direction; label: string }[] = [
   { id: 'all', label: 'Tất cả' }, { id: 'sent', label: 'Đã gửi' }, { id: 'received', label: 'Đã nhận' },
 ];
-const errorText = (error: unknown) => error instanceof Error ? error.message : 'Ví Mầm gặp lỗi.';
+const errorText = (error: unknown) => error instanceof Error ? error.message : 'Ví MoMo gặp lỗi.';
 
 export default function Wallet() {
   const [merchantIntentId] = useState(() => typeof window === 'undefined' ? undefined : new URLSearchParams(window.location.search).get('merchant') || undefined);

@@ -1,7 +1,7 @@
 export const colors = {
-  page: '#EDF3F5', ink: '#162E3C', muted: '#48616B', primary: '#173A50',
-  accent: '#FFE49B', white: '#FFFFFF', border: '#D5E1E5',
-  selected: '#DDEEF0', surface: '#F3F8F8', danger: '#8F3327', dangerSurface: '#FBECE8',
+  page: '#F7F7F8', ink: '#303030', muted: '#707070', primary: '#A50064',
+  accent: '#FCE7F3', white: '#FFFFFF', border: '#EEE4E9',
+  selected: '#FCE7F3', surface: '#FFF7FB', danger: '#8F3327', dangerSurface: '#FBECE8',
 };
 
 export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 20, xxl: 24, section: 28 };

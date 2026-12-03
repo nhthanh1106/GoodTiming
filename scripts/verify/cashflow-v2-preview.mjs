@@ -16,7 +16,7 @@ try {
   await expect(page.getByTestId('debt-image-preview')).toBeVisible();
   await expect(page.getByLabel('Tên của bạn trong đoạn chat', { exact: true })).toHaveValue('An');
   // Do not POST extraction, salary, payment or any other mutation in the user's persistent preview.
-  await page.goto(web + '/merchant-demo/'); await expect(page.getByRole('button', { name: /^Thanh toán bằng Ví Mầm/ })).toBeVisible();
+  await page.goto(web + '/merchant-demo/'); await expect(page.getByRole('button', { name: /^Thanh toán bằng Ví MoMo/ })).toBeVisible();
   await page.goto(web + '/cashflow-v2-review/'); const imageCounts = [];
   for (const width of [360, 390, 412]) {
     await page.getByRole('button', { name: width + ' px', exact: true }).click();

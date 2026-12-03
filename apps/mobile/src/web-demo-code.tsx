@@ -14,6 +14,6 @@ export function DemoCode({ account }: { account: string }) {
   const code = codes[account] ?? codes.A;
   return <svg role="img" aria-label={"Mã QR tài khoản " + account} viewBox={"0 0 " + (code.size + 8) + " " + (code.size + 8)} width="100%" height="100%" shapeRendering="crispEdges">
     <rect width="100%" height="100%" fill="white" />
-    <path d={code.path} fill="#282337" />
+    <path d={code.path} fill="#37232D" />
   </svg>;
 }

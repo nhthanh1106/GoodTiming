@@ -33,15 +33,15 @@ export function AssistantEntry({ accountId, balance, disabled, open }: {
   </Pressable>;
 }
 const s = StyleSheet.create({
-  wrap: { borderRadius: 22, padding: 16, gap: 14, backgroundColor: '#EEE6FC', borderWidth: 1, borderColor: '#E0D2F5', minHeight: 48 },
+  wrap: { borderRadius: 22, padding: 16, gap: 14, backgroundColor: '#FCE6F1', borderWidth: 1, borderColor: '#F5D2E3', minHeight: 48 },
   dim: { opacity: .55 }, heading: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   icon: { width: 44, height: 44, borderRadius: 15, backgroundColor: '#D9F79A', alignItems: 'center', justifyContent: 'center' },
   flex: { flex: 1, minWidth: 0 }, eyebrow: { color: web.primary, fontSize: 10, fontWeight: '800', letterSpacing: .7, lineHeight: 15 },
   title: { color: web.dark, fontSize: 20, fontWeight: '800', lineHeight: 27 }, arrow: { fontSize: 30, color: web.primary },
-  summary: { flexDirection: 'row', alignItems: 'center', gap: 12 }, caption: { color: '#625575', fontSize: 12, lineHeight: 18 },
+  summary: { flexDirection: 'row', alignItems: 'center', gap: 12 }, caption: { color: '#755565', fontSize: 12, lineHeight: 18 },
   budget: { color: web.dark, fontSize: 25, lineHeight: 34, fontWeight: '800', letterSpacing: -.7 },
-  count: { alignItems: 'center', paddingLeft: 12, borderLeftWidth: 1, borderColor: '#D9C9ED' },
-  days: { color: web.dark, fontSize: 24, lineHeight: 29, fontWeight: '800' }, countText: { fontSize: 10, lineHeight: 15, color: '#625575' },
-  footer: { borderTopWidth: 1, borderColor: '#DCCDF0', paddingTop: 10, flexDirection: 'row', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 },
-  hint: { color: '#625575', fontSize: 12, lineHeight: 18 }, link: { color: web.primary, fontSize: 12, fontWeight: '800', lineHeight: 18 },
+  count: { alignItems: 'center', paddingLeft: 12, borderLeftWidth: 1, borderColor: '#EDC9DB' },
+  days: { color: web.dark, fontSize: 24, lineHeight: 29, fontWeight: '800' }, countText: { fontSize: 10, lineHeight: 15, color: '#755565' },
+  footer: { borderTopWidth: 1, borderColor: '#F0CDDE', paddingTop: 10, flexDirection: 'row', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 },
+  hint: { color: '#755565', fontSize: 12, lineHeight: 18 }, link: { color: web.primary, fontSize: 12, fontWeight: '800', lineHeight: 18 },
 });

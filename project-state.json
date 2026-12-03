@@ -14,7 +14,10 @@
     "buildExitCode": 0,
     "typecheckExitCode": 0,
     "specExitCode": 0,
-    "findingsFixed": ["MAIN-001", "MAIN-002"],
+    "findingsFixed": [
+      "MAIN-001",
+      "MAIN-002"
+    ],
     "baselineTestsUnchanged": true
   },
   "application": {
@@ -293,5 +296,18 @@
       "pageErrors": []
     },
     "browserPlaybackEvidence": "videos/cashflow-demo/launch-film/out/playback-qa/result.json"
+  },
+  "momoRebrand": {
+    "status": "PASSED",
+    "brand": "Ví MoMo",
+    "primary": "#A50064",
+    "verification": "reports/momo-rebrand/verification.json",
+    "nodePassed": 91,
+    "browserPassed": 35,
+    "finalBaselinePassed": 18,
+    "buildExitCode": 0,
+    "typecheckExitCode": 0,
+    "publicationRequested": true,
+    "approval": "PENDING_USER_REVIEW"
   }
 }

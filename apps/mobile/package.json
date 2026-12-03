@@ -1,5 +1,5 @@
 {
-  "name": "@mam/mobile",
+  "name": "@momo-demo/mobile",
   "private": true,
   "main": "expo-router/entry",
   "scripts": {

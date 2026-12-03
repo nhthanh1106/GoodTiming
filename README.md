@@ -1,6 +1,6 @@
-# GoodTiming - Ví Mầm
+# GoodTiming - Ví MoMo
 
-Ứng dụng ví web với 15 màn hình, giao diện Ví Mầm và backend local. Bản này đã dọn nhãn thử nghiệm trên giao diện. Tài khoản, số dư và giao dịch sử dụng dữ liệu giả trong SQLite local.
+Ứng dụng ví web với 15 màn hình, giao diện Ví MoMo và backend local. Bản này đã dọn nhãn thử nghiệm trên giao diện. Tài khoản, số dư và giao dịch sử dụng dữ liệu giả trong SQLite local.
 
 ## Trợ lý dòng tiền và Phanh Tay
 
@@ -47,7 +47,7 @@ Giữ tiến trình PowerShell khi dùng. Preview tạo SQLite tạm cho mỗi p
 
 ## Phạm vi hiện tại
 
-Trang chủ, khám phá dịch vụ, tìm tính năng, chọn người nhận, nhập tiền, xác nhận, kết quả, lịch sử, chi tiết, hồ sơ, thông báo, đặt lại dữ liệu, ưu đãi, mã cá nhân và hóa đơn. Mã hóa đơn hiển thị là `MAM0001`. Hóa đơn hoàn tất không thay đổi số dư. QR là định danh nội bộ, không có tích hợp mạng thanh toán.
+Trang chủ, khám phá dịch vụ, tìm tính năng, chọn người nhận, nhập tiền, xác nhận, kết quả, lịch sử, chi tiết, hồ sơ, thông báo, đặt lại dữ liệu, ưu đãi, mã cá nhân và hóa đơn. Mã hóa đơn hiển thị là `MOMO0001`. Hóa đơn hoàn tất không thay đổi số dư. QR là định danh nội bộ, không có tích hợp mạng thanh toán.
 
 ## Kiểm chứng
 
